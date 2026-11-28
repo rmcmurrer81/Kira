@@ -25,6 +25,33 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-native-lexical-transfer-review-2026-11-28",
+      "title": "NewBrain frozen lexical transfer audit fails qualification",
+      "date": "2026-11-28",
+      "date_basis": "November 28 ET reviewed matched CPU scaling and read-only synthetic transfer diagnostics",
+      "status": "working",
+      "track": "Minds and learning",
+      "summary": "A November 28 fit-only scaling diagnostic compared two additive CPU heads with 1,537 parameters and 256 updates each, using frozen Native features. The scaled head achieved 36/64 complete pairs on fit data versus 5/64 for unit gain, but on 128 fresh held inputs it achieved only 2/64 complete pairs versus 6/64 for unit gain. Held supported detection was 40/64 versus 47/64, and absent rejection 21/64 versus 23/64. Native72 detected 4/64 supported and rejected 51/64 absent, with 0/64 complete pairs. The gate failed.",
+      "body": [
+        "A separate read-only replay of the earlier ordered scorer compared initial and fitted additive and interaction heads. On 128 held inputs both fitted heads detected 29/64 supported, rejected 28/64 absent, completed 1/64 pairs and ordered 24/64 scores correctly. Both initial heads detected 64/64 supported but rejected 0/64 absent and completed 0/64 pairs. No new prompts or Native forwards were used in this replay.",
+        "The subsequent zero-training crossed lexical audit used 256 new synthetic prompts: four cells of 32 supported and 32 absent prompts, crossing familiar or fresh role wording with familiar or fresh names. The frozen fit-RMS head completed 12/32, 11/32, 10/32 and 9/32 pairs; unit gain completed 0/32, 0/32, 2/32 and 2/32. In the fresh-wording/fresh-name cell, fit-RMS detected 17/32 supported and rejected 23/32 absent; unit gain detected 12/32 and rejected 18/32. Native72 detected 0/32 supported and rejected 32/32 absent in every cell. The joint gate failed despite improved pair performance. These are answerability scores, not exact extracted answers.",
+        "Independent local CUDA and CPU score streams were reported to match byte-for-byte. The latest lexical audit used zero training updates, and neither CPU scale state nor Native model changed. Repository checks reported 112 passed, 35 skipped. Exact answer extraction, retention and general language understanding remain unqualified."
+      ],
+      "boundary": "Reviewed November 28, 2026 ET from committed aggregate summaries and archive manifests, not an independent GPU rerun or private archive extraction. No checkpoint was adopted; accepted Original12 remains 2/12, not rerun. No general learning, open-dialogue or production claim. Private research files, raw prompts, outputs and checkpoints remain unpublished.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed frozen lexical transfer report",
+          "url": "reports/newbrain-native-lexical-transfer-review-2026-11-28.html#lexical"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-lexical-transfer-review-2026-11-28"
+    },
+    {
       "id": "newbrain-native-extractor-ranking-review-2026-11-28",
       "title": "NewBrain fresh extraction and matched ranking repair fail qualification",
       "date": "2026-11-28",
