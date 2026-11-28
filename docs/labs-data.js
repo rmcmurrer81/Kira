@@ -25,6 +25,33 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-native-extractor-ranking-review-2026-11-28",
+      "title": "NewBrain fresh extraction and matched ranking repair fail qualification",
+      "date": "2026-11-28",
+      "date_basis": "November 28 ET reviewed read-only and executed matched CUDA extraction evaluations",
+      "status": "working",
+      "track": "Minds and learning",
+      "summary": "A read-only November 28 synthetic extraction evaluation used two independent local CUDA processes, each with 192 forwards and no optimizer updates. Both reproduced the saved raw outputs exactly. The preserved extractor answered 0/144 supported requests and correctly returned empty answers on 48/48 unsupported cases. It falsely abstained on 129/144 supported requests; an incorrect rival outranked the correct span on 143/144 and tied on the remaining case. No scalar cutoff recovered a complete supported answer while preserving all 48 correct abstentions.",
+      "body": [
+        "A separate matched training comparison started at role step 72, saved at 102 and resumed to 132: 60 role updates per arm, with the encoder and its optimizer frozen at step 72. On a distinct frozen evaluation, the starting, original-loss and added-ranking-margin endpoints all returned 0/144 supported exact answers and 0/144 strict-rank successes. Correct empty replies were 27/48, 18/48 and 34/48, respectively; correct role changes remained 0/144 at all endpoints. Two independent GPU takes each reproduced raw packets across 1,152 inputs.",
+        "The original-loss arm lost 4/48 previously correct recent answers and 0/36 older answers; the ranking-margin arm lost 0/48 and 0/36. Both still failed 2/2 older veto cases. Neither met the frozen qualification criteria. The two trials use different frozen evaluation conditions; the 48/48 and 27/48 starting abstention counts must not be directly equated.",
+        "Repository checks reported 112 passed and 35 skipped. Earlier source, tokenizer and stand-in preparation checks did not establish learned behavior. The next research need is robust full-name ranking and role grounding on a fresh held bank, not merely threshold adjustment."
+      ],
+      "boundary": "Reviewed November 28, 2026 ET from committed aggregate synthetic summaries and evidence manifests, not an independent GPU rerun. Neither experiment qualified. No checkpoint was adopted; accepted Original12 remains 2/12, not rerun. No open-dialogue, production-readiness or general learning claim. Private research files, raw prompts, outputs and checkpoints remain unpublished.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed extraction and ranking research",
+          "url": "reports/newbrain-native-extractor-ranking-review-2026-11-28.html#trials"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-extractor-ranking-review-2026-11-28"
+    },
+    {
       "id": "newbrain-native-request-intent-review-2026-11-28",
       "title": "NewBrain uncertainty and request-intent experiments fail qualification",
       "date": "2026-11-28",
