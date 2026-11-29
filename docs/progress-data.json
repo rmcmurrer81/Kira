@@ -1,8 +1,35 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-11-29",
-  "default_id": "newbrain-native-typed-attribute-review-2026-11-29",
+  "default_id": "newbrain-native-relationship-field-review-2026-11-29",
   "milestones": [
+    {
+      "id": "newbrain-native-relationship-field-review-2026-11-29",
+      "title": "NewBrain joint relationship and field fits improve copying but fail qualification",
+      "date": "2026-11-29",
+      "date_basis": "November 29 ET reviewed cold relationship/field comparisons and tokenizer qualification",
+      "status": "working",
+      "track": "Minds and learning",
+      "summary": "On November 29 ET, six checkpoints completed the same 256 held synthetic requests in twelve independent CUDA processes, with byte-identical paired outputs. Control base/role-only/joint fits produced 27/96, 29/96 and 58/96 supported exact answers; marginal-loss base/role-only/joint produced 28/96, 30/96 and 58/96. Correct abstentions were 142/160, 144/160 and 146/160 versus 143/160, 145/160 and 143/160. Every typed gate failed.",
+      "body": [
+        "A separate same-logit decoding comparison restricted direction using the visible anchor field. Supported answers for unchanged/control/marginal heads rose from 30/192, 62/192 and 62/192 to 46/192, 96/192 and 100/192. Correct abstentions were 63/64, 58/64 and 58/64 before and 63/64, 55/64 and 55/64 after. All paired gates failed; no weights or optimizer state changed.",
+        "A retrospective saved-logit replay attributed 22 of 37 control-joint gains and 22 of 36 marginal-joint gains to field logits alone, with 12 and 11 respectively attributable to relationship logits alone and three each to both together. The relationship-only substitution also reproduced all six supported regressions in each joint fit. This is a diagnostic on consumed outputs, not new inference or a qualified checkpoint.",
+        "A strict input-budget audit initially refused 471/768 requests (300/512 fit, 171/256 held) at the fixed 224-token limit. A revised compact header reduced its length from 52 to 19 tokens and admitted 768/768 requests (512/512 fit, 256/256 held); the longest held input was 223 tokens. The revision passed independent byte/token overlap checks against eight earlier banks and between splits. This is tokenizer qualification only: no model comparison on the revised draft has run."
+      ],
+      "boundary": "Reviewed November 29, 2026 ET from committed aggregate summaries and evidence manifests, not independent GPU reruns or private archive extraction. The separate 96-case earlier prose retention gate is unmeasured for current typed candidates and remains a promotion veto. No checkpoint was adopted; accepted Original12 remains 2/12, not rerun. Repository suite reported 112 passed and 35 skipped. Synthetic scores and retrospective substitutions do not establish general dialogue or production readiness.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed relationship and field report",
+          "url": "reports/newbrain-native-relationship-field-review-2026-11-29.html#cold"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-relationship-field-review-2026-11-29"
+    },
     {
       "id": "newbrain-native-typed-attribute-review-2026-11-29",
       "title": "NewBrain improves synthetic answer selection but typed intent and abstention still fail qualification",
