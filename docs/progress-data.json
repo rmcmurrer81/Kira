@@ -1,8 +1,35 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-11-29",
-  "default_id": "newbrain-native-compact-qa-review-2026-11-29",
+  "default_id": "newbrain-native-typed-attribute-review-2026-11-29",
   "milestones": [
+    {
+      "id": "newbrain-native-typed-attribute-review-2026-11-29",
+      "title": "NewBrain improves synthetic answer selection but typed intent and abstention still fail qualification",
+      "date": "2026-11-29",
+      "date_basis": "November 29 ET reviewed matched wording, typed attribute and retrospective intent evidence",
+      "status": "working",
+      "track": "Minds and learning",
+      "summary": "On November 29 ET, a matched wording-breadth cold evaluation compared the unchanged question head with narrow- and wide-wording fits on 192 synthetic requests per head. Supported exact answers were 4/128, 44/128 and 48/128; correct abstentions were 63/64, 49/64 and 50/64. Six independent CUDA workers produced 1,152 raw results with exact within-head agreement. All four pooled direction/wording floors failed.",
+      "body": [
+        "A separate matched typed-attribute study trained two recognition heads for 96 updates each on the same 512 synthetic fit rows with the decoder frozen. The control used joint field loss; treatment added direction and attribute marginal losses. In the separate 256-case cold comparison, unchanged/control/marginals produced 22/192, 64/192 and 54/192 exact supported answers; abstentions were 64/64, 54/64 and 54/64. Exact lookup, swap, reorder and distractor results were each 0/32, 13/32 and 10/32 respectively. The typed gate failed for both fitted heads; every head's two cold runs agreed exactly.",
+        "A read-only retrospective substitution on the consumed typed bank supplied known intent labels. Supplying the requested field alone yielded 124/192, 122/192 and 130/192 supported answers for the unchanged, control and marginal heads, with 53/64, 53/64 and 54/64 correct abstentions. Supplying both role and field yielded 192/192 support and 64/64 abstention for every head. These are label-assisted diagnostics, not independently learned accuracy.",
+        "A proposed bounded field-selection correction has a new 512-row fit and 256-row held text draft with 64 neutral questions per split; exact text overlap checks passed against 3,523 distinct prior packet texts. Actual token-level overlap checks, fresh inference and training remain unrun."
+      ],
+      "boundary": "Reviewed November 29, 2026 ET from committed aggregate summaries and an evidence manifest, not independent GPU reruns or private archive extraction. The earlier 96 prose retention controls remain unmeasured for the typed route; its current input and output formats differ. No checkpoint was adopted; accepted Original12 remains 2/12, not rerun. Synthetic template scores and supplied labels do not establish general dialogue or production readiness. The source repository reported 112 passed and 35 skipped.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed wording and typed attribute report",
+          "url": "reports/newbrain-native-typed-attribute-review-2026-11-29.html#typed"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-typed-attribute-review-2026-11-29"
+    },
     {
       "id": "newbrain-native-compact-qa-review-2026-11-29",
       "title": "NewBrain cold QA replay isolates wording and relation-selection failures",
