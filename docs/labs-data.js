@@ -25,6 +25,32 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-native-shared-retention-review-2026-11-29",
+      "title": "NewBrain shared-readout experiment verifies score influence but fails retention",
+      "date": "2026-11-29",
+      "date_basis": "November 29 ET matched ranking, shared-readout execution and cold historical retention review",
+      "status": "working",
+      "track": "Minds and learning",
+      "summary": "November 29 ET: two four-coefficient shared-readout fits completed 48 CUDA optimizer updates each, using the same 64 typed and 32 earlier-span fit cases. In independent cold comparisons on a separate 96-case synthetic bank, original/supervised/wording-consistency candidates scored 4/48, 3/48 and 3/48 supported typed answers and 15/16, 14/16 and 14/16 correct typed abstentions. Earlier held name spans were 0/24 for all; earlier no-name cases were 8/8 for all. On the separate 96 previously consumed historical cases, selected spans matched the original at 96/96, 90/96 and 90/96. This measures agreement with the archived original, not 90 correct answers. Both trained candidates failed qualification.",
+      "body": [
+        "Before those fits, four independent CUDA processes each reproduced all 96/96 archived earlier-route outputs exactly across two preserved checkpoints, without training. A shared matrix then changed both saved readouts' logits on fabricated features, with nonzero gradients from both routes and exact zero/reset behavior. On 20 complete-route synthetic cases, the coefficient changed scores in all 20/20 but no emitted answer or selected span. This verified shared score influence, not learning. The original saved model and optimizer states remained unchanged.",
+        "A separate matched V2 ranking comparison failed: on the control starting checkpoint, unchanged/cross-entropy/cross-entropy plus ranking scored 28/96, 40/96 and 32/96 supported answers, and 148/160, 116/160 and 112/160 abstentions. On the marginal-loss starting checkpoint the same objectives scored 28/96, 36/96 and 36/96 support and 148/160, 136/160 and 136/160 abstentions. All six versions missed the frozen floors. The ranking objective did not outperform matched cross-entropy."
+      ],
+      "boundary": "Reviewed November 29, 2026 ET from committed aggregate summaries and manifests, not independent GPU reruns or private archive extraction. Cold comparison repeated raw outputs exactly, including wrong answers; a grader byte-decoding error was corrected without rerunning the GPU. The historical set is consumed and only tests retention agreement. Neither new candidate was adopted. Accepted Original12 remains 2/12, not rerun. General conversation and production readiness remain unverified.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed shared-readout and retention report",
+          "url": "reports/newbrain-native-shared-retention-review-2026-11-29.html#cold"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-shared-retention-review-2026-11-29"
+    },
+    {
       "id": "newbrain-native-short-typed-v2-review-2026-11-29",
       "title": "NewBrain V2 cold results isolate paraphrase and field-selection failures",
       "date": "2026-11-29",
