@@ -25,6 +25,32 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-native-short-typed-v2-review-2026-11-29",
+      "title": "NewBrain V2 cold results isolate paraphrase and field-selection failures",
+      "date": "2026-11-29",
+      "date_basis": "November 29 ET reviewed V2 held cold comparisons and source-only preparation",
+      "status": "working",
+      "track": "Minds and learning",
+      "summary": "On November 29 ET, six V2 endpoints completed twelve independent local CUDA processes, with byte-exact paired restarts. Each process preserved 256 raw answer records and 64 FP32 logit frames, with zero optimizer updates and tokenizer calls during replay. Control unchanged/field-only/joint endpoints scored 34/96, 37/96 and 39/96 supported exact answers and 127/160, 126/160 and 126/160 correct abstentions. Marginal-loss unchanged/field-only/joint scored 30/96, 39/96 and 42/96 supported answers and 126/160, 127/160 and 129/160 abstentions. All frozen floors and candidate gates failed.",
+      "body": [
+        "The marginal-loss joint endpoint gained 18 supported answers and lost six versus its unchanged parent; it also lost nine previously correct abstentions despite a net increase of three. On the same consumed bank it scored 30/48 direct questions and 12/48 paraphrases. Rewording turned 22 correct direct answers into unknown; across six endpoints all 355 supported misses had a wrong relationship role, field, or both. The saved-output audit is attribution, not fresh learning.",
+        "A proposed controlled wording and context comparison has 512 fit and 256 held synthetic cases, with 128 held wording pairs and 24 answer-changing assignment swaps. Exact text overlap checks passed; tokenizer limits and token-level overlap are still untested. Eight source tests and four mock restart slots passed after corrected source failures; no model inference or training ran for this proposal."
+      ],
+      "boundary": "Reviewed November 29, 2026 ET from committed aggregate summaries, not independent GPU reruns or private archive extraction. The separate 96-case earlier prose retention check is still open; mock route compatibility is not retention evidence. No checkpoint was adopted; accepted Original12 remains 2/12, not rerun. Repository suite reported 112 passed and 35 skipped. These synthetic results do not establish general conversation or production readiness.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed V2 cold and wording report",
+          "url": "reports/newbrain-native-short-typed-v2-review-2026-11-29.html#cold"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-short-typed-v2-review-2026-11-29"
+    },
+    {
       "id": "newbrain-native-relationship-field-review-2026-11-29",
       "title": "NewBrain joint relationship and field fits improve copying but fail qualification",
       "date": "2026-11-29",
