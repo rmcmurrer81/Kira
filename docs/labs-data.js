@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-11-29",
+  "prepared_on": "2026-11-30",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -24,6 +24,30 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "lisa-right-eye-fit-2026-11-30",
+      "title": "Lisa’s first right-eye fit tests",
+      "date": "2026-11-30",
+      "date_basis": "November 30, 2026 build status; physical camera fit pending.",
+      "status": "development",
+      "project": "Kira World",
+      "track": "Robotics and simulated embodiment",
+      "summary": "Lisa’s first camera carrier and ribbon guide are ready for a dry, unpowered fit check. A separate right-eye rehearsal passed nine code-only aiming checks.",
+      "body": "The rehearsal used synthetic target coordinates and illustrative limits. The next step is to confirm the installed right-eye fit and motion, then test the camera view.",
+      "boundary": "This is not a 3D recording, camera recognition test or demonstration of powered movement. Future footage will distinguish scripted motion, simulation and movement Lisa controls.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Concept illustration of a humanoid robot",
+        "caption": "Concept illustration, not a photo of Lisa’s prototype"
+      },
+      "sources": [
+        {
+          "label": "Companion Robotics build status and limitations",
+          "url": "companion-robotics.html#measured"
+        }
+      ],
+      "project_page": "companion-robotics.html#measured"
+    },
     {
       "id": "newbrain-native-short-typed-v2-review-2026-11-29",
       "title": "NewBrain V2 cold results isolate paraphrase and field-selection failures",

@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-29",
+  "reviewed_on": "2026-11-30",
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
+    {
+      "id": "lisa-right-eye-fit-2026-11-30",
+      "title": "Lisa’s first right-eye fit tests",
+      "date": "2026-11-30",
+      "date_basis": "November 30, 2026 build status; physical camera fit pending.",
+      "status": "development",
+      "project": "Kira World",
+      "track": "Robotics and simulated embodiment",
+      "summary": "Lisa’s first camera carrier and ribbon guide are ready for a dry, unpowered fit check. A separate right-eye rehearsal passed nine code-only aiming checks.",
+      "body": "The rehearsal used synthetic target coordinates and illustrative limits. The next step is to confirm the installed right-eye fit and motion, then test the camera view.",
+      "boundary": "This is not a 3D recording, camera recognition test or demonstration of powered movement. Future footage will distinguish scripted motion, simulation and movement Lisa controls.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Concept illustration of a humanoid robot",
+        "caption": "Concept illustration, not a photo of Lisa’s prototype"
+      },
+      "sources": [
+        {
+          "label": "Companion Robotics build status and limitations",
+          "url": "companion-robotics.html#measured"
+        }
+      ],
+      "project_page": "companion-robotics.html#measured"
+    },
     {
       "id": "newbrain-native-short-typed-v2-review-2026-11-29",
       "title": "NewBrain V2 cold results isolate paraphrase and field-selection failures",
