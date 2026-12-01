@@ -4,6 +4,32 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-chronological-scope-review-2026-12-01",
+      "title": "NewBrain tests scoped requests on chronological stories",
+      "date": "2026-12-01",
+      "date_basis": "December 1 ET review of two separate fresh chronological synthetic comparisons",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 1, 2026 ET: On 96 fresh synthetic chronological questions, isolating the exact requested phrase for support and field selection raised exact answer-and-reason results from 50/96 to 72/96 with no previously correct case or pair lost; its narrow gate passed. On a separate 128-question fresh story comparison, a capability check on isolated properties raised exact answers and reasons from 92/128 to 104/128 with no baseline loss, but failed its predeclared gate. Both comparisons reused the unchanged 10,245-parameter reader, with zero optimizer updates; each reproduced earlier memory outputs and routing checks 96/96 and 28/28. Accepted Original12 remains 2/12, not rerun.",
+      "body": [
+        "In the scoped comparison, known present, changed-story and missing-field answers each rose from 10/16 to 16/16; unsupported refusals rose from 0/16 to 4/16, and both paraphrases from 20/40 to 34/40. On the separate capability comparison, refusals improved from 8/16 to 12/16 in each of three evidence states; ordinary unsupported requests stayed 0/8, ambiguous requests 0/4, and both paraphrases rose from 44/56 to 50/56. Cold CPU pairs matched all 192 and 256 outputs respectively."
+      ],
+      "boundary": "The later gate failed despite twelve corrections and no losses; ordinary unsupported and ambiguous requests remain unresolved. The interface takes one story and one question at a time; conversational history carry is untested. No checkpoint promotion, live routing change or Original12 rerun occurred. Reviewed from committed aggregate results, not independent model reruns.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed chronological story comparison",
+          "url": "reports/newbrain-chronological-scope-review-2026-12-01.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-chronological-scope-review-2026-12-01"
+    },
+    {
       "id": "newbrain-capability-guard-review-2026-12-01",
       "title": "NewBrain declared-property guard passes a narrow synthetic comparison",
       "date": "2026-12-01",
