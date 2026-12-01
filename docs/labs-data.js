@@ -25,6 +25,34 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-request-grounding-review-2026-12-01",
+      "title": "NewBrain tests bounded request understanding and lender selection",
+      "date": "2026-12-01",
+      "date_basis": "December 1 ET reviewed separate fresh synthetic comparisons and saved-score diagnostic",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 1, 2026 ET: On a fresh 96-question synthetic comparison, a bounded request-grounding rule raised exact answer-and-reason results from 64/96 to 90/96 without losing a correct baseline answer. A separate fresh 128-question guarded manufacture-year lender comparison rose from 88/128 to 96/128. Both passed their frozen experimental gates with the unchanged 10,245-parameter reader. Administrative-year requests remained 0/32; accepted Original12 remains 2/12, not rerun.",
+      "body": [
+        "The request-grounding comparison improved unspecified-property declines from 0/16 to 16/16 and explicit outside-schema declines from 2/16 to 12/16; four unfamiliar properties outside the rule taxonomy remained 0/4. Complete wording pairs rose from 6/24 to 20/24. In the separate lender comparison, new manufacture-year wording rose from 24/32 to 32/32 and lender decisions from 112/128 to 120/128; eight target outputs changed, with zero baseline losses or off-target changes. Earlier memory and routing checks were retained at 96/96 and 28/28 in each comparison. Two cold CPU captures per comparison reproduced 192 and 256 outputs respectively.",
+        "Other separate December 1 comparisons using the same saved reader: metadata refusal 100/168 to 132/168 (32/32 target refusals, gate passed); ordinary year lender selection 126/160 to 136/160 (gate failed because gains reached only one family); crossed year wording 120/200 to 176/200 (64/64 supported year, gate passed); hypothetical requests 48/96 to 80/96 and negated year requests 56/96 to 88/96 (32/32 target declines each, both gates passed). These are separate fresh evaluations, not pooled scores. Declining a hypothetical or negated request does not demonstrate a repair of lender selection.",
+        "A separate saved-score diagnosis reopened 224 questions, including 32 matched manufacture-year versus administrative-year pairs. Exact answers and reasons were 32/32 versus 0/32; both types had positive learned support and were assigned manufacture year in 32/32. Correcting only the lender recovered 0/32 administrative cases; supplying the expected unsupported type from the answer key recovered 32/32. This is assisted attribution on consumed data, not fresh inference. Score ranges overlapped, and no cutoff or new classifier was selected. Twelve source syntax checks were planning fixtures, not model outputs."
+      ],
+      "boundary": "All reported gates are bounded opt-in experimental readout comparisons, not independently learned gains. No optimizer update, checkpoint promotion or live routing change is reported for these comparisons. Ordinary unfamiliar administrative properties remain unresolved; broad generalization and production conversation are not established. Accepted Original12 remains 2/12, not rerun. Reviewed committed aggregate summaries and archive manifests, not independently rerun models or private source archives.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed request-grounding and lender comparison",
+          "url": "reports/newbrain-request-grounding-review-2026-12-01.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-request-grounding-review-2026-12-01"
+    },
+    {
       "id": "newbrain-chronological-scope-review-2026-12-01",
       "title": "NewBrain tests scoped requests on chronological stories",
       "date": "2026-12-01",
