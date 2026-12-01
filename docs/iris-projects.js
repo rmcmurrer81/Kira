@@ -307,14 +307,18 @@
     }
     const p=projects[0];let selected=facet;
     if(p.id==='companion-robotics'&&selected==='overview'&&/\b(?:working|control|move|movement|vision|camera|progress|tested|test|built|video|walk|walking)\b/.test(q))return reply(p,'status',data);
+    // December 1.3: keep the new bounded comparison distinct from prior research and its saved-score diagnostic.
+    if(p.id==='newbrain'&&data.content_version>='2026-12-01.3'&&/\b(?:request grounding|manufacture year lender|administrative year diagnosis|latest newbrain result|newbrain latest result|newbrain update)\b/.test(q)&&['overview','status','evidence'].includes(selected)){
+      const r=reply(p,'status',data),parts=p.status.split('\n\n');r.answer=[parts[0],parts[1],...(/administrative year diagnosis/.test(q)?[parts[3]]:[])].join('\n\n');return r;
+    }
     if(p.id==='newbrain'&&data.content_version>='2026-12-01.2'&&/\b(?:scoped readout|chronological loan stories|chronological stories|chronological story|latest newbrain result|newbrain latest result|newbrain update)\b/.test(q)&&['overview','status','evidence'].includes(selected)){
-      const r=reply(p,'status',data);r.answer=p.status.split('\n\n')[0];return r;
+      const r=reply(p,'status',data);r.answer=p.status.split('\n\n')[data.content_version>='2026-12-01.3'?4:0];return r;
     }
     if(p.id==='newbrain'&&data.content_version>='2026-12-01.1'&&/\b(?:capability guard|unfamiliar property|latest newbrain result|newbrain latest result|newbrain update)\b/.test(q)&&['overview','status','evidence'].includes(selected)){
-      const r=reply(p,'status',data);r.answer=p.status.split('\n\n')[data.content_version>='2026-12-01.2'?1:0];return r;
+      const r=reply(p,'status',data);r.answer=p.status.split('\n\n')[data.content_version>='2026-12-01.3'?5:data.content_version>='2026-12-01.2'?1:0];return r;
     }
     if(p.id==='newbrain'&&data.content_version>='2026-11-30.1'&&/\b(?:loan question reader|two actor reader|matched field fit|compact loan prompts|latest newbrain result|newbrain latest result|newbrain update)\b/.test(q)&&['overview','status','evidence'].includes(selected)){
-      const r=reply(p,'status',data);r.answer=p.status.split('\n\n')[data.content_version>='2026-12-01.2'?2:data.content_version>='2026-12-01.1'?1:0];return r;
+      const r=reply(p,'status',data);r.answer=p.status.split('\n\n')[data.content_version>='2026-12-01.3'?6:data.content_version>='2026-12-01.2'?2:data.content_version>='2026-12-01.1'?1:0];return r;
     }
     // Answer concrete questions from the appropriate reviewed evidence facet,
     // rather than rejecting a well-defined subject because of conversational wording.

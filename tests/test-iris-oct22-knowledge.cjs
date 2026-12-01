@@ -1163,3 +1163,7 @@ for(const q of ['What is the latest NewBrain result?','What did NewBrain request
 for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-request-grounding-review-2026-12-01"'));
 for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-request-grounding-review-2026-12-01"'));
 for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-request-grounding-review-2026-12-01.html'),'utf8').includes('id="'+a+'"'));
+
+assert.ok(groundingAsk('What did NewBrain chronological loan stories show?').answer.includes('72/96'));
+assert.ok(groundingAsk('What did NewBrain capability guard show?').answer.includes('112/128'));
+assert.ok(groundingAsk('What did NewBrain administrative-year diagnosis show?').answer.includes('32/32'));
