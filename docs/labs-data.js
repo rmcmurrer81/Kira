@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-11-30",
+  "prepared_on": "2026-12-01",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -24,6 +24,32 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "newbrain-capability-guard-review-2026-12-01",
+      "title": "NewBrain declared-property guard passes a narrow synthetic comparison",
+      "date": "2026-12-01",
+      "date_basis": "December 1 ET reviewed matched synthetic guard comparison and fixed-score diagnostic",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 1, 2026 ET: A declared-property guard passed its frozen 128-question synthetic comparison, raising literal exact answers from 107/128 to 112/128 and exact answer-and-reason results from 101/128 to 106/128. Supported answers stayed 54/64; catalogued unsupported requests improved from 3/8 to 8/8, but unfamiliar unsupported requests stayed 3/8. The unchanged 10,245-parameter reader used identical scores; no training or live routing change occurred. Two cold reader runs matched all 768 emissions each; earlier memory outputs and routing checks reproduced 96/96 and 28/28. Accepted Original12 remains 2/12, not rerun.",
+      "body": [
+        "A subsequent fixed-score replay attributed all five remaining unfamiliar unsupported errors to the support decision: supplying that decision restored 5/5, while correcting only actor or field restored 0/5. Missing-year abstentions were 15/16; correcting the requested field restored the remaining case. Across 48 evidence-change pairs the five scores stayed identical, but replies changed in 39/48. These are consumed-case diagnostics, not fresh inference or evidence of learned generalization."
+      ],
+      "boundary": "The guard passed only its declared-capability contract, with zero previously correct answers, reasons or complete wording pairs lost; unfamiliar properties remain unresolved. No checkpoint was promoted, no live routing changed, and accepted Original12 remains 2/12, not rerun. Reviewed from committed aggregate evidence; no independent model rerun or private archive publication. Not a general conversation or production-readiness claim.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed capability guard comparison",
+          "url": "reports/newbrain-capability-guard-review-2026-12-01.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-capability-guard-review-2026-12-01"
+    },
     {
       "id": "lisa-right-eye-fit-2026-11-30",
       "title": "Lisa’s first right-eye fit tests",
