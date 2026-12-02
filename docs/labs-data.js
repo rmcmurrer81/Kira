@@ -25,6 +25,35 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-saved-revision-review-2026-12-02",
+      "title": "NewBrain tests historical returns and saved timeline revisions",
+      "date": "2026-12-02",
+      "date_basis": "December 2 ET reviewed held comparisons and separate deterministic source and persistence tests",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 2, 2026 ET: NewBrain's opt-in nonactual-item guard corrected 0/32 to 32/32 targeted hypothetical or denied requests and 0/32 to 32/32 complete target follow-ups. A separate completed-return guard corrected 0/24 to 24/24 target refusals, not historical answers. Deterministic historical lookup and saved-context prototypes subsequently passed bounded synthetic checks, including 32/32 returned-item follow-ups, 36/36 question-only saved-context cases and 36/36 saved-revision current-question admission cases. Accepted Original12 remains 2/12, not rerun.",
+      "body": [
+        "Broader wording evaluation: 48/48 protected first questions and 28/28 complete protected follow-ups passed; exploratory results were 32/48 first questions and 40/48 complete sequences. Sixteen exploratory first answers copied active items on hypothetical, denied, historical-return or color requests. Four more historical-only questions and their follow-ups failed source admission and were excluded from model scores.",
+        "The separate nonactual-item comparison preserved 56 protected first packets and 32 protected follow-up packets byte-for-byte; eight protected first questions and 12 full sequences about returns or color were still wrong. The return-refusal comparison preserved 52 protected first packets and 16 protected follow-ups; four color and two active questions mentioning a return remained wrong. Both comparisons retained earlier memory 96/96 and routing 28/28, with zero optimizer steps.",
+        "A source diagnosis showed that altering closed return evidence left the active-only input byte-identical in eight cases. Separate deterministic prototypes passed 47/47 historical source fixtures, 36/36 historical token-binding contract cases and 32/32 complete returned-item follow-ups. This was exact source retrieval and token emission, not neural inference.",
+        "Saved episode restart passed 32/32 frozen cases, including 20 valid restores and 12 invalid-state refusals. Question-only saved context passed 36/36, including 24 valid restores and 12 invalid states. Append-only revision tests passed 20/20 mutation cases (four accepted and 16 rejected) and 20/20 cold probes. Later date authorization passed 40/40 cases, including nine newly covered exact original-year responses. The most recent current-question admission study passed 36/36: 30 legitimate receipt cases matched explicit-story results and six invalid receipts were rejected. Of the 30, 22 matched physical prompt and token evidence, two had no active records and six matched intake rejection."
+      ],
+      "boundary": "The fixed-reader comparisons and deterministic storage/source tests are separate assistant-authored synthetic experiments, not pooled learning scores. Current-question admission tests input parity, not scored answers: no model checkpoint was opened in that study. Historical retrieval and storage used no model forwards or training. The store assumes trusted receipts and a caller-controlled vault; concurrent writers and interrupted publication remain untested. Generalization, real-person memory, unknown training-set overlap and deployment remain unqualified. No checkpoint promoted or live routing changed; accepted Original12 remains 2/12. Reviewed from committed aggregate evidence, not independently rerun.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed historical and saved-context results",
+          "url": "reports/newbrain-saved-revision-review-2026-12-02.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-saved-revision-review-2026-12-02"
+    },
+    {
       "id": "newbrain-loan-memory-review-2026-12-02",
       "title": "NewBrain tests loan identity across turns and explicit transfer roles",
       "date": "2026-12-02",
