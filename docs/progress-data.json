@@ -4,6 +4,34 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-temporal-transfer-review-2026-12-01",
+      "title": "NewBrain tests lending direction and temporal transfer",
+      "date": "2026-12-01",
+      "date_basis": "December 1 ET reviewed separate synthetic held comparisons and source-only loan episode diagnosis",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 1, 2026 ET: In a fresh 160-question synthetic temporal-transfer comparison, exact answers and reasons rose from 124/160 to 160/160 (literal answers 127/160 to 160/160). A separate single-active-direction comparison rose from 128/160 to 160/160 on exact answers and reasons. Both passed frozen experimental gates using the fixed reader; accepted Original12 remains 2/12, not rerun in these comparisons.",
+      "body": [
+        "Four other separate frozen comparisons passed: document-source constraints raised exact answers and reasons from 112/160 to 160/160; relative-date requests from 128/160 to 160/160; lender metadata on refusals improved defined lender grades from 128/144 to 144/144 while exact answers and reasons stayed 144/160; unresolved lending direction raised exact answers and reasons from 104/160 to 152/160, with 48/48 target refusals. Document contents and calendar arithmetic were not tested because the input lacks that evidence.",
+        "The single-direction comparison kept 96/96 protected controls correct. In the harder dated transfer comparison, correct lender grades rose from 92/128 to 128/128; all 64 protected controls stayed correct, paraphrase groups rose from 56/80 to 80/80, and third-party distractor cases from 2/16 to 16/16. Two independent CPU captures reproduced all 320 emissions per run for each comparison. Earlier memory outputs and routing checks were retained at 96/96 and 28/28. These are separate structured synthetic decks, not pooled scores.",
+        "A subsequent source-only diagnosis exposed a follow-up failure: all 32/32 fabricated same-lender, same-borrower, same-item replacement loans were incorrectly marked ready, including 16 same-day replacements. The other 96/128 source routes matched their specified status. A separate process reproduced all 128 traces; no model or tokenizer was run for this diagnosis. In an earlier archived real CPU follow-up test, 30/48 first answers, 56/56 conditional ready follow-ups and 60/96 complete sequences were correct; 21 conditionally correct follow-ups followed a wrong first answer. An 80-sequence future policy is frozen, not executed."
+      ],
+      "boundary": "All results are bounded opt-in structured-story experiments, not independently learned gains or general conversation competence. No optimizer updates, checkpoint promotion or live routing change are claimed. The remaining loan-episode identity error is unresolved; the perfect first-turn scores do not establish correct follow-up memory. Accepted Original12 remains 2/12. Committed aggregate summaries and selected archive manifests were reviewed; model experiments were not independently rerun.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed temporal-transfer and direction comparisons",
+          "url": "reports/newbrain-temporal-transfer-review-2026-12-01.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-temporal-transfer-review-2026-12-01"
+    },
+    {
       "id": "newbrain-request-grounding-review-2026-12-01",
       "title": "NewBrain tests bounded request understanding and lender selection",
       "date": "2026-12-01",
