@@ -1263,3 +1263,6 @@ assert.ok(dec4bAsk('What is the latest progress on Lisa right eye?').answer.incl
 for(const page of ['newbrain.html','updates.html','companion-robotics.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-vision-writer-review-2026-12-04"'));
 for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-vision-writer-review-2026-12-04"'));
 for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-vision-writer-review-2026-12-04.html'),'utf8').includes('id="'+a+'"'));
+
+assert.ok(dec4bPack.projects.find(p=>p.id==='companion-robotics').limits.includes('observation-only camera test'));
+assert.ok(fs.readFileSync(path.join(docs,'companion-robotics.html'),'utf8').includes('A powered axis must wait until independent Stop'));
