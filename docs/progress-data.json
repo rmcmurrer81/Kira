@@ -4,6 +4,35 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-vision-writer-review-2026-12-04",
+      "title": "NewBrain tests offline visual recognition and evidence-grounded replies",
+      "date": "2026-12-04",
+      "date_basis": "December 4 ET reviewed separate committed synthetic vision, GPU writer and CPU objective checks",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 4, 2026 ET: A synthetic RGB camera-path pilot and separate recognition benchmark measured NewBrain's eye decisions without physical hardware. A scratch action adapter improved 25/30 to 29/30 but failed its 30/30 promotion gate. Shape recognition reached 18/30 and workshop objects 21/30; both missed the 24/30 prerequisite for person-presence tests. Accepted Original12 remains 2/12, not rerun.",
+      "body": [
+        "A Pi-compatible frame producer sends RGB data while the desktop detector derives observations and the NewBrain adapter selects high-level actions. The original adapter and virtual controller each matched 23/24 pixel cases; all 10/10 Stop, freshness and restart checks and nine wire-protocol checks passed. Local TCP loopback produced a GPU look request with zero movement. The scratch 29/30 adapter retained 9/9 original and 24/24 temporal cases but remains experimental.",
+        "On 80 separate held synthetic frames, the detector recognized 18/30 known shapes and 21/30 workshop objects, with 10/10 and 9/10 unknown-or-empty cases correct respectively. The unchanged action adapter scored 26/40 and 28/40 against scene expectations (23/40 and 27/40 given detector input). An unfamiliar oval was mislabeled; a label-only swap left action outputs unchanged. Recognition is a separate detector function, not demonstrated semantic understanding by NewBrain. No person-presence or identity test ran.",
+        "Separate GPU writer tests: baseline, matched control and whole-clause candidate each scored 11/128 complete replies; correct refusal reasons remained 0/48, and older location answers fell from 11/11 to 6/11 in both trained copies. A different fixed-writer reader-status handoff scored 23/128 original, 23/128 matched neutral prose and 24/128 conditioned, with 0/48 correct refusal reasons in every lane. Both gates failed. A new answer-or-decline loss passed CPU tokenizer and gradient checks only: zero model forwards or optimizer updates, no writing-quality result.",
+        "A separate simulated mixed-affect replay improved expected labels, causes and coping choices from 6/13 to 13/13, with exact cold replays and all reported isolation, uncertainty and memory controls passing. No free emotional conversation or subjective feelings were demonstrated."
+      ],
+      "boundary": "Bounded synthetic software tests only; no physical camera, motor motion, live profile, person detection, identity recognition, or live adoption was demonstrated. No checkpoint was promoted. Accepted Original12 remains 2/12, not rerun. Reviewed committed aggregate summaries and evidence manifests, not independently rerun; no private assets published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed synthetic recognition and writer comparisons",
+          "url": "reports/newbrain-vision-writer-review-2026-12-04.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-vision-writer-review-2026-12-04"
+    },
+    {
       "id": "newbrain-person-turn-review-2026-12-04",
       "title": "NewBrain tests actual two-turn memory and explicit lender selection",
       "date": "2026-12-04",
