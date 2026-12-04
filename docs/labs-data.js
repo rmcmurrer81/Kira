@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-03",
+  "prepared_on": "2026-12-04",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -24,6 +24,35 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "newbrain-person-turn-review-2026-12-04",
+      "title": "NewBrain tests actual two-turn memory and explicit lender selection",
+      "date": "2026-12-04",
+      "date_basis": "December 4 ET reviewed committed offline two-turn and fixed-reader results, and separate December 3 simulated supply evidence",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 4, 2026 ET: An offline fixed-reader pilot scored 30/33 jointly correct two-turn cases across three separate fictional journals, with 33/33 literal follow-up answers or typed rejections. A separate explicit manufacture-year lender repair raised joint exactness from 54/60 to 60/60. Earlier memory 96/96 and routing 28/28 reproduced. Virtual vocal-tract speech remains unintelligible in the latest automated test (0/4). Accepted Original12 remains 2/12, not rerun.",
+      "body": [
+        "Actual two-turn pilot: The emitted first response selected the next question rather than a supplied expected answer. First answer and marks, follow-up answer and reason, and both turns jointly were each 30/33. Returned and re-lent object guards were 3/3 each; six cross-profile access attempts were refused. Two cold starts reproduced all 33 packets. All three strict failures began with an item question worded as “Which device”, misclassified as an unsupported property; the subsequent refusal was consistent with the actual first answer. This is not a two-agent sandbox.",
+        "Separate fixed-reader correction: an initial attempt improved 56/60 to 57/60 but misread a returned field/status pair. A correction on a second fresh 60-prompt deck improved joint answer, reason, field and lender from 54/60 to 60/60; supported answers rose 27/33 to 33/33, abstentions stayed 27/27, and 39/39 protected packets were byte-exact. Explicit year requests rose 15/21 to 21/21. Two cold runs matched 60/60; the 10,245-parameter reader and tokenizer were unchanged. Exact questions and actors had no overlap with 69 inspected decks, but carrier families were reused and the implementation and evaluation were assistant-authored.",
+        "Dated simulated supply evidence (December 3 study): both policies completed 150/150 tasks with 55 top-quality tasks each. The scoped policy reduced inspections from 24 to 5, and total simulated cost from 172 to 169.25, while blocked attempts rose from 16 to 18. Ten valid notices were used with zero incorrect exclusions; 50/50 stored synthetic profiles and evidence journals replayed exactly. These are simulated decisions, not live purchases or a general learning score.",
+        "Speech detection and synthesis are separate. The full-waveform speech gate passed 12/12 known synthetic phrases and kept 4/4 non-speech clips quiet (raw input left 1/4 quiet); cold results matched 18/18. In the actual virtual-fold/tract test, the gate admitted 4/4 generated clips and kept 4/4 negative clips quiet, but the recognizer scored 0/4 generated clips and 2/4 matched reference clips. Two matched references decoded the intended phrase while both virtual renders returned empty transcripts. Separately saved posterior-cavity presets changed vowel spectra with unchanged duration, fold drive, velum drive and injected noise; intelligibility and listening qualification remain unestablished."
+      ],
+      "boundary": "These are separate bounded offline, assistant-authored research comparisons, not neural retraining, general conversation, consciousness, human emotion, a two-agent sandbox, or physical robotics. The virtual voice word gate failed; fresh listening and broader reader evaluation remain open. No checkpoint promotion or live adoption established. Accepted Original12 remains 2/12. Reviewed committed aggregate summaries and evidence manifests, not independently rerun. No private research assets or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed actual two-turn and lender-selection results",
+          "url": "reports/newbrain-person-turn-review-2026-12-04.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-person-turn-review-2026-12-04"
+    },
     {
       "id": "newbrain-person-regulation-review-2026-12-03",
       "title": "NewBrain tests persistent personal state, strategy learning and experimental speech",

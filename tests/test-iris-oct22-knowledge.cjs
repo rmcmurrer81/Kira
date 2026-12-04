@@ -22,16 +22,18 @@ const dec2bFilename='knowledge/iris-projects-2026-12-02-2.json';
 const dec2bRaw=fs.readFileSync(path.join(docs,dec2bFilename),'utf8');
 const dec3Filename='knowledge/iris-projects-2026-12-03-1.json';
 const dec3Raw=fs.readFileSync(path.join(docs,dec3Filename),'utf8');
+const dec4Filename='knowledge/iris-projects-2026-12-04-1.json';
+const dec4Raw=fs.readFileSync(path.join(docs,dec4Filename),'utf8');
 const data=JSON.parse(raw);
 const loader=fs.readFileSync(path.join(docs,'iris.js'),'utf8');
 const moduleCode=fs.readFileSync(path.join(docs,'iris-projects.js'),'utf8');
 const irisPage=fs.readFileSync(path.join(docs,'iris.html'),'utf8');
-assert.ok(loader.includes("PROJECT_NOTES='"+dec3Filename+"'"));
+assert.ok(loader.includes("PROJECT_NOTES='"+dec4Filename+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
-assert.equal(createHash('sha256').update(dec3Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(irisPage.includes('iris.js?v=2026-12-03.1'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-03.1'));
+assert.equal(createHash('sha256').update(dec4Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
+assert.ok(irisPage.includes('iris.js?v=2026-12-04.1'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-04.1'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
@@ -72,7 +74,7 @@ assert.equal(iris.validate(JSON.parse(fs.readFileSync(path.join(docs,'knowledge/
 for(const v of ['192','2,304','3/384','1/384','0/384','6/128','71/128','2/384','3/384','382/384','383/384','1/64','6/64','121/192','407/4,032','458/4,032','2/12'])assert.ok(data.projects.find(p=>p.id==='newbrain').status.includes(v),'Latest query transfer metric '+v);
 for(const [file,a] of [['newbrain.html','newbrain-joint-query-transfer-review-2026-11-22'],['updates.html','newbrain-joint-query-transfer-review-2026-11-22'],['reports/newbrain-query-transfer-review-2026-11-22.html','training'],['reports/newbrain-query-transfer-review-2026-11-22.html','transfer'],['reports/newbrain-query-transfer-review-2026-11-22.html','mechanism'],['reports/newbrain-query-transfer-review-2026-11-22.html','limits']])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('id="'+a+'"'),'Missing query-transfer anchor '+file+'#'+a);
 for(const f of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('"id": "newbrain-joint-query-transfer-review-2026-11-22"'));
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-03.1'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-04.1'));
 assert.ok(iris.answer({iris_projects:data,topics:[],sources:{}},'What is the latest NewBrain result?','',[],null)?.answer.includes('3/384'));
 const prior225=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-11-22-5.json'),'utf8'));
 assert.equal(iris.validate(prior225),prior225);
@@ -404,7 +406,7 @@ for(const [f,anchor] of [['newbrain.html','newbrain-v3-closed-2026-11-05'],['kir
  assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('id="'+anchor+'"'),'Missing Nov5 source '+f+'#'+anchor);
 }
 const datedProgress=JSON.parse(fs.readFileSync(path.join(docs,'progress-data.json'),'utf8'));
-assert.equal(datedProgress.reviewed_on,'2026-12-03');
+assert.equal(datedProgress.reviewed_on,'2026-12-04');
 for(const id of ['newbrain-pathway-v3-closed-2026-11-05','avatar-v12-v9-rejected-2026-11-05'])assert.ok(datedProgress.milestones.some(m=>m.id===id),'Missing Nov5 timeline '+id);
 const priorNov44=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-11-04-4.json'),'utf8'));
 assert.equal(iris.validate(priorNov44),priorNov44,'Preserve previous Nov4.4 reviewed knowledge and original source anchors');
@@ -507,7 +509,7 @@ for(const x of ['LATEST NOV01 RETRIEVAL ONLY','800 calls','34/37','23/37','0/37'
 assert.equal(priorNov111.projects.find(p=>p.id==='newbrain').source,'updates.html#kira-world-hardware-and-worldbuilding-2026-11-08');
 for(const [page,anchor] of [['newbrain.html','newbrain-opt-in-context-selection-2026-11-01'],['updates.html','newbrain-historical-context-selection-2026-11-01'],['reports/newbrain-opt-in-historical-context-2026-11-01.html','historical-context-qualification']])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="'+anchor+'"'),'Missing Nov1 anchor '+page);
 // The picture timeline uses a new Nov 6.3 cache key for the two new V68 research milestones.
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-03.1'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-04.1'));
 const priorOct314=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-10-31-4.json'),'utf8'));
 assert.equal(iris.validate(priorOct314),priorOct314,'Preserve prior Oct31.4 immutable public pack');
 for(const q of ['LATEST OCT31 EXECUTED MEMORY RETRIEVAL','25/30','0/30','24/30','Original12 accepted 2/12'])assert.ok(priorNov111.projects.find(p=>p.id==='newbrain').status.includes(q),'Missing latest retrieval result '+q);
@@ -694,7 +696,7 @@ for(const id of ['newbrain-six-group-rehearsal-2026-11-05','avatar-head-v7-clear
 assert.ok(timelineText.includes('"prepared_on": "2026-12-03"'),'Current picture timeline review date missing');
 for(const id of ['newbrain-content-readout-boundary-2026-11-02','avatar-workspace-identity-2026-11-02'])assert.ok(timelineText.includes('"id": "'+id+'"'),'Nov2 picture timeline milestone missing: '+id);
 const timelineData=JSON.parse(timelineText.replace(/^[\s\S]*?window\.KIRA_LABS_TIMELINE\s*=\s*/,'').replace(/;\s*$/,''));
-assert.equal(timelineData.prepared_on,'2026-12-03');
+assert.equal(timelineData.prepared_on,'2026-12-04');
 for(const id of ['newbrain-v3-closed-negative-2026-11-05','avatar-v12-head-v9-body-failed-2026-11-05'])assert.equal(timelineData.milestones.find(m=>m.id===id)?.date,'2026-11-05','Missing Nov5 picture milestone '+id);
 for(const id of ['newbrain-v9-fixed-study-failed-2026-11-04','avatar-v11-rejected-body-v7-2026-11-04'])assert.equal(timelineData.milestones.find(m=>m.id===id)?.date,'2026-11-04','Missing Nov4 picture milestone '+id);
 for(const id of ['newbrain-content-mean-qualification-failed-2026-11-02','newbrain-content-readout-boundary-2026-11-02','avatar-workspace-identity-2026-11-02']){
@@ -705,7 +707,7 @@ assert.match(timelineData.milestones.find(m=>m.id==='avatar-workspace-identity-2
 assert.match(timelineData.milestones.find(m=>m.id==='newbrain-content-mean-qualification-failed-2026-11-02').body,/216 genuine teaching updates/);
 
 const progress=JSON.parse(fs.readFileSync(path.join(docs,'progress-data.json'),'utf8'));
-assert.equal(progress.reviewed_on,'2026-12-03');
+assert.equal(progress.reviewed_on,'2026-12-04');
 for(const milestone of ['avatar-motion-software-2026-10-31','newbrain-native-api-agreement-2026-10-31','newbrain-a108-native-reply-diagnostic-2026-10-31','avatar-source109-connection-2026-10-31'])assert.ok(progress.milestones.some(m=>m.id===milestone),'Missing Oct31 milestone '+milestone);
 assert.ok(progress.milestones.some(m=>m.id==='newbrain-continuing-lesson-a98-persistence-2026-10-30'),'A98 timeline entry missing');
 assert.ok(progress.milestones.some(m=>m.id==='newbrain-word-study-a87-a92-2026-10-30'),'A87/A92 dated milestone missing');
@@ -1229,3 +1231,17 @@ assert.ok(dec3Ask('What did NewBrain temporal transfer show?').answer.includes('
 for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-person-regulation-review-2026-12-03"'));
 for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-person-regulation-review-2026-12-03"'));
 for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-person-regulation-review-2026-12-03.html'),'utf8').includes('id="'+a+'"'));
+
+// December 4.1: new immutable pack and current answer paths.
+const dec4Pack=iris.validate(JSON.parse(dec4Raw));
+assert.equal(dec4Pack.content_version,'2026-12-04.1');
+assert.equal(dec4Pack.reviewed_on,'2026-12-04');
+assert.deepEqual(dec4Pack.projects.filter(p=>p.id!=='newbrain'),dec3Pack.projects.filter(p=>p.id!=='newbrain'));
+assert.ok(dec4Raw.length<Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]));
+const dec4Ask=q=>iris.answer({iris_projects:dec4Pack,topics:[],sources:{}},q,'',[],null);
+for(const q of ['What is the latest NewBrain result?','What did NewBrain two-turn pilot show?','What did NewBrain explicit lender correction show?','What did NewBrain speech detection show?']){const a=dec4Ask(q);assert.equal(a?.id,'newbrain',q);for(const v of ['30/33','60/60','96/96','28/28','0/4','2/12'])assert.ok(a.answer.includes(v),q+' '+v);}
+assert.ok(dec4Ask('What did NewBrain fictional identity show?').answer.includes('23/23'));
+assert.ok(dec4Ask('What did NewBrain saved revision show?').answer.includes('36/36'));
+for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-person-turn-review-2026-12-04"'));
+for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-person-turn-review-2026-12-04"'));
+for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-person-turn-review-2026-12-04.html'),'utf8').includes('id="'+a+'"'));

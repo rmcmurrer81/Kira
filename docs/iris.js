@@ -20,8 +20,8 @@
   'knowledge/projects-2026-09-12-1.json':null
  });
  // Immutable release path: never overwrite a pack needed by a cached loader.
- const PROJECT_NOTES='knowledge/iris-projects-2026-12-03-1.json';
- const PROJECT_SHA256='d82b75d4fd04bba0291931244f828a15bdd714a75a9aaeda2ec2db69c88b206e';
+ const PROJECT_NOTES='knowledge/iris-projects-2026-12-04-1.json';
+ const PROJECT_SHA256='ade1f0e4aefaa3886b2e2f82f70f27c3a0e3e333f20cc6c0fd9a850d7f95b445';
  const status=document.getElementById('guide-status'),send=document.getElementById('send-question');
  const nativeFetch=window.fetch.bind(window);
  async function blobHash(text){
@@ -57,7 +57,7 @@
    const url=new URL(PROJECT_NOTES,location.href).href;
    const response=await nativeFetch(url,{method:'GET',credentials:'omit',cache:'no-store',signal:controller.signal});
    if(!response.ok)throw Error('Current project notes unavailable');
-   const text=await response.text();if(text.length>212000)throw Error('Project notes too large');
+   const text=await response.text();if(text.length>250000)throw Error('Project notes too large');
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),n=>n.toString(16).padStart(2,'0')).join('');
    if(digest!==PROJECT_SHA256)throw Error('Project notes integrity mismatch');
    return window.KiraIrisProjects.validate(JSON.parse(text));
