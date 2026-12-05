@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-04",
+  "prepared_on": "2026-12-05",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -24,6 +24,35 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "newbrain-writer-folds-review-2026-12-05",
+      "title": "NewBrain isolates writer failures and validates virtual vocal-fold numerics",
+      "date": "2026-12-05",
+      "date_basis": "December 5 reviewed committed synthetic and numerical experiments",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 5, 2026: supplying a relationship opening improved complete synthetic answers from 0/24 to 4/24, while isolated GPU virtual vocal-fold dynamics matched the numerical reference and cold restart. These are separate diagnostics, not a new accepted writer or intelligible speech.",
+      "body": [
+        "Two matched scratch writer fits ran 32 GPU updates per arm. The post-copy objective left complete answers at 2/40 in all three lanes; older exact location packets fell from 11/11 to 5/11 and other replies from 25/25 to 20/25 in both trained copies. A separate rehearsal comparison left complete answers at 0/48 and reasoned refusals at 0/16 in all lanes; earlier location packets fell from 11/11 to 2/11 in both fitted copies. Both gates failed; no checkpoint was promoted.",
+        "The unchanged writer copied 24/24 source values with or without a supplied grammatical opening. Complete answers improved from 0/24 to 4/24 in the assisted diagnostic, but holder answers remained 0/12, required continuations 0/4 and reasoned refusals 0/16. Earlier exact packets remained 11/11 and 25/25. Zero optimizer updates occurred. A subsequent source-only audit found identical post-copy first actions in 17/24 paired answers and identical suffixes in 15/24; it did not rescore or run the model.",
+        "Separate virtual-voice numerical tests exercised static and changing tract geometry, signed airflow and isolated vocal folds on a GPU. All six moving-tract conditions matched the original reference within frozen tolerances. Four signed airflow fixtures passed bitwise streaming and cold restoration after a failed initial summation. Five isolated fold cases compared 512 endpoints each at 192 kHz; maximum airflow difference from the CPU reference was zero and maximum endpoint energy difference was 6.16e-33 J. A fresh process restored after substep 193 and reproduced all remaining 319 endpoints per case bit for bit.",
+        "Two fictional stores passed 16/16 structured correction and isolation checks. The native writer included the correction reason in 2/2 relevant follow-ups but attributed the correction correctly in 0/2 and produced invalid explanatory frames. These are separate structured-memory and native-writing measurements, not unrestricted conversation."
+      ],
+      "boundary": "Offline synthetic and numerical experiments only. No synchronized intelligible speech, physical mouth movement, or live adoption was established. Accepted Original12 remains 2/12, not rerun. Reviewed committed summaries and selected manifests, not independently rerun; no private research files or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed writer, memory and virtual vocal-fold experiments",
+          "url": "reports/newbrain-writer-folds-review-2026-12-05.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-writer-folds-review-2026-12-05"
+    },
     {
       "id": "newbrain-gaze-memory-writer-review-2026-12-04",
       "title": "NewBrain tests deliberate virtual gaze, timed memory and grounded writing",
