@@ -4,6 +4,36 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-capacity-companion-review-2026-12-05",
+      "title": "NewBrain tests larger native capacity and companion conversation grounding",
+      "date": "2026-12-05",
+      "date_basis": "December 5 reviewed committed native capacity, fictional conversation and contrast objective preflight experiments",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 5, 2026: a matched native model capacity experiment and separate fictional companion evaluations failed their qualification targets. A new contrast objective passed numerical preflight, not a trained-model evaluation.",
+      "body": [
+        "Separate 26,747,392- and 54,938,112-parameter scratch models each completed 128 updates using the same 512 examples, 117,071 input tokens and 8,864 assistant targets. On 256 held questions across 64 four-turn fictional conversations, complete raw answers were 17/256 versus 11/256, direct relationships 0/64 versus 1/64, follow-ups 0/64 each, corrections 0/64 each, complete uncertainty 17/64 versus 10/64 and earlier exact answers 8/36 versus 9/36. Follow-ups reused actual earlier replies. The larger model failed its frozen gate. This is a bounded capacity comparison, not evidence that all larger models perform worse.",
+        "On a separate 24-conversation fictional sandbox, both saved and paired-training 26.75M checkpoints scored 0/24 for factual accuracy, continuity and target behavior, and 0/6 for appropriate uncertainty. One masked assistant review rated natural wording 3/24 versus 1/24. Four transcripts per arm restored exactly after restart, but recall targets failed. Transcript storage and model recall are distinct.",
+        "A zero-update diagnostic with 48 fresh fictional prompts found 0/32 correct supported free replies, 2/16 appropriate uncertainty and 43/48 unrelated replies. Supplying the grammatical opening recovered 0/32 facts; both factual choices were correct in 0/16 matched evidence switches. A stock reply outranked all tested story clauses in 48/48 finite likelihood comparisons. A separate cold process replayed 36/36 saved native replies exactly; replay is not proof of factual accuracy.",
+        "A separate prospective matched contrast-loss trial compiled 256 gold examples per arm, with identical exposure and 64 proposed updates. Actual CUDA dry checks on two batches found 75 finite gradient tensors in each, with zero optimizer updates. A mock launcher completed 64 simulated steps per arm and four boundary receipts; mock transport delivered 96 warm replies and reproduced 24 saved-token returns. The real matched comparison and held evaluation remain unrun.",
+        "Read-only analysis of earlier native voice waveforms found changes of 29.3% and 33.3% of original nasal-window RMS in two clips, compared with 1.0% and 1.6% at mid-vowel. No new synthesis or listening score was produced."
+      ],
+      "boundary": "Offline synthetic and numerical research only. No checkpoint promotion, independent grounded companion conversation, intelligible speech or live adoption established. Accepted Original12 remains 2/12, not rerun. Committed aggregate summaries reviewed; experiments not independently rerun. No private files, raw transcripts or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed native capacity and companion conversation evidence",
+          "url": "reports/newbrain-capacity-companion-review-2026-12-05.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-capacity-companion-review-2026-12-05"
+    },
+    {
       "id": "newbrain-relationship-gradient-review-2026-12-05",
       "title": "NewBrain isolates relationship-writing failures and verifies a new gradient objective",
       "date": "2026-12-05",
