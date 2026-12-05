@@ -4,6 +4,36 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-relationship-gradient-review-2026-12-05",
+      "title": "NewBrain isolates relationship-writing failures and verifies a new gradient objective",
+      "date": "2026-12-05",
+      "date_basis": "December 5 reviewed committed synthetic relationship and writer gradient experiments",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 5, 2026: matched scratch writer fits regressed on exact follow-ups, and unchanged-model question switches exposed persistent role confusion. A new complete-claim gradient term passed integration checks, but has not been trained or scored on reserved prompts.",
+      "body": [
+        "Two same-size scratch writers each completed 128 Adam updates on the RTX 5060 Ti. The control and treatment differed only in the complete-reply margin weight (zero versus 0.25). Both fell from 12/256 to 1/256 complete fitting-bank follow-ups, with correct uncertainty at 0/48. Older exact retention fell from 25/25 to 20/25 and 11/11 to 1/11 in both arms. Neither qualified; held prompts remained closed.",
+        "On the unchanged writer, eight synthetic signer/holder scenes produced 0/128 exact free replies; 128/128 used licensed source tokens. All 32/32 paired same-literal free replies were identical when the requested role changed. On the 64 same-person forced-choice pairs, both full choices were correct in 0/64. These forced lexical comparisons are separate from free generation, and exact matching may miss valid paraphrases.",
+        "An offline repair-dialogue pilot reused the model's actual prior reply tokens: 0/6 applicable rubric matches, versus 0/4 in the user-only lane. After loading the saved scene transcript the new question scored 0/2; fresh-context controls also scored 0/2. Cold replay reproduced raw outputs exactly, but persistent learned person state was not tested.",
+        "A separate full-claim objective ran through the saved GPU writer without updating it. Across 16 batches, the added term produced the expected gradient sign at 560 ordinary positions, zero direct gradient into pointer and copy-gate output rows, and maximum gradient additivity residual 7.45e-09. The unchanged model preserved 25/25 older native and 11/11 location replies. A tokenizer-only worker qualified 64 reserved frames; neither model arm has scored them. This verifies gradient plumbing, not learned answer quality.",
+        "Read-only analysis of earlier virtual fold airflow in the 177–232 ms window found zero-flow frames increased from 22.50% to 26.17% with a narrower gap. Both rising and falling maximum flow rates declined. No new waveform or listening score was produced; the available mechanical checkpoint was not a per-substep contact measurement."
+      ],
+      "boundary": "Offline synthetic and numerical diagnostics only. No usable independent repair dialogue, checkpoint promotion, intelligible speech, or live adoption established. Accepted Original12 remains 2/12, not rerun. Reviewed committed summaries and selected manifests; experiments not independently rerun. No private files or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed relationship, repair dialogue and gradient diagnostics",
+          "url": "reports/newbrain-relationship-gradient-review-2026-12-05.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-relationship-gradient-review-2026-12-05"
+    },
+    {
       "id": "newbrain-repair-acoustic-review-2026-12-05",
       "title": "NewBrain tests repair dialogue and accelerates virtual vocal-fold simulation",
       "date": "2026-12-05",
