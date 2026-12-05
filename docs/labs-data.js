@@ -25,6 +25,36 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-companion-replay-grounding-review-2026-12-05",
+      "title": "NewBrain verifies native conversation replay and investigates peer feedback",
+      "date": "2026-12-05",
+      "date_basis": "December 5 reviewed committed native replay, peer-source routing and release-scoring experiments",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 5, 2026: the unchanged native companion model reproduced actual saved dialogue endings and historical replies after restart. A separate sandbox audit identified repeated peer wording; a scratch source-routing fix passed mocked turns only.",
+      "body": [
+        "The unchanged 26.75M native model ran 24 fictional four-turn conversations and generated 96 valid UTF-8 warm replies with genuine end tokens. A fresh native process reconstructed the conversations using actual earlier replies and reproduced 24/24 final replies exactly in tokens, bytes and stops. Only five distinct correction-turn replies and seven distinct final replies appeared across the 24 cases. Semantic grading of factual answers, source attribution and uncertainty is pending; exact replay is not evidence of understanding.",
+        "After two retained historical replay adapter failures, the corrected read-only phase made 41 native calls for 36 historical answers. All 36/36 matched the earlier raw answers; the separate protected writer comparison was 19/36. No weights were updated. Peak process RAM was 1.40 GiB and peak allocated VRAM 148.6 MiB for the successful baseline phases.",
+        "A read-only audit of a separate two-participant sandbox found the same color word in 77/161 and 74/161 replies in a fixed 322-reply log prefix. The previous peer reply is supplied as context, and the chronology supports a feedback-loop hypothesis, not proof of the initial cause or of any real-world observation. No room sensor was present. A scratch adapter separated attributed peer speech, private notes and verified participant-owned observations; 24/24 mocked turns passed. No native model run or live sandbox modification qualified this change.",
+        "On local CUDA, two frozen fitting batches changed gradients in 75/75 tensors each when comparing the proposed contrast loss with the control; no optimizer or weight update ran. A separate offline runner passed 14/14 mocked stages and rejected eight injected faults, including incorrect checkpoint and held-key access. Its 288 warm turns, 72 cold returns and 108 historical checks were simulated. The frozen 48-update matched scratch experiment and held semantic evaluation remain unrun in the reviewed evidence.",
+        "An oral-release scorer passed synthetic timing fixtures, detecting onset offsets of 1 ms early and 4 ms late while rejecting a one-sample spike. Native acoustic release timing, listening clarity and physical mouth operation remain unmeasured."
+      ],
+      "boundary": "Offline fictional dialogue, read-only audit and synthetic software/acoustic fixtures only. No qualified semantic conversation improvement, checkpoint promotion, live sandbox adoption or intelligible speech demonstrated. Accepted Original12 remains 2/12, not rerun. Committed aggregate summaries reviewed, not independently rerun; no private transcripts or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed native replay and peer-grounding evidence",
+          "url": "reports/newbrain-companion-replay-grounding-review-2026-12-05.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-companion-replay-grounding-review-2026-12-05"
+    },
+    {
       "id": "newbrain-capacity-companion-review-2026-12-05",
       "title": "NewBrain tests larger native capacity and companion conversation grounding",
       "date": "2026-12-05",

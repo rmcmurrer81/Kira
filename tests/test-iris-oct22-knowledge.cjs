@@ -36,16 +36,18 @@ const dec5cFilename='knowledge/iris-projects-2026-12-05-3.json';
 const dec5cRaw=fs.readFileSync(path.join(docs,dec5cFilename),'utf8');
 const dec5dFilename='knowledge/iris-projects-2026-12-05-4.json';
 const dec5dRaw=fs.readFileSync(path.join(docs,dec5dFilename),'utf8');
+const dec5eFilename='knowledge/iris-projects-2026-12-05-5.json';
+const dec5eRaw=fs.readFileSync(path.join(docs,dec5eFilename),'utf8');
 const data=JSON.parse(raw);
 const loader=fs.readFileSync(path.join(docs,'iris.js'),'utf8');
 const moduleCode=fs.readFileSync(path.join(docs,'iris-projects.js'),'utf8');
 const irisPage=fs.readFileSync(path.join(docs,'iris.html'),'utf8');
-assert.ok(loader.includes("PROJECT_NOTES='"+dec5dFilename+"'"));
+assert.ok(loader.includes("PROJECT_NOTES='"+dec5eFilename+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
-assert.equal(createHash('sha256').update(dec5dRaw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(irisPage.includes('iris.js?v=2026-12-05.4'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-05.4'));
+assert.equal(createHash('sha256').update(dec5eRaw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
+assert.ok(irisPage.includes('iris.js?v=2026-12-05.5'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-05.5'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
@@ -1354,3 +1356,17 @@ assert.ok(dec5dAsk('What did NewBrain deliberate gaze show?').answer.includes('4
 for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-capacity-companion-review-2026-12-05"'));
 for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-capacity-companion-review-2026-12-05"'));
 for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-capacity-companion-review-2026-12-05.html'),'utf8').includes('id="'+a+'"'));
+
+// December 5 fifth reviewed release.
+const dec5ePack=iris.validate(JSON.parse(dec5eRaw));
+assert.equal(dec5ePack.content_version,'2026-12-05.5');
+assert.equal(dec5ePack.reviewed_on,'2026-12-05');
+assert.equal(dec5ePack.projects.length,14);
+assert.deepEqual(dec5ePack.projects.filter(p=>p.id!=='newbrain'),dec5dPack.projects.filter(p=>p.id!=='newbrain'));
+const dec5eAsk=q=>iris.answer({iris_projects:dec5ePack,topics:[],sources:{}},q,'',[],null);
+for(const q of ['What is the latest NewBrain result?','What did NewBrain companion baseline show?','What did NewBrain peer grounding show?']){const a=dec5eAsk(q);assert.equal(a?.id,'newbrain',q);for(const v of ['24/24','36/36','77/161','75/75','2/12','unrun'])assert.ok(a.answer.includes(v),q+' '+v);}
+assert.ok(dec5eAsk('What did NewBrain capacity comparison show?').answer.includes('17/256'));
+assert.ok(dec5eAsk('What did NewBrain question switch show?').answer.includes('560'));
+for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-companion-replay-grounding-review-2026-12-05"'));
+for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-companion-replay-grounding-review-2026-12-05"'));
+for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-companion-replay-grounding-review-2026-12-05.html'),'utf8').includes('id="'+a+'"'));
