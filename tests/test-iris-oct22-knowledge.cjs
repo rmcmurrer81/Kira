@@ -30,16 +30,18 @@ const dec4cFilename='knowledge/iris-projects-2026-12-04-3.json';
 const dec4cRaw=fs.readFileSync(path.join(docs,dec4cFilename),'utf8');
 const dec5Filename='knowledge/iris-projects-2026-12-05-1.json';
 const dec5Raw=fs.readFileSync(path.join(docs,dec5Filename),'utf8');
+const dec5bFilename='knowledge/iris-projects-2026-12-05-2.json';
+const dec5bRaw=fs.readFileSync(path.join(docs,dec5bFilename),'utf8');
 const data=JSON.parse(raw);
 const loader=fs.readFileSync(path.join(docs,'iris.js'),'utf8');
 const moduleCode=fs.readFileSync(path.join(docs,'iris-projects.js'),'utf8');
 const irisPage=fs.readFileSync(path.join(docs,'iris.html'),'utf8');
-assert.ok(loader.includes("PROJECT_NOTES='"+dec5Filename+"'"));
+assert.ok(loader.includes("PROJECT_NOTES='"+dec5bFilename+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
-assert.equal(createHash('sha256').update(dec5Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(irisPage.includes('iris.js?v=2026-12-05.1'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-05.1'));
+assert.equal(createHash('sha256').update(dec5bRaw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
+assert.ok(irisPage.includes('iris.js?v=2026-12-05.2'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-05.2'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
@@ -1303,3 +1305,17 @@ assert.ok(dec5Ask('What did NewBrain saved revision show?').answer.includes('36/
 for(const page of ['newbrain.html','updates.html','companion-robotics.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-writer-folds-review-2026-12-05"'));
 for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-writer-folds-review-2026-12-05"'));
 for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-writer-folds-review-2026-12-05.html'),'utf8').includes('id="'+a+'"'));
+
+// December 5 second reviewed release; earlier packs remain immutable.
+const dec5bPack=iris.validate(JSON.parse(dec5bRaw));
+assert.equal(dec5bPack.content_version,'2026-12-05.2');
+assert.equal(dec5bPack.reviewed_on,'2026-12-05');
+assert.equal(dec5bPack.projects.length,14);
+assert.deepEqual(dec5bPack.projects.filter(p=>!['newbrain','companion-robotics'].includes(p.id)),dec5Pack.projects.filter(p=>!['newbrain','companion-robotics'].includes(p.id)));
+assert.ok(dec5bRaw.length<Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]));
+const dec5bAsk=q=>iris.answer({iris_projects:dec5bPack,topics:[],sources:{}},q,'',[],null);
+for(const q of ['What is the latest NewBrain result?','What did NewBrain repair dialogue show?']){const a=dec5bAsk(q);assert.equal(a?.id,'newbrain',q);for(const v of ['14.97','0/24','4/16','2/16','0/6','2/12'])assert.ok(a.answer.includes(v),q+' '+v);}
+assert.ok(dec5bAsk('What did NewBrain deliberate gaze show?').answer.includes('40/40'));
+for(const page of ['newbrain.html','updates.html','companion-robotics.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-repair-acoustic-review-2026-12-05"'));
+for(const file of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('"id": "newbrain-repair-acoustic-review-2026-12-05"'));
+for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-repair-acoustic-review-2026-12-05.html'),'utf8').includes('id="'+a+'"'));

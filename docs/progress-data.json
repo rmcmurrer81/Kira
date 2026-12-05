@@ -4,6 +4,36 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-repair-acoustic-review-2026-12-05",
+      "title": "NewBrain tests repair dialogue and accelerates virtual vocal-fold simulation",
+      "date": "2026-12-05",
+      "date_basis": "December 5 reviewed committed synthetic repair and acoustic numerical experiments",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 5, 2026: a compiled virtual fold, airflow and moving-mouth numerical workload ran in 0.367 seconds versus 5.497 seconds previously. New native repair-dialogue experiments failed qualification; a separate two-field copy codec passed mock checks, not model answer tests.",
+      "body": [
+        "On the RTX 5060 Ti, five fixed numerical fold cases retained the expected onset, contact and zero-drive behavior. The connected three-case workload had a measured 14.97× wall-time ratio, with 0.235 seconds of compilation measured separately. Maximum filtered-flow deviation was 5.42e-20 m³/s. Independent restoration reproduced 319 source and 79 acoustic frames per case and final state bit for bit. This is a fixed virtual numerical benchmark, not speech throughput.",
+        "A separate prescribed-pressure boundary ran five acoustic fixtures of 1,536 frames each. An open source dissipated 7.83 microjoules of a seeded returning pulse at zero supply; a blocked source dissipated none there. All five stayed below the original fixed ceiling. Cold restart reproduced 1,023 samples per fixture exactly. Mechanical fold feedback and intelligible speech were not demonstrated by these fixtures.",
+        "The two-field codec preserved 128 first-field ranges and 80 verified second-field ranges, withholding the latter in 48 missing, conflicting or unverified cases. It completed 336 mock-action lanes; the 56 frozen model questions were still unrun in that report. This is an eligibility and byte-preservation result, not a score for the model's choices.",
+        "Two matched scratch repair writers received 32 updates per arm. All three lanes scored 0/24 complete follow-ups; older exact retention fell from 25/25 and 11/11 to 19/25 and 0/11 in both fitted copies. A later unchanged-writer planning comparison reduced the surface follow-up rubric from 4/16 to 2/16; uncertainty stayed 0/6, and manual review found the rubric overcredited invalid wording. No usable free repair conversation was demonstrated.",
+        "Read-only spectral analysis of three earlier vowel outputs found stable-window RMS approximately -46 to -49 dBFS, with about 86–89% of spectral power below 500 Hz. This does not establish pitch, formants, intelligibility or naturalness; no new waveforms or listening scores were produced."
+      ],
+      "boundary": "Offline synthetic and numerical experiments only. No checkpoint promotion, synchronized intelligible speech, physical mouth movement, or live adoption established. Accepted Original12 remains 2/12, not rerun. Reviewed committed summaries and selected manifests; experiments not independently rerun. No private files or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed repair dialogue and virtual voice numerics",
+          "url": "reports/newbrain-repair-acoustic-review-2026-12-05.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-repair-acoustic-review-2026-12-05"
+    },
+    {
       "id": "newbrain-writer-folds-review-2026-12-05",
       "title": "NewBrain isolates writer failures and validates virtual vocal-fold numerics",
       "date": "2026-12-05",
