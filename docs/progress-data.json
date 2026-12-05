@@ -4,6 +4,34 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-gaze-memory-writer-review-2026-12-04",
+      "title": "NewBrain tests deliberate virtual gaze, timed memory and grounded writing",
+      "date": "2026-12-04",
+      "date_basis": "December 4 ET / December 5 UTC reviewed committed synthetic experiments",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 4, 2026 ET / December 5 UTC: a separate held synthetic deliberate-gaze readout rose from 32/40 to 40/40; timestamped source memory rose from 14/30 to 29/30 against latest-only retrieval. Neither result demonstrates physical robot operation or unrestricted language learning.",
+      "body": [
+        "A five-parameter scratch gaze readout given a typed deliberate-look request recovered all eight near-center requests while preserving all eight passive choices. A visible-target-only control also scored 32/40 and moved in all eight passive scenes. Two cold replays matched; 44/44 controller guards and 36/36 valid motion replays passed. Target IDs were fixture-provided. A separate fresh synthetic detector comparison improved workshop recognition from 33/50 to 41/50, retained all prior correct cases and passed its saved thresholds; unknown or empty scenes scored 9/10. Shapes improved 18/30 to 28/30 but failed the no-regression gate because a partly blocked oval was mislabeled. Person presence remains untested.",
+        "In a separate offline source-memory experiment, timestamped, owner-scoped retrieval scored 29/30 versus 14/30 for latest-only retrieval on identical records and repeated on two cold restores. It preserved earlier observations, source distinctions and profile isolation; one error came from speech recognition. Four controlled audio-to-scene associations were recovered. A time-support filter withheld unsupported zero-duration or silent words, but does not establish speech accuracy or story understanding.",
+        "A matched GPU writer fit ran 32 updates per scratch arm from identical saved weights and optimizer state. The unchanged, teacher-only and paired-competitor arms each copied 23/24 correct literals, produced 0/24 complete source replies and 0/24 reasoned refusals, and made unsupported claims on 24/24 unavailable-source cases. Both scratch arms reduced direct answers from 5/8 to 4/8, exact prior location packets from 11/11 to 6/11 and legacy packets from 25/25 to 19/25. Both failed qualification; two cold processes matched 295 replies each. No writer checkpoint was promoted."
+      ],
+      "boundary": "Bounded offline tests only. Gaze is a typed-request and virtual-control result, not autonomous target selection; recognition uses a separate detector. No physical camera or motor, person detection, live profile, subjective emotions or unrestricted language understanding was demonstrated. Accepted Original12 remains 2/12, not rerun. Reviewed committed aggregate summaries and manifests, not independently rerun; no private research files or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed virtual gaze, source memory and writer tests",
+          "url": "reports/newbrain-gaze-memory-writer-review-2026-12-04.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-gaze-memory-writer-review-2026-12-04"
+    },
+    {
       "id": "newbrain-vision-writer-review-2026-12-04",
       "title": "NewBrain tests offline visual recognition and evidence-grounded replies",
       "date": "2026-12-04",
