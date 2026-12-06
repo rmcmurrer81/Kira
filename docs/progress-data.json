@@ -4,6 +4,35 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-classroom-whole-reply-review-2026-12-06",
+      "title": "Native classroom shows no learning; whole-reply objective qualifies numerically",
+      "date": "2026-12-06",
+      "date_basis": "December 6 additional review of committed offline research",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "A native classroom pilot found no observable learning. A direct-location fit failed qualification, while a full-reply evidence objective passed numerical GPU checks without weight updates; matched training and held evaluation are still unrun.",
+      "body": [
+        "December 6, 2026: the original 26.75M model received two versions of a fictional lesson with different corrections and one no-lesson control. On-topic classroom replies were 0/9, corrected warm follow-ups 0/2, and new-card applications 0/2 with the transcript and 0/2 using only model-selected records. All 27 primary replies were irrelevant or malformed. Native model-requested drafts were 0/9 opportunities; 3/3 exact repeated final replies after a cold restart show reproducibility, not learning. The cold answers were identical across taught and untaught conditions for corresponding questions and modes. A separate scripted controller saved and restored three drafts, rejected four invalid requests and blocked three cross-profile opens in the native storage test; these are infrastructure results, not native learning.",
+        "A separate matched direct-location fit completed twelve GPU updates per scratch arm. Both arms and the original scored 0/6 both-correct pairs and 0/12 supported complete answers. Correct missing-evidence replies were 0/6 original, 0/6 control, 1/6 candidate; conflicts 0/6 each. Earlier exact replies were 36/36, 14/36 and 15/36 respectively; cold exact replay was 24/24 each. The candidate failed the gate and no checkpoint was promoted.",
+        "The whole-reply evidence objective passed 9/9 numerical checks on the native GPU: the same 20 paths in both arms, 100 shared gold labels, 448 scored auxiliary tokens and 20 genuine EOS positions. Across 1,835,008 selected-logit derivative coordinates per arm, the maximum absolute error was 2.55e-9; all 75/75 parameter gradients per arm were finite. The checkpoint, optimizer and random states were unchanged. Zero weight updates and zero generated replies occurred in this numerical test.",
+        "The proposed matched twelve-update comparison was rehearsed with 24 simulated updates across two mock arms (18/18 checks passed). A separate blind evaluator rehearsed 24 held cases per role, 72 mock cold finals and exact historical retention controls (20/20 checks passed); the native fitting and native held readout remain unrun in the reviewed commits. Accepted Original12 remains 2/12, not rerun."
+      ],
+      "boundary": "Offline synthetic experiments and authored fixtures; reviewed committed aggregate summaries rather than independently rerunning research. The classroom and location fit were native runs; numerical qualification does not establish learning, and mock rehearsal does not establish native performance. No autonomous skill creation or new checkpoint promotion.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed classroom and whole-reply results",
+          "url": "reports/newbrain-classroom-whole-reply-review-2026-12-06.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-classroom-whole-reply-review-2026-12-06"
+    },
+    {
       "id": "newbrain-routine-grounding-gradient-review-2026-12-06",
       "title": "Native routine grounding fails; corrected gradient preflight passes",
       "date": "2026-12-06",
