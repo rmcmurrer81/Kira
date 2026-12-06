@@ -25,6 +25,35 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-correction-choice-voice-review-2026-12-05",
+      "title": "NewBrain tests native correction learning and action bias; voice transition improves numerically",
+      "date": "2026-12-05",
+      "date_basis": "December 5 late review of December 6 UTC committed offline results",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "December 5, 2026 late review (December 6 UTC source records): two matched correction-training runs failed qualification, separate evidence and action-choice tests exposed persistent native selection bias, and a virtual voice transition ramp reduced late limiter events without qualifying speech.",
+      "body": [
+        "Two 26.75M scratch copies completed 128 identical ordered CUDA updates each, with replay KL weights 0 and 0.5. The original, gold-only and prior-replay models all scored 0/16 direct answers, 0/16 follow-ups, 0/9 explicit corrections and 0/2 missing/conflicting declines; each made unsupported claims in 32/32 replies. Exact earlier replies were 36/36, 16/36 and 15/36 respectively. Both trained candidates failed qualification; the reviewed deck was small, fictional and assistant-graded with arm labels withheld, not independently human-graded.",
+        "On 168 six-way evidence prompts per model, exact choices were 26/168, 27/168 and 24/168. Supported field selection was 38/120, 43/120 and 43/120, while value selection with the field given was 71/120, 54/120 and 53/120. All scored 0/24 correction pairs with both sides correct. None of 12 unrestricted replies per model named the available answer. A separate structured evidence store retained 12/12 resolutions after reopen and rejected 12/12 alternate owners, but native free responses still failed.",
+        "The original chose code A in 64/64 action proposals. Revealing the scene changed 0/32 choices, while remapping letters changed the selected action in 16/16 visible scenes. A separate full-phrase scoring comparison gave 9/112 and 8/112 exact evidence choices; defensible actions fell from 24/32 to 11/32 with neutral adjustment. Neither method asked a question in any of 16 interest/quiet trials. These are simulated choices, not evidence of curiosity, feelings or real action.",
+        "Recorded fold airflow drove moving-tract controls and three local WAVs with matching 48 kHz mouth cues. In the measured /pa/ pair, flow reached the lips at sample 872 after the seal opened at 864, so sealed and open controls produced identical outputs. A later 48-sample transition ramp eliminated late limiter events: /ma/ 1 to 0, /pa/ 2 to 0, while /ba/ retained two earlier events. Silence remained exact. Neither release closure nor speech intelligibility qualified."
+      ],
+      "boundary": "Offline synthetic conversation, simulation and numerical voice tests only. No checkpoint promotion, real action, qualified speech or physical movement. Accepted Original12 remains 2/12, not rerun. Reviewed committed aggregate evidence, not independently rerun; no private research files or media published.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed correction, evidence choice and numerical voice results",
+          "url": "reports/newbrain-correction-choice-voice-review-2026-12-05.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-correction-choice-voice-review-2026-12-05"
+    },
+    {
       "id": "newbrain-companion-replay-grounding-review-2026-12-05",
       "title": "NewBrain verifies native conversation replay and investigates peer feedback",
       "date": "2026-12-05",
