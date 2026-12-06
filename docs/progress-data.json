@@ -4,6 +4,35 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-routine-grounding-gradient-review-2026-12-06",
+      "title": "Native routine grounding fails; corrected gradient preflight passes",
+      "date": "2026-12-06",
+      "date_basis": "December 6 further review of committed offline research",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "Native conversation and routine-source selection remained ungrounded. Exact rehearsal and a corrected native gradient computation qualified, but matched routine training and held-out evaluation remain unrun.",
+      "body": [
+        "December 6, 2026: a frozen native conversation comparison on the original 26.75M checkpoint and three trained copies scored 0/8 complete replies and 0/4 both-correct pairs in every condition. Exact earlier-answer retention was 36/36 for the ancestor, 15/36 for gold-only cross entropy, 15/36 for reply-type training and 18/36 for evidence-choice training; all four replayed 8/8 cold results. Neither auxiliary qualified. A later crossed follow-up experiment on the ancestor and gold-only copy scored 0/8 complete follow-ups in each: each scored 0/2 recorded-result, 0/2 absent-result and 0/4 supported-action cases. Both scored 4/8 restricted evidence contrasts and 4/8 restricted request contrasts, with 0/4 both-correct pairs on either axis. Restricted token preferences changed without grounded free replies.",
+        "A separate unchanged-model record-choice pilot scored 0/2 legal or correct choices and performed no requested record read. Four routine-card free replies scored 0/4 complete, 0/3 source names and first steps, and 0/1 missing-step acknowledgement. In contrast, an authored synthetic encrypted-store fixture performed four primary reads, reproduced both prompt frames byte for byte after restart and passed all ten refusal checks. The store fixture had zero model calls or executed routines; fixture success is not native selection.",
+        "The revised native rehearsal tape matched all 12 replacement slots, with 24 held questions kept outside fitting; no training occurred in that qualification. A separate three-group routine proposal qualified 33 native paths and 424 shifted training labels with 18 rival paths unlabelled, and encoded 12 isolated assessment prompts. Its matched 12-update arms and held-out replies remain unrun. A prior real BF16 cross-entropy preflight failed: the 0.001070839 discrepancy exceeded the frozen 0.00002 limit. Replay localized the discrepancy to per-token precision rather than a changed causal mask.",
+        "The corrected native FP32 witness used one shared unlabelled BF16 forward, 136 shifted gold labels and five genuine terminators on a preset batch. Both dense witnesses agreed with the independent FP64 reference within 8.17e-7 under the original 0.00002 limit. Each arm met the independently calculated bound at all 1,318,912 gradient coordinates and produced 75 finite FP32 CUDA parameter gradients. Checkpoint, optimizer state and RNG were unchanged: zero optimizer updates and zero generated replies. This qualifies a numerical computation, not learning."
+      ],
+      "boundary": "Offline synthetic model and fixture experiments; reviewed committed aggregate summaries, not independently rerun. Semantic grading in the native comparisons was by the assistant with condition labels visible. No physical skill, native autonomous routine execution or new checkpoint promotion; accepted Original12 remains 2/12, not rerun.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed native routine grounding and gradient results",
+          "url": "reports/newbrain-routine-grounding-gradient-review-2026-12-06.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-routine-grounding-gradient-review-2026-12-06"
+    },
+    {
       "id": "newbrain-native-recipe-retention-review-2026-12-06",
       "title": "Native recipe-action fits fail retention; voice delivery remains unqualified",
       "date": "2026-12-06",
