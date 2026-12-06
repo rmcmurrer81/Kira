@@ -4,6 +4,34 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-native-recipe-retention-review-2026-12-06",
+      "title": "Native recipe-action fits fail retention; voice delivery remains unqualified",
+      "date": "2026-12-06",
+      "date_basis": "December 6 later review of committed offline research",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "Native recipe-action fitting failed qualification and historical retention. Broader rehearsal was refused before training. A separate virtual lip-contact candidate failed delivery limits.",
+      "body": [
+        "Five matched 24-case native conditions scored 0/24 ancestor, 9/24 ordinary cross-entropy, 8/24 evidence auxiliary, 7/24 stock-opening auxiliary and 7/24 combined. Earlier exact answers were 36/36, 14/36, 15/36, 13/36 and 15/36 respectively; all five replayed 24/24 cold cases.",
+        "Across four fitted conditions 25 changed historical replies were exact recipe commands. Native rehearsal matching found 0/12 replacement sites despite 768/768 exact joins. A revised draft passed fabricated matching checks only; native tokenization and fitting are pending.",
+        "Virtual lip-contact sample decreased from 0.371186 to 0.002889 full scale, but ceiling events rose from 6 to 23 with vent open and 3 to 19 with vent closed. Both failed the 0.20 full-scale delivery limit."
+      ],
+      "boundary": "Offline synthetic model and physics experiments. No autonomous physical skill, intelligible speech or new checkpoint promotion. Accepted Original12 remains 2/12, not rerun. Committed aggregate evidence reviewed, not independently rerun.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed native recipe action, retention and lip-contact results",
+          "url": "reports/newbrain-native-recipe-retention-review-2026-12-06.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-recipe-retention-review-2026-12-06"
+    },
+    {
       "id": "newbrain-virtual-skill-learning-review-2026-12-06",
       "title": "Virtual skill routines transfer; NewBrain native skill choices remain unqualified",
       "date": "2026-12-06",
