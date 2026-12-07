@@ -25,6 +25,34 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-native-preservation-review-2026-12-07",
+      "title": "NewBrain final-block training preserves more earlier replies but fails grounding",
+      "date": "2026-12-07",
+      "date_basis": "December 7 review of committed matched source-record and final-block preservation results",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "Restricting training to the final decoder block preserved 30/36 earlier replies versus 15/36 with full-scope training; neither scratch model produced correct final replies.",
+      "body": [
+        "December 7, 2026: a matched source-record study trained two 26.75M scratch models for 32 GPU updates each. Both scored 7/112 supported replies versus 0/112 originally, but unsupported replies increased from 131/144 to 137/144 per candidate; both achieved 0/32 two-sided value swaps, 1/16 final corrections and 6/36 earlier exact replies versus 36/36 originally. All three reproduced 16/16 cold replies. The two trained models generated identical warm packets on 176/176 turns and only one distinct warm reply sequence each. Both failed qualification.",
+        "Read-only component diagnostics on consumed count forks and fixed historical prefixes found no two-sided correct fork preferences in 32 pairs per checkpoint; 0/384 strict preference reversals followed value-operand substitutions. Original normalization and output-head substitutions restored 0 historical traces to either scratch model. Original residual substitutions after decoder block 7 recovered 25/36 and 24/36 historical fixed-frame scores; after block 8, 35/36 and 34/36. These are diagnostic composed forwards with supplied prefixes, not generated answers or a qualified repair.",
+        "A separate matched preservation comparison ran 12 GPU updates per scratch arm on the same starting checkpoint and fitting examples. The final-block arm updated nine parameter tensors while preserving the other 66 weights, optimizer moments and counters exactly; both arms resumed their exact six-step midpoint. On 24 held three-turn synthetic dialogues, original, full-scope and final-block models each scored 0/24 complete final replies, 0/8 corrected facts and 0/4 specific missing answers. Unsupported final replies were 23/24, 10/24 and 24/24; full-scope produced 14 garbled replies rather than unsupported claims. Earlier exact replies were 36/36, 15/36 and 30/36. All three reproduced 24/24 cold returns exactly. No candidate qualified."
+      ],
+      "boundary": "Reviewed committed aggregate summaries and selected manifest metadata, not an independent rerun. Final-block retention is a within-study numerical difference, not evidence of successful learning. Synthetic assistant-authored cases, fixed-prefix diagnostics and exact restart do not establish general understanding or reliable memory. No checkpoint was adopted or live profile changed. Accepted Original12 remains 2/12, not rerun.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed native preservation results",
+          "url": "reports/newbrain-native-preservation-review-2026-12-07.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-native-preservation-review-2026-12-07"
+    },
+    {
       "id": "newbrain-dual-record-value-review-2026-12-07",
       "title": "NewBrain record-binding tests isolate a value-selection weakness",
       "date": "2026-12-07",
