@@ -25,6 +25,35 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-dual-record-value-review-2026-12-07",
+      "title": "NewBrain record-binding tests isolate a value-selection weakness",
+      "date": "2026-12-07",
+      "date_basis": "December 7 review of committed matched record binding and native value-selection diagnostics",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "Matched training reduced unsupported replies without improving complete answers. Read-only probes found a requested-record signal, but did not reliably decode the requested value.",
+      "body": [
+        "December 7, 2026: two 26.75M scratch models completed 24 matched GPU updates each with gold supervision and rehearsal; only the second added a paired evidence objective. On 48 synthetic held replies, the unchanged original and both trained models scored 0/48 complete, 0/16 correct missing, 0/16 source swaps and 0/16 question swaps each. Unsupported replies were 48/48, 11/48 and 4/48 respectively. Earlier exact replies were 36/36, 8/36 and 9/36; all three reproduced 48/48 cold replies. Both candidates failed qualification.",
+        "On consumed held inputs, a separate fixed-prefix read-only comparison preferred the correct value on 16/32 cases per role and passed 0/16 two-sided source swaps per role. In a fresh native probe of 192 fictional questions per role, each of two wording modes scored 0/64 correct free values and 0/32 specific missing answers for each role. Restricted two-option ranking was 32/64 per role and wording; changing printed order alone flipped 0/32 preferences in each condition. This distinct test separates printed order from value assignment; it does not retroactively resolve the earlier code-position confound.",
+        "A separate read-only original-checkpoint diagnostic ran 320 native BF16 forwards and reproduced 192/192 saved two-option logit vectors and normalizers. Linear readouts on consumed synthetic data scored requested record 111/128 (masked 110/128), requested value 65/128 (shuffled labels 65/128), and value availability 67/128 (shuffled labels 64/128). The requested-record signal met its diagnostic threshold, but value and availability did not. The native restricted value ranking was 64/128, with 0/64 two-sided swaps.",
+        "A further CPU analysis reused the same hidden states with known-family binary values. Held wording, order and both variations scored 65/128, 63/128 and 66/128 correct values; both directions of source swaps scored 1/64, 3/64 and 2/64 respectively. The predeclared diagnostic checks failed. These are consumed-data analyses with no additional native calls or parameter updates."
+      ],
+      "boundary": "Reviewed committed aggregate summaries and selected manifests, not an independent rerun. Synthetic assistant-authored cases and diagnostic readouts do not establish general understanding, reliable memory or an adopted checkpoint. Accepted Original12 remains 2/12, not rerun.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed record-binding and value-selection results",
+          "url": "reports/newbrain-dual-record-value-review-2026-12-07.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-dual-record-value-review-2026-12-07"
+    },
+    {
       "id": "newbrain-permission-scope-startup-review-2026-12-07",
       "title": "Permission learning remains unqualified; RobotOS passes local startup checks",
       "date": "2026-12-07",

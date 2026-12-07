@@ -54,17 +54,19 @@ const dec7Filename='knowledge/iris-projects-2026-12-07-1.json';
 const dec7Raw=fs.readFileSync(path.join(docs,dec7Filename),'utf8');
 const dec7bFilename='knowledge/iris-projects-2026-12-07-2.json';
 const dec7bRaw=fs.readFileSync(path.join(docs,dec7bFilename),'utf8');
+const dec7cFilename='knowledge/iris-projects-2026-12-07-3.json';
+const dec7cRaw=fs.readFileSync(path.join(docs,dec7cFilename),'utf8');
 const data=JSON.parse(raw);
 const loader=fs.readFileSync(path.join(docs,'iris.js'),'utf8');
 const moduleCode=fs.readFileSync(path.join(docs,'iris-projects.js'),'utf8');
 const irisPage=fs.readFileSync(path.join(docs,'iris.html'),'utf8');
-assert.ok(loader.includes("PROJECT_NOTES='"    +dec7bFilename+"'"));
+assert.ok(loader.includes("PROJECT_NOTES='"     +dec7cFilename+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
-assert.equal(createHash('sha256').update(dec7bRaw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(dec7bRaw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
-assert.ok(irisPage.includes('iris.js?v=2026-12-07.2"'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-07.2"'));
+assert.equal(createHash('sha256').update(dec7cRaw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
+assert.ok(dec7cRaw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
+assert.ok(irisPage.includes('iris.js?v=2026-12-07.3"'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-07.3"'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
@@ -1502,3 +1504,17 @@ assert.ok(dec7bAsk('What did NewBrain correction replay show?').answer.includes(
 for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-permission-scope-startup-review-2026-12-07"'));
 for(const page of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('"id": "newbrain-permission-scope-startup-review-2026-12-07"'));
 for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-permission-scope-startup-review-2026-12-07.html'),'utf8').includes('id="'+a+'"'));
+
+const dec7cPack=iris.validate(JSON.parse(dec7cRaw));
+assert.equal(dec7cPack.content_version,'2026-12-07.3');
+assert.equal(dec7cPack.reviewed_on,'2026-12-07');
+assert.equal(dec7cPack.projects.length,14);
+assert.deepEqual(dec7cPack.projects.filter(p=>p.id!=='newbrain'),dec7bPack.projects.filter(p=>p.id!=='newbrain'));
+const dec7cAsk=q=>iris.answer({iris_projects:dec7cPack,topics:[],sources:{}},q,'',[],null);
+for(const q of ['What is the latest NewBrain result?','What did NewBrain dual-record tests show?','What did NewBrain known-family value tests show?']){const a=dec7cAsk(q);assert.equal(a?.id,'newbrain',q);for(const v of ['0/48','4/48','9/36','48/48','111/128','65/128','67/128','2/12','no model promoted'])assert.ok(a.answer.includes(v),q+' '+v);}
+assert.equal(dec7cAsk('What is NewBrain dual-record privacy?').facet,'privacy');
+assert.ok(dec7cAsk('What did NewBrain permission comparison show?').answer.includes('1/24'));
+assert.ok(dec7cAsk('What did NewBrain correction replay show?').answer.includes('12/12'));
+for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-dual-record-value-review-2026-12-07"'));
+for(const page of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('"id": "newbrain-dual-record-value-review-2026-12-07"'));
+for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-dual-record-value-review-2026-12-07.html'),'utf8').includes('id="'+a+'"'));
