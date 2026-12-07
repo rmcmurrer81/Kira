@@ -4,6 +4,35 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-permission-scope-startup-review-2026-12-07",
+      "title": "Permission learning remains unqualified; RobotOS passes local startup checks",
+      "date": "2026-12-07",
+      "date_basis": "December 7 review of committed native permission, hardware startup and acoustic results",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "Matched permission training failed retention and grounding gates; a separate frozen scope test exposed code and position bias. RobotOS passed local device-startup tests, while native voice intelligibility remains unqualified.",
+      "body": [
+        "December 7, 2026: two 26.75M scratch models each completed eight GPU training updates with identical ordered input and gold labels. The added evidence-sensitive objective did not improve over the gold-only control: exact permission replies were 0/24 for the unchanged model and 1/24 for each trained model. All three scored 0/6 on complete four-condition story sets and reproduced 6/6 cold replies. The two trained models retained 17/36 earlier exact replies each, compared with 36/36 for the original. Both candidates failed qualification.",
+        "An additional read-only diagnosis reused the 24 measured contexts. All three models scored 6/24 on restricted choices. In a separate frozen CPU scope test of 30 fresh fictional cases, all three scored 0/30 on permission, author, time and first-step fields when success required all three rotated answer-code assignments. The original scored 0/30 and both trained models 3/30 on free first status; cold status was 0/30 and exact cold replay 30/30 for each. Code A, always listed first, won 360/360, 359/360 and 358/360 restricted questions, respectively. Code identity and position were confounded; the test cannot separate them.",
+        "RobotOS now checks CPU/GPU inventory, available GPU memory, an accelerator computation and a native model forward pass on service startup. A local automatic GPU startup succeeded; deliberate GPU failure refused automatic startup and an explicitly selected CPU test succeeded. All 91 RobotOS tests passed, including device-failure and recheck cases. The humanoid computer, systemd boot, live voice and body control were not tested.",
+        "Separate CPU voice tests passed native guard checks on 16/16 rendered clips (eight matched pairs). The offline recognizer recovered 0/8 complete sentences and 0/8 target words in either arm; the positive reference scored 2/2. A recorded spectral diagnostic scored vowel shapes 8/8 and mixed stop windows 4/8 in each arm. These are limited acoustic measurements, not evidence of intelligible speech; human listening remains pending."
+      ],
+      "boundary": "Reviewed committed aggregate summaries and evidence manifests, not an independent rerun. Both trained checkpoints failed; no live model was replaced. Accepted Original12 remains 2/12, not rerun. No physical robot, autonomous safety decision or intelligible speech has been demonstrated by these tests.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed permission scope, startup and recorded voice results",
+          "url": "reports/newbrain-permission-scope-startup-review-2026-12-07.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-permission-scope-startup-review-2026-12-07"
+    },
+    {
       "id": "newbrain-correction-replay-three-port-review-2026-12-07",
       "title": "Native correction replay remains ungrounded; separate three-port acoustic ledger survives restart",
       "date": "2026-12-07",
