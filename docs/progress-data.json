@@ -4,6 +4,34 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-lesson-passive-voice-review-2026-12-06",
+      "title": "Offline lessons fail native grounding; passive lip boundary reduces closure overloads",
+      "date": "2026-12-06",
+      "date_basis": "December 6 review of committed offline native and acoustic research",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "Direct lesson access changed native reply wording but produced no correct answers. A passive virtual lip boundary removed closure overloads in two acoustic routes, but full delivery still failed.",
+      "body": [
+        "December 6, 2026: the unchanged 26.75M NewBrain model answered 24 fictional questions with and without a saved lesson. Correct first answers and follow-ups were 0/24 in each arm, including 0/19 supported first answers and 0/5 appropriate uncertainty responses for missing case facts in each arm. Complete paired conversations were 0/12 per arm. Lesson access changed 18/24 first replies and 23/24 follow-ups; all 96 warm replies contained unrelated text, and 88/96 included unsupported factual claims. All 48/48 cold follow-ups reproduced warm raw packets. Zero training updates or profile writes occurred.",
+        "In a separate fixed-airflow CUDA acoustic comparison, a passive lip boundary reduced samples above 0.20 full scale during lip closure from 17 to 0 in each nasal configuration. Full-run counts fell from 23 to 6 (nasal route open) and 19 to 2 (closed). The open peak rose from 1.314408 to 1.342609 full scale; the closed peak fell from 0.376592 to 0.360955. Both delivery gates failed.",
+        "With the original moving-fold pressure feedback restored, closure overloads again fell from 17 to 0 per route and full-run counts fell from 23 to 6 and 19 to 2. Peaks were 1.314408 to 1.315934 (open) and 0.376592 to 0.377870 (closed). Both delivery gates failed. The coupled audit covered 14,976 lane samples; cold restart reproduced all 1,632 remaining samples per role and lane. Silent controls stayed silent. These are numerical results, not intelligible speech or physical movement."
+      ],
+      "boundary": "Reviewed committed aggregate summaries from offline native and acoustic experiments, not independently rerun. No qualified native learning, speech intelligibility, physical movement, or new checkpoint promotion. Accepted Original12 remains 2/12, not rerun.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed native lesson and passive voice results",
+          "url": "reports/newbrain-lesson-passive-voice-review-2026-12-06.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-lesson-passive-voice-review-2026-12-06"
+    },
+    {
       "id": "newbrain-classroom-whole-reply-review-2026-12-06",
       "title": "Native classroom shows no learning; whole-reply objective qualifies numerically",
       "date": "2026-12-06",
