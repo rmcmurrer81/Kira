@@ -60,8 +60,9 @@ assert.ok(loader.includes("PROJECT_NOTES='"   +dec7Filename+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
 assert.equal(createHash('sha256').update(dec7Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(irisPage.includes('iris.js?v=2026-12-07.1'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-07.1'));
+assert.ok(dec7Raw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
+assert.ok(irisPage.includes('iris.js?v=2026-12-07.1-fix1"'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-07.1-fix1"'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
