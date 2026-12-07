@@ -1,8 +1,37 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-06",
+  "reviewed_on": "2026-12-07",
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
+    {
+      "id": "newbrain-correction-replay-three-port-review-2026-12-07",
+      "title": "Native correction replay remains ungrounded; separate three-port acoustic ledger survives restart",
+      "date": "2026-12-07",
+      "date_basis": "December 7 review of committed offline native, mock and acoustic research",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Minds and learning",
+      "summary": "Fresh native correction tests found no correct decisions or useful clarification. A matched correction-training launcher and blinded evaluator qualified in mock tests only; a separate synthetic acoustic ledger reproduced three loss channels across CUDA restart.",
+      "body": [
+        "December 7, 2026: the unchanged 26.75M native model answered 12 fresh synthetic two-turn conversations. Correct known decisions were 0/8 on first replies and 0/8 on follow-ups; correct comparison with earlier suggestions and correct correction source were each 0/8. Useful clarification for an unconfirmed decision was 0/4 on first replies and 0/4 on follow-ups. Complete matched pairs were 0/4. All 24/24 warm replies contained ungrounded objects or locations, while 12/12 cold follow-ups reproduced exactly. The assessment was performed by the prompt author, not an independent reviewer.",
+        "A separate read-only candidate-ranking audit scored 294 prewritten or archived paths on 30 distinct CUDA contexts. Unsupported native replies outranked corresponding grounded whole replies in 12/12 first contexts and 12/12 actual follow-ups. Neither confirmed answer pair was jointly correct in any of the nine context/form combinations (0/4 per combination). These are candidate scores, not new generated answers.",
+        "The isolated matched correction-training launcher passed 33 source and mock checks, including two exact simulated midpoint reloads. The blinded evaluator passed 26 source and fixture checks; all 72 mock cold finals matched. A separate explanatory layer preserved all eight frozen gates across two mock runs of 72 replies each and rejected 15 malformed inputs. The release guards refused entry: zero native training updates or held native replies occurred in those launcher/evaluator/diagnostic stages.",
+        "A separate synthetic FP64 CUDA acoustic ledger booked 72 lane rows with three distinct loss channels (lip, nasal junction and series resistance); each had 24 positive per-frame debits. The cold process reproduced 36 prefix and 36 continuation rows bit for bit. Eight invalid step and 13 invalid checkpoint controls were refused. The largest independent per-port error was 5.25e-16, below the 5e-13 bound. This prescribed-source fixture does not qualify whole-tract pressure or intelligible speech."
+      ],
+      "boundary": "Reviewed committed aggregate summaries and archive manifests; research was not independently rerun. Native correction grounding failed, the proposed matched training and held native evaluation remain unrun, and no new checkpoint was promoted. Accepted Original12 remains 2/12, not rerun. The acoustic fixture does not establish physical motion or intelligible speech.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "alt": "Approved abstract neural research artwork",
+        "caption": "Concept artwork, not model output"
+      },
+      "sources": [
+        {
+          "label": "Reviewed correction replay, mock diagnostics and acoustic restart results",
+          "url": "reports/newbrain-correction-replay-three-port-review-2026-12-07.html#comparison"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-correction-replay-three-port-review-2026-12-07"
+    },
     {
       "id": "newbrain-lesson-passive-voice-review-2026-12-06",
       "title": "Offline lessons fail native grounding; passive lip boundary reduces closure overloads",
