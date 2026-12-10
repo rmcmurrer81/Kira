@@ -5,18 +5,19 @@
   "milestones": [
     {
       "id": "robotos-architecture-2026-12-10",
-      "title": "RobotOS — the humanoid operating system",
+      "title": "RobotOS — humanoid operating-system source archived",
       "date": "2026-12-10",
-      "date_basis": "December 10 owner-confirmed architecture and December 7 published startup review",
+      "date_basis": "December 10 source snapshot and December 7 published startup review",
       "status": "development",
       "project": "Robotics",
       "track": "Operating system and integration",
-      "summary": "RobotOS is the planned operating system for Kira Labs humanoids, intended to run NewBrain and the native virtual voice system, made up of virtual vocal cords and a virtual voice box.",
+      "summary": "RobotOS is Kira Labs’ humanoid operating and hardware-control layer. A private source snapshot was backed up on December 10; the operating system is designed to run NewBrain and connect to the separate virtual vocal cords and voice box.",
       "body": [
-        "RobotOS is intended to coordinate service startup, compute availability and body interfaces. NewBrain supplies experimental cognition; the virtual vocal cords and voice box provide the intended sound-generation and speech-shaping service. Kira World remains the distinct identity and continuity environment. The proposed ROS 2 bridge and independent local safety controls constrain physical requests.",
-        "The December 7 public review reports 91/91 local RobotOS tests passing, including GPU inventory, memory, accelerator calculation and native forward-pass checks; an intentional GPU failure refused automatic startup, and an explicit CPU test succeeded. The dedicated RobotOS repository exists but was empty when reviewed December 10. Separate offline native voice tests have not established intelligible speech."
+        "The December 10 backup records 59 byte-verified project files imported from the desktop source. RobotOS uses a mini-PC brain service for model loading, device checks, voice and body communication, and Raspberry Pi 5 controllers for individual body sections. The source includes authenticated TCP links, joint limits, command freshness checks, watchdogs, emergency-stop and pump interlock logic. These are software implementations, not proven hardware protections.",
+        "The voice interface supports a configured external command or a no-voice mode, allowing the separately developed virtual vocal cords and voice box to be connected without embedding the speech engine in RobotOS. Kira World remains a separate identity and continuity environment; the proposed ROS 2 bridge is a separate research pathway, not a demonstrated dependency of the current RobotOS TCP implementation.",
+        "The uploaded source contains 91 test methods across 10 test modules, including 10 startup-device tests. The December 7 public review reported 91/91 local tests passing, including GPU inventory and memory checks, an accelerator calculation, a native model forward pass, automatic startup refusal on deliberate GPU failure and explicit CPU mode. The uploaded suite was inspected and counted on December 10 but not independently rerun."
       ],
-      "boundary": "Architecture and previously reported local checks, not an integrated operating system release. No humanoid computer boot, synchronized native speech, live NewBrain connection or powered body control verified.",
+      "boundary": "Private development source backup and previously reported software tests, not a signed or qualified hardware release. The imported snapshot excludes model weights, personal data and credentials. Target humanoid boot, synchronized intelligible native speech, hardware safety, powered movement and physical charging remain unverified.",
       "image": {
         "path": "assets/companion-robot-highres-20261020.webp",
         "label": "Concept visualization",
@@ -29,8 +30,8 @@
           "url": "reports/newbrain-permission-scope-startup-review-2026-12-07.html#comparison"
         },
         {
-          "label": "RobotOS repository (access may be required)",
-          "url": "https://github.com/rmcmurrer81/RobotOS"
+          "label": "December 10 RobotOS source backup (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/RobotOS/commit/9976f999dd11255def10517b5bbca8d19b582836"
         }
       ],
       "project_page": "companion-robotics.html#robotos-architecture-2026-12-10"
@@ -74,9 +75,10 @@
       "summary": "The reclining diagnostic chair is the first charging priority; a standing alcove and portable charger are separately tracked future designs.",
       "body": [
         "The humanoids repository separates the reusable Chair, Alcove and Portable projects from Lisa-specific body CAD. The indoor chair is the first build priority, followed by a standing charging and diagnostic station and a travel charger.",
-        "A 13-page illustrated chair starter guide, Rev 0.1, is archived as a concept and validation plan. Each eventual hardware release must include its matching CAD, parts list, instructions and verification evidence."
+        "A 13-page illustrated chair starter guide, Rev 0.1, is archived as a concept and validation plan. Each eventual hardware release must include its matching CAD, parts list, instructions and verification evidence.",
+        "RobotOS now also has archived alcove software: docking-triggered backup logic, checksum-verified storage with retention, health reporting and a shared 3D resting room. The upstream source notes report mock and loopback testing, including two alcoves sharing a room. These are software capabilities, not an approved physical charger, private-data protection certification or a demonstrated corruption-repair system."
       ],
-      "boundary": "Concept and repository organization only; not fabrication, parts-purchase or powered-charging approval. Electrical safety, charging and diagnostic integration remain unverified.",
+      "boundary": "Hardware concept and repository organization plus separately archived alcove software; not fabrication, parts-purchase or powered-charging approval. Electrical safety, live diagnostics and charging integration remain unverified.",
       "image": {
         "path": "assets/companion-robot-highres-20261020.webp",
         "label": "Concept visualization",
@@ -87,6 +89,10 @@
         {
           "label": "Draft chair guide archive (repository access may be required)",
           "url": "https://github.com/rmcmurrer81/humanoids/commit/1d77e67f560321d2a8fc8b13e169ebb451686401"
+        },
+        {
+          "label": "December 10 RobotOS source backup (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/RobotOS/commit/9976f999dd11255def10517b5bbca8d19b582836"
         }
       ],
       "project_page": "companion-robotics.html#humanoid-charging-systems-2026-12-10"
