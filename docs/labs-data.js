@@ -1,13 +1,14 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-07",
+  "prepared_on": "2026-12-10",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
   "projects": [
     "Kira World",
     "NewBrain",
+    "Robotics",
     "Patient Horizon",
     "Evelyn Hart",
     "Florence Nightingale",
@@ -24,6 +25,158 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "robotos-architecture-2026-12-10",
+      "title": "RobotOS — the humanoid operating system",
+      "date": "2026-12-10",
+      "date_basis": "December 10 owner-confirmed architecture and December 7 published startup review",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Operating system and integration",
+      "summary": "RobotOS is the planned operating system for Kira Labs humanoids, intended to run NewBrain and the native virtual voice system, made up of virtual vocal cords and a virtual voice box.",
+      "body": [
+        "RobotOS is intended to coordinate service startup, compute availability and body interfaces. NewBrain supplies experimental cognition; the virtual vocal cords and voice box provide the intended sound-generation and speech-shaping service. Kira World remains the distinct identity and continuity environment. The proposed ROS 2 bridge and independent local safety controls constrain physical requests.",
+        "The December 7 public review reports 91/91 local RobotOS tests passing, including GPU inventory, memory, accelerator calculation and native forward-pass checks; an intentional GPU failure refused automatic startup, and an explicit CPU test succeeded. The dedicated RobotOS repository exists but was empty when reviewed December 10. Separate offline native voice tests have not established intelligible speech."
+      ],
+      "boundary": "Architecture and previously reported local checks, not an integrated operating system release. No humanoid computer boot, synchronized native speech, live NewBrain connection or powered body control verified.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "December 7 published startup evidence",
+          "url": "reports/newbrain-permission-scope-startup-review-2026-12-07.html#comparison"
+        },
+        {
+          "label": "RobotOS repository (access may be required)",
+          "url": "https://github.com/rmcmurrer81/RobotOS"
+        }
+      ],
+      "project_page": "companion-robotics.html#robotos-architecture-2026-12-10"
+    },
+    {
+      "id": "lisa-mouth-p02-hold-2026-12-10",
+      "title": "Lisa Mouth P02 starter geometry archived for dry-fit review",
+      "date": "2026-12-10",
+      "date_basis": "December 10 humanoids repository mouth starter-input commit",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Head and facial mechanics",
+      "summary": "Mouth starter CAD and fitting references are preserved under engineering hold pending registration to Lisa’s actual skull and moving jaw.",
+      "body": [
+        "The study includes separate 16-tooth upper and lower arches, fitting templates and oral liner and mold references. Two starter ZIPs, parameters and the reported validation table are archived. The complete 17-STL library package is not part of the GitHub commit.",
+        "The next gate is matching actual skull and mandible hardpoints, fastener access, aligned closure, tongue and liner clearances and mold-wall thickness. The FINAL build index lists no approved build files."
+      ],
+      "boundary": "Working CAD only. No print release, physical fit verification, powered jaw, wet mouth or completed head. Do not print or assemble from held files.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "Mouth P02 archive commit (repository access may be required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/commit/628b2be7cdfba6d6da2d89440f14de91c06021e4"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-mouth-p02-hold-2026-12-10"
+    },
+    {
+      "id": "humanoid-charging-systems-2026-12-10",
+      "title": "Three shared humanoid charging systems enter organized development",
+      "date": "2026-12-10",
+      "date_basis": "December 10 charging directory and chair guide draft commits",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Charging and diagnostics",
+      "summary": "The reclining diagnostic chair is the first charging priority; a standing alcove and portable charger are separately tracked future designs.",
+      "body": [
+        "The humanoids repository separates the reusable Chair, Alcove and Portable projects from Lisa-specific body CAD. The indoor chair is the first build priority, followed by a standing charging and diagnostic station and a travel charger.",
+        "A 13-page illustrated chair starter guide, Rev 0.1, is archived as a concept and validation plan. Each eventual hardware release must include its matching CAD, parts list, instructions and verification evidence."
+      ],
+      "boundary": "Concept and repository organization only; not fabrication, parts-purchase or powered-charging approval. Electrical safety, charging and diagnostic integration remain unverified.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "Draft chair guide archive (repository access may be required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/commit/1d77e67f560321d2a8fc8b13e169ebb451686401"
+        }
+      ],
+      "project_page": "companion-robotics.html#humanoid-charging-systems-2026-12-10"
+    },
+    {
+      "id": "newbrain-dialogue-habit-review-2026-12-09",
+      "title": "NewBrain narrows the training interval where repetitive replies emerged",
+      "date": "2026-12-09",
+      "date_basis": "December 9 committed dialogue-habit-onset aggregate experiment",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Dialogue and learning diagnostics",
+      "summary": "A read-only comparison of six saved checkpoints identifies when stock location replies became dominant; complete free replies remain unqualified.",
+      "body": [
+        "Six checkpoints from one training lineage received the same 39 prompts in separate cold processes with zero optimizer updates. Named stock location phrases increased from 0/27 non-location prompts at step 10,640 to 26/27 at step 10,896, bounding observed emergence to 256 updates. Broader location-shaped responses first became a majority at step 10,384.",
+        "The retained step 10,908 model reproduced 35/36 earlier exact replies and 13/13 protected responses, but scored 0/39 complete free replies. The intermediate step 10,192 scored 2/39; all other sampled saves scored 0/39. All six failed both sets of two-sided fact-reversal pairs."
+      ],
+      "boundary": "Reviewed committed aggregate results, not independently rerun. Sampled training boundaries do not establish the cause or a repair. No checkpoint promoted; live Lisa and voice were outside this trial.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Abstract neural research artwork",
+        "caption": "Existing concept artwork, not model output."
+      },
+      "sources": [
+        {
+          "label": "December 9 dialogue results (repository access may be required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/3bc05ad256cfae8849199ab7c605158b12510cb2"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-dialogue-habit-review-2026-12-09"
+    },
+    {
+      "id": "newbrain-board-learning-review-2026-12-09",
+      "title": "NewBrain tests procedural learning and optional game choices after restart",
+      "date": "2026-12-09",
+      "date_basis": "December 9 committed board-game restart, choice-policy and native-handoff aggregate results",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Procedural learning and agency",
+      "summary": "A separate routine and action policy retained rule revisions and applied them on unseen boards; native language-model handoff did not succeed.",
+      "body": [
+        "In the small Beacon Crossing game, the restored routine applied original and corrected rules on 8/8 unseen boards each, rejected 5/5 invalid lesson probes and passed 15/15 authored interface checks. A separate action policy scored 12/12 expected choices for each signed version after cold restart and changed appropriately on 8/8 affected boards.",
+        "The native handoff trial recognized none of eight invitations (8/8 unrecognized); none reached an unassisted routine call. Separate authorized diagnostics produced 0/8 explicit native requests and 0/16 correct destinations or rule explanations from actual tool fields."
+      ],
+      "boundary": "Bounded procedural and synthetic policy experiments, not native language understanding, autonomous play, general learning or live body capability. No model checkpoint promoted.",
+      "image": {
+        "path": "assets/home-neural-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Abstract neural research artwork",
+        "caption": "Existing concept artwork, not model output."
+      },
+      "sources": [
+        {
+          "label": "Cold-restart routine results (repository access may be required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/e1a8cfefb8276bab8f84b334a2d60b0a944d8994"
+        },
+        {
+          "label": "Separate optional choice policy results",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/c24eff0044d0d922a13659ddc7616e796424448f"
+        },
+        {
+          "label": "Native handoff results",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/504b59b69c5b1067d9355cf84472979b6fce41da"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-board-learning-review-2026-12-09"
+    },
     {
       "id": "newbrain-native-preservation-review-2026-12-07",
       "title": "NewBrain final-block training preserves more earlier replies but fails grounding",
