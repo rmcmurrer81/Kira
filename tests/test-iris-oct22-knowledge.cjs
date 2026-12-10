@@ -109,7 +109,7 @@ assert.equal(iris.validate(JSON.parse(fs.readFileSync(path.join(docs,'knowledge/
 for(const v of ['192','2,304','3/384','1/384','0/384','6/128','71/128','2/384','3/384','382/384','383/384','1/64','6/64','121/192','407/4,032','458/4,032','2/12'])assert.ok(data.projects.find(p=>p.id==='newbrain').status.includes(v),'Latest query transfer metric '+v);
 for(const [file,a] of [['newbrain.html','newbrain-joint-query-transfer-review-2026-11-22'],['updates.html','newbrain-joint-query-transfer-review-2026-11-22'],['reports/newbrain-query-transfer-review-2026-11-22.html','training'],['reports/newbrain-query-transfer-review-2026-11-22.html','transfer'],['reports/newbrain-query-transfer-review-2026-11-22.html','mechanism'],['reports/newbrain-query-transfer-review-2026-11-22.html','limits']])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('id="'+a+'"'),'Missing query-transfer anchor '+file+'#'+a);
 for(const f of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('"id": "newbrain-joint-query-transfer-review-2026-11-22"'));
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-07.4'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-10.1'));
 assert.ok(iris.answer({iris_projects:data,topics:[],sources:{}},'What is the latest NewBrain result?','',[],null)?.answer.includes('3/384'));
 const prior225=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-11-22-5.json'),'utf8'));
 assert.equal(iris.validate(prior225),prior225);
@@ -544,7 +544,7 @@ for(const x of ['LATEST NOV01 RETRIEVAL ONLY','800 calls','34/37','23/37','0/37'
 assert.equal(priorNov111.projects.find(p=>p.id==='newbrain').source,'updates.html#kira-world-hardware-and-worldbuilding-2026-11-08');
 for(const [page,anchor] of [['newbrain.html','newbrain-opt-in-context-selection-2026-11-01'],['updates.html','newbrain-historical-context-selection-2026-11-01'],['reports/newbrain-opt-in-historical-context-2026-11-01.html','historical-context-qualification']])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="'+anchor+'"'),'Missing Nov1 anchor '+page);
 // The picture timeline uses a new Nov 6.3 cache key for the two new V68 research milestones.
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-07.4'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-10.1'));
 const priorOct314=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-10-31-4.json'),'utf8'));
 assert.equal(iris.validate(priorOct314),priorOct314,'Preserve prior Oct31.4 immutable public pack');
 for(const q of ['LATEST OCT31 EXECUTED MEMORY RETRIEVAL','25/30','0/30','24/30','Original12 accepted 2/12'])assert.ok(priorNov111.projects.find(p=>p.id==='newbrain').status.includes(q),'Missing latest retrieval result '+q);
@@ -1533,3 +1533,10 @@ assert.ok(dec7dAsk('What did NewBrain dual-record tests show?').answer.includes(
 for(const page of ['newbrain.html','updates.html'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="newbrain-native-preservation-review-2026-12-07"'));
 for(const page of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('"id": "newbrain-native-preservation-review-2026-12-07"'));
 for(const a of ['comparison','details','limits'])assert.ok(fs.readFileSync(path.join(docs,'reports/newbrain-native-preservation-review-2026-12-07.html'),'utf8').includes('id="'+a+'"'));
+
+// December 10: both timeline data sources retain the new reviewed milestones.
+for (const file of ['labs-data.js','progress-data.json']) {
+  const source=fs.readFileSync(path.join(docs,file),'utf8');
+  for(const id of ['robotos-architecture-2026-12-10','lisa-mouth-p02-hold-2026-12-10','humanoid-charging-systems-2026-12-10','newbrain-dialogue-habit-review-2026-12-09','newbrain-board-learning-review-2026-12-09']) assert.ok(source.includes('"id": "'+id+'"'), 'Missing December milestone '+id);
+}
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('data-project="Robotics"'));
