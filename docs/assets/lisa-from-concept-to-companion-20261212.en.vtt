@@ -1,0 +1,321 @@
+WEBVTT
+
+1
+00:00:00.330 --> 00:00:02.358
+This is Lisa, as we imagine her.
+
+2
+00:00:02.568 --> 00:00:05.471
+What you're seeing is a
+concept, not a finished robot.
+
+3
+00:00:05.681 --> 00:00:09.467
+At Kira Labs, the work is turning
+that picture into something we can
+
+4
+00:00:09.487 --> 00:00:10.307
+build and test.
+
+5
+00:00:11.288 --> 00:00:14.682
+Robert McMurrer is developing
+Lisa section by section.
+
+6
+00:00:14.892 --> 00:00:17.496
+The goal isn't just to make
+a body that looks human.
+
+7
+00:00:17.706 --> 00:00:21.698
+It's to make one that can move naturally
+and share ordinary moments with
+
+8
+00:00:21.718 --> 00:00:22.144
+someone.
+
+9
+00:00:23.122 --> 00:00:24.531
+The torso comes first.
+
+10
+00:00:24.741 --> 00:00:28.156
+These are the working designs for
+the chest, waist, and pelvis.
+
+11
+00:00:28.366 --> 00:00:32.058
+We've checked how the waist bends
+around proposed cable and water routes.
+
+12
+00:00:32.268 --> 00:00:36.388
+The real fittings, battery placement,
+and service access still need to be
+
+13
+00:00:36.408 --> 00:00:36.898
+verified.
+
+14
+00:00:37.872 --> 00:00:40.049
+The head is where small changes matter.
+
+15
+00:00:40.259 --> 00:00:44.331
+We've reworked the skull and jaw,
+made room for a flexible nose, and
+
+16
+00:00:44.351 --> 00:00:47.279
+tested the proposed eyes
+and blinks in the model.
+
+17
+00:00:47.489 --> 00:00:51.352
+The look still needs work, especially
+around the face, ears, and neck.
+
+18
+00:00:52.330 --> 00:00:54.785
+Here are two views of the same revised jaw.
+
+19
+00:00:54.995 --> 00:00:59.305
+The editable STEP model and the STL
+mesh are both from the project.
+
+20
+00:00:59.515 --> 00:01:01.330
+We cleared two blocked screw paths.
+
+21
+00:01:01.540 --> 00:01:05.741
+Then a combined test found that the
+jaw still hits the neck carrier in a
+
+22
+00:01:05.761 --> 00:01:08.027
+wide opening with the head tilted back.
+
+23
+00:01:08.997 --> 00:01:11.579
+That's why we test movements
+together before printing.
+
+24
+00:01:11.789 --> 00:01:14.052
+The walk you see is the design target.
+
+25
+00:01:14.262 --> 00:01:18.330
+Lisa isn't walking yet, and the current
+files are not approved for a full
+
+26
+00:01:18.350 --> 00:01:19.170
+physical build.
+
+27
+00:01:20.163 --> 00:01:24.427
+NewBrain is the research system
+behind Lisa's future conversation and
+
+28
+00:01:24.447 --> 00:01:24.986
+learning.
+
+29
+00:01:25.196 --> 00:01:29.116
+In offline tests, separate software
+could preserve corrections and
+
+30
+00:01:29.136 --> 00:01:31.085
+learned routines after a restart.
+
+31
+00:01:31.295 --> 00:01:34.828
+That's useful, but it doesn't mean
+the language model can carry a
+
+32
+00:01:34.848 --> 00:01:36.139
+conversation on its own.
+
+33
+00:01:37.122 --> 00:01:41.516
+In a recent blind test, a corrected
+training run improved its training
+
+34
+00:01:41.536 --> 00:01:45.678
+metrics but produced zero useful
+unscripted replies out of twelve.
+
+35
+00:01:45.888 --> 00:01:48.428
+The previous checkpoint remains the baseline.
+
+36
+00:01:48.638 --> 00:01:52.564
+The next goal is a relevant reply
+to something it hasn't seen before.
+
+37
+00:01:53.538 --> 00:01:57.864
+Lisa's experimental voice simulates
+airflow, vocal folds, and the shape
+
+38
+00:01:57.884 --> 00:01:58.660
+of the mouth.
+
+39
+00:01:58.870 --> 00:02:00.706
+Planning a sentence has improved.
+
+40
+00:02:00.916 --> 00:02:04.586
+Making the output consistently
+intelligible is still the challenge.
+
+41
+00:02:04.796 --> 00:02:08.787
+This narration is a separate voice,
+not a demo of Lisa speaking.
+
+42
+00:02:09.788 --> 00:02:14.111
+RobotOS is the layer meant to connect
+the brain to cameras, sensors, and
+
+43
+00:02:14.131 --> 00:02:14.654
+movement.
+
+44
+00:02:14.864 --> 00:02:19.109
+An offline prototype learned and
+recognized eight unseen shapes in a
+
+45
+00:02:19.129 --> 00:02:20.113
+controlled test.
+
+46
+00:02:20.323 --> 00:02:23.140
+Running reliably on the
+full body is still ahead.
+
+47
+00:02:24.122 --> 00:02:26.640
+The charging chair and dock are concepts, too.
+
+48
+00:02:26.850 --> 00:02:31.242
+The idea is to show which part needs
+attention, whether the battery is
+
+49
+00:02:31.262 --> 00:02:35.529
+aging, and what needs a repair,
+without treating private memories as
+
+50
+00:02:35.549 --> 00:02:36.537
+diagnostic data.
+
+51
+00:02:37.538 --> 00:02:44.598
+With onboard Jetson computing, our
+current planning estimate is about
+
+52
+00:02:44.618 --> 00:02:46.137
+$7,850–$14,150.
+
+53
+00:02:46.347 --> 00:02:51.506
+The candidate Jetson AGX Orin module
+alone was listed at about thirty-two
+
+54
+00:02:51.526 --> 00:02:52.642
+hundred dollars.
+
+55
+00:02:52.852 --> 00:02:54.304
+This is only an estimate.
+
+56
+00:02:55.788 --> 00:02:59.890
+The plan is to start with the desktop
+we already have and add onboard
+
+57
+00:02:59.910 --> 00:03:00.846
+computing later.
+
+58
+00:03:01.056 --> 00:03:05.193
+Better motors, custom metal, realistic
+skin, cooling, and the cost of
+
+59
+00:03:05.213 --> 00:03:09.048
+reworking parts could push the
+finished build well above today's
+
+60
+00:03:09.068 --> 00:03:09.590
+estimate.
+
+61
+00:03:10.580 --> 00:03:14.646
+Some people, including people living
+with mental health conditions, find
+
+62
+00:03:14.666 --> 00:03:16.405
+it hard to connect with others.
+
+63
+00:03:16.615 --> 00:03:20.633
+We want to explore whether a companion
+like Lisa could offer low-pressure
+
+64
+00:03:20.653 --> 00:03:21.075
+company.
+
+65
+00:03:21.285 --> 00:03:24.892
+Someone to talk with, play a game
+with, or just share a quiet evening.
+
+66
+00:03:25.872 --> 00:03:29.675
+The goal is companionship and the
+possibility of friendship, not
+
+67
+00:03:29.695 --> 00:03:32.721
+treatment or a replacement
+for human relationships.
+
+68
+00:03:32.931 --> 00:03:33.978
+We're still early.
+
+69
+00:03:34.188 --> 00:03:38.531
+For now, progress means being honest
+about what works, what doesn't, and
+
+70
+00:03:38.551 --> 00:03:39.864
+what we can test next.
