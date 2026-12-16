@@ -58,17 +58,19 @@ const dec7cFilename='knowledge/iris-projects-2026-12-07-3.json';
 const dec7cRaw=fs.readFileSync(path.join(docs,dec7cFilename),'utf8');
 const dec7dFilename='knowledge/iris-projects-2026-12-07-4.json';
 const dec7dRaw=fs.readFileSync(path.join(docs,dec7dFilename),'utf8');
+const dec16Filename='knowledge/iris-projects-2026-12-16-1.json';
+const dec16Raw=fs.readFileSync(path.join(docs,dec16Filename),'utf8');
 const data=JSON.parse(raw);
 const loader=fs.readFileSync(path.join(docs,'iris.js'),'utf8');
 const moduleCode=fs.readFileSync(path.join(docs,'iris-projects.js'),'utf8');
 const irisPage=fs.readFileSync(path.join(docs,'iris.html'),'utf8');
-assert.ok(loader.includes("PROJECT_NOTES='"     +dec7dFilename+"'"));
+assert.ok(loader.includes("PROJECT_NOTES='"      +dec16Filename+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
-assert.equal(createHash('sha256').update(dec7dRaw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(dec7dRaw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
-assert.ok(irisPage.includes('iris.js?v=2026-12-07.4"'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-07.4"'));
+assert.equal(createHash('sha256').update(dec16Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
+assert.ok(dec16Raw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
+assert.ok(irisPage.includes('iris.js?v=2026-12-16.1"'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-16.1"'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
@@ -1548,3 +1550,15 @@ for(const f of ['companion-robotics.html','updates.html','labs-data.js','progres
  assert.ok(body.includes('91 test methods'));
  assert.ok(!body.includes('was empty when reviewed December 10'));
 }
+
+// December 16: preserve earlier packs; test current public research answers and timeline parity.
+const dec16Pack=iris.validate(JSON.parse(dec16Raw));
+assert.equal(dec16Pack.content_version,'2026-12-16.1');
+assert.equal(dec16Pack.reviewed_on,'2026-12-16');
+assert.deepEqual(dec16Pack.projects.filter(p=>!['newbrain','companion-robotics'].includes(p.id)),dec7dPack.projects.filter(p=>!['newbrain','companion-robotics'].includes(p.id)));
+const dec16Ask=q=>iris.answer({iris_projects:dec16Pack,topics:[],sources:{}},q,'',[],null);
+for(const [q,id,values] of [["What is the latest NewBrain result?","newbrain",["13/16","18/24","38/48","0/48","10,908"]],["What did NewBrain practical transfer show?","newbrain",["15/48","24/48","42/96","58/96"]],["What is the latest Lisa voice result?","companion-robotics",["8/8","0/8"]],["What is the Lisa pelvis update?","companion-robotics",["81","23.37","HOLD"]],["What is the Lisa torso update?","companion-robotics",["53/53","35/35","HOLD"]],["What is the Lisa footwear update?","companion-robotics",["6/24","18/24","HOLD"]],["What is the RobotOS update?","companion-robotics",["offline","not a physics simulator"]],["Can Lisa dance?","companion-robotics",["HOLD","No physical locomotion"]]]){const a=dec16Ask(q);assert.equal(a?.id,id,q);for(const v of values)assert.ok(a.answer.includes(v),q+' missing '+v);}
+assert.equal(dec16Ask('What is NewBrain privacy?').facet,'privacy');
+const dec16Progress=JSON.parse(fs.readFileSync(path.join(docs,'progress-data.json'),'utf8'));
+const dec16Timeline=JSON.parse(fs.readFileSync(path.join(docs,'labs-data.js'),'utf8').split('window.KIRA_LABS_TIMELINE = ')[1].trim().replace(/;$/,''));
+for(const [id,page] of [["newbrain-corrected-facts-review-2026-12-16","newbrain.html"],["newbrain-practical-transfer-review-2026-12-16","newbrain.html"],["lisa-native-voice-repeatability-2026-12-16","companion-robotics.html"],["lisa-pelvis-fit-review-2026-12-16","companion-robotics.html"],["lisa-torso-biomimetic-review-2026-12-15","companion-robotics.html"],["lisa-legs-feet-r03-r04-review-2026-12-14","companion-robotics.html"],["robotos-virtual-neck-replay-2026-12-10","companion-robotics.html"]]){assert.equal(dec16Progress.milestones.filter(m=>m.id===id).length,1);assert.deepEqual(dec16Progress.milestones.find(m=>m.id===id),dec16Timeline.milestones.find(m=>m.id===id));for(const f of [page,'updates.html'])assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('id="'+id+'"'),f+' missing '+id);}

@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-10",
+  "prepared_on": "2026-12-16",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -25,6 +25,217 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "newbrain-corrected-facts-review-2026-12-16",
+      "title": "NewBrain improves corrected-fact retrieval after a detour",
+      "date": "2026-12-16",
+      "date_basis": "December 16 committed matched offline scratch-reader results",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Learning, memory and dialogue",
+      "summary": "A role-aware retrieval change helped experimental readers keep a corrected activity associated with the right person and reporter, but full fresh conversations remain unsuccessful.",
+      "body": [
+        "On 16 original returns, correct person, activity and source rose from 0/16 to 13/16; complete four-turn conversations rose from 0/16 to 5/16. In a separate two-person diagnostic, keeping earlier recognized reports eligible improved complete answers about the corrected person from 8/32 to 28/32, while only 4/32 about the other person passed.",
+        "Across a fresh matched panel requiring both runs to pass, final answers including the reporter rose from 14/48 to 38/48 and both corrected person and activity from 6/24 to 18/24. Both directions of the activity swap passed in 18/24 pairs. Complete fresh exchanges stayed at 0/48 and practical detours at 8/48; successful wording remained highly repetitive."
+      ],
+      "boundary": "Reported aggregate results from small offline scratch models using the same learned weights, not independent full-model reruns or proof of general conversation. The retained baseline remains step 10,908; no checkpoint promoted, live profile change or model replacement.",
+      "image": {
+        "path": "assets/newbrain-cognitive-research-concept-2026-10-18.jpg",
+        "label": "Research concept illustration",
+        "alt": "Concept illustration of a neural network",
+        "caption": "Existing illustrative artwork, not a model screenshot or measured result."
+      },
+      "sources": [
+        {
+          "label": "December 16 correction and audio-control results (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/4c5cb7234b3463ed08fd8d742e67f6b70c3fcce9"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-corrected-facts-review-2026-12-16"
+    },
+    {
+      "id": "newbrain-practical-transfer-review-2026-12-16",
+      "title": "NewBrain tests practical skills across new wording and settings",
+      "date": "2026-12-16",
+      "date_basis": "December 16 practical transfer and correction report",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Practical learning and generalization",
+      "summary": "A matched small-model experiment improved some complete practical replies across alternative phrasings and settings, while revealing substantial remaining transfer limits.",
+      "body": [
+        "Both-run paired success rose from 15/48 to 24/48 across question phrasings and from 16/48 to 21/48 across settings after extra object practice and number-aware speaker selection. Whole-answer results rose from 42/96 to 58/96, with 27 gains and 11 losses; all variants rose from 1/12 to 4/12.",
+        "With unfamiliar object expressions the matched results improved from 13/44 to 20/44 and from 12/40 to 15/40. Older narrow checks held at 17/17 knowledge and 5/6 conversations. Correct responses still relied on familiar sentence structures and explicit quantity cues; a separate report-reader study did not establish reliable complete multi-turn exchanges."
+      ],
+      "boundary": "These are bounded scratch-model experiments, not qualified general reasoning, new retained learning, a promoted checkpoint or live use. Scores from different panels are not interchangeable. Step 10,908 remains retained.",
+      "image": {
+        "path": "assets/newbrain-cognitive-research-concept-2026-10-18.jpg",
+        "label": "Research concept illustration",
+        "alt": "Concept illustration of a neural network",
+        "caption": "Existing illustrative artwork, not a model screenshot or measured result."
+      },
+      "sources": [
+        {
+          "label": "December 16 practical-transfer study (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/34592564441ec1597b42e84e79a7bf4b958b8be3"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-practical-transfer-review-2026-12-16"
+    },
+    {
+      "id": "lisa-native-voice-repeatability-2026-12-16",
+      "title": "Lisa native voice — repeatability controls clarify the speech gap",
+      "date": "2026-12-16",
+      "date_basis": "December 16 identical-audio offline recognition controls",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Virtual vocal cords and voice box",
+      "summary": "Repeated recognition of identical offline audio now agrees across four isolated processes in the current orders, but the native speech target is not recognized.",
+      "body": [
+        "The recorded-speech control passed 8/8, silence was rejected in all four processes, and the native target and sentence scored 0/8. Historical repeatability still failed; the current agreement does not explain that earlier discrepancy.",
+        "The separately developed virtual vocal cords and voice box remain a research system. NewBrain and RobotOS integration must preserve a distinction between text, generated native audio and independently measured intelligibility."
+      ],
+      "boundary": "No new rendering, human listening result, speaker playback, intelligibility improvement or physical mouth movement was demonstrated. No live changes.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Existing concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "December 16 native audio-control results (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/4c5cb7234b3463ed08fd8d742e67f6b70c3fcce9"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-native-voice-repeatability-2026-12-16"
+    },
+    {
+      "id": "lisa-pelvis-fit-review-2026-12-16",
+      "title": "Lisa pelvis — seating and independent anatomical reference checks",
+      "date": "2026-12-16",
+      "date_basis": "December 16 P118 and P121 held engineering checkpoints",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Pelvis, seating and structural registration",
+      "summary": "The pelvis research is comparing supported seating geometry and independent anatomical references before establishing a mechanical interface.",
+      "body": [
+        "P118 tested a virtual front-relief seat fixture across 81 discrete combinations of fixture inclination, hip pose and offset. The selected ramp avoided overlaps above the reported threshold against 27 selected rigid frame members in all 81 cases; the flat comparison failed cases. The fixture is a clearance witness, not a chair design or load result.",
+        "P121 compared a third independently sourced teaching skeleton against the held bone reference. Best lateral pelvis surface p90 distances were 12.36 and 14.07 mm; held-out sacrum distances were 23.37 and 27.73 mm, with similar residuals on cold reopen. The result shows why whole-surface alignment cannot establish a final mounting datum.",
+        "The next gate is a registered seated exterior and bilateral compliant support, named bone landmarks and verified joint interfaces without relocating the established pelvis or modifying unrelated systems."
+      ],
+      "boundary": "Engineering HOLD. Selected rigid geometry and reference diagnostics only; no approved hip mounting datum, material deformation, load, support stability, physical test, final skin mold or fabrication release.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Existing concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "P118 virtual seat clearance witness (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/commit/c9e0490662dc7320b640a54f1c20b1a385c68800"
+        },
+        {
+          "label": "P121 independent reference registration (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/commit/9ceb607d7dd07aea45dd3fa616aaaf4d1ee5ddb9"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-pelvis-fit-review-2026-12-16"
+    },
+    {
+      "id": "lisa-torso-biomimetic-review-2026-12-15",
+      "title": "Lisa torso — biomimetic tissue and passive motion studies",
+      "date": "2026-12-15",
+      "date_basis": "December 15 separate Torso Biomimetic R01 engineering review branch",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Chest, waist, soft tissue and artificial skin",
+      "summary": "A separate engineering package explores multilayer artificial tissue, compliant spine articulation, breathing-like rib movement and shoulder-blade glide without changing the canonical chest or pelvis.",
+      "body": [
+        "The R01 package reported 53/53 valid individual STEP solids and 53/53 watertight STL meshes, including 14 selected tissue layers across seven locations. Refined chest, back and abdominal samples cleared the applicable recovered neutral reference subsets; all 14 selected layers met a sampled 3 mm skin reserve. Seven nominal casting-tool contact checks cleared.",
+        "Local unloaded fixtures cleared 35/35 sampled spine plate configurations and 9/9 rib-lever configurations. The shoulder-blade guide cleared 13/15 samples; the two extremes intentionally met stop geometry. These are geometric witnesses, not validated motion mechanisms or installed hardware.",
+        "The existing chest and pelvis remain unchanged. A sampled sternum projection mismatch remains, and the new tissue candidates have not been registered to the current pelvis. Future artificial skin must accommodate deformation, clothing, sensing, warmth, cable routing and safe load paths."
+      ],
+      "boundary": "Independent CAD review on HOLD, not a finished torso, final skin, physical cast, approved actuator or demonstrated breathing/movement. No purchase, printing, installation, power or load-test release. The branch contains documentation and validation summaries; the CAD archive is separately retained.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Existing concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "Torso Biomimetic R01 review (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/commit/2ac187c093a78d9ab1bc6b402945e40dc59d06fd"
+        },
+        {
+          "label": "C02F chest and waist engineering notes (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/blob/fad49a51f536e46b650be205e6d32605d95cb1be/Lisa/04_Working_CAD_HOLD/C02F-Chest-Waist-Arms/ENGINEERING_NOTES.md"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-torso-biomimetic-review-2026-12-15"
+    },
+    {
+      "id": "lisa-legs-feet-r03-r04-review-2026-12-14",
+      "title": "Lisa legs and feet — attachment, motor placement and footwear studies",
+      "date": "2026-12-14",
+      "date_basis": "December 14 R03 and R04 separate held engineering branches",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Lower-limb mechanics, sensing and clothing",
+      "summary": "The lower-limb review improved ankle attachment geometry and access, explored independent toe movement, and found alternative motor envelopes inside the intended body silhouette.",
+      "body": [
+        "R03 reported 92 valid individual STEP/STL pairs, zero sampled upper and lower ankle attachment gaps, 50/50 straight access-gauge checks, and 30/31 discrete bilateral pose configurations clear. A 120° deep-knee-flexion challenge remains blocked. Original thigh and shin tubes were unchanged. The five pressure locations per foot and independent toe chains are CAD candidates, not installed sensors or actuators.",
+        "R04 searched 290,448 sampled placements and checked 170 shortlisted bilateral motor candidates. An upper-thigh AK45-36 V3 reservation with the provisional packaging allowance had 21.42 mm sampled skin reserve; other thin and narrow candidate envelopes also cleared neutral geometry. Its 8 Nm rated torque does not qualify weight-bearing movement. Nine separately tested reservations added no overlap above threshold in 279 sampled pose checks; this is not simultaneous packing.",
+        "Hypothetical footwear tests cleared 6/24 rigid toe-box and 18/24 idealized flexible toe-box configurations. These results motivate shoe-specific movement and pressure-sensing profiles, not validated shoe fit. Walking, dance, outdoor mobility and clothing-compatible skin remain development goals."
+      ],
+      "boundary": "Engineering HOLD. No selected load-bearing motor, verified pelvis registration, real footwear or tissue deformation, continuous motion, physical walking, dancing or load test. Earlier interference is retained. Separate branches and binary review archives are not production releases.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Existing concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "R03 lower-limb geometry review (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/commit/b1c7637f48ac13774add643a30208721044f596a"
+        },
+        {
+          "label": "R04 motor and footwear review (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/commit/d62b6761022ac59181cd4c99360a3860fa49a145"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-legs-feet-r03-r04-review-2026-12-14"
+    },
+    {
+      "id": "robotos-virtual-neck-replay-2026-12-10",
+      "title": "RobotOS adds an offline virtual neck replay fixture",
+      "date": "2026-12-10",
+      "date_basis": "December 10 RobotOS offline virtual body source commit",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Virtual body and joint-interface research",
+      "summary": "RobotOS now has a deterministic offline joint replay fixture for the proposed Lisa neck yaw, roll and pitch interfaces.",
+      "body": [
+        "The fixture defines illustrative bounds and speeds from the held CAD study, replays a local demo and rejects unknown joints and hardware-routing fields. The source includes a dedicated replay unit-test module.",
+        "The intended virtual and physical models will use common versioned joint identifiers, axes, units and calibrated neutral positions, while keeping virtual commands separate from real execution. Physical validation would require a qualified module, independent limits and measured feedback."
+      ],
+      "boundary": "Source inspection only; the new tests were not independently executed for this publication. This is not a physics simulator, renderer, complete virtual body, live NewBrain connection, hardware driver or physical movement. No robot commands were sent.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "label": "Concept visualization",
+        "alt": "Existing concept artwork of a future humanoid robot",
+        "caption": "Existing concept artwork, not a photograph of Lisa or a tested robot."
+      },
+      "sources": [
+        {
+          "label": "Offline neck replay source (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/RobotOS/commit/be4e37e4576a19e6367adc521e5606c24434471a"
+        }
+      ],
+      "project_page": "companion-robotics.html#robotos-virtual-neck-replay-2026-12-10"
+    },
     {
       "id": "robotos-architecture-2026-12-10",
       "title": "RobotOS — humanoid operating-system source archived",
