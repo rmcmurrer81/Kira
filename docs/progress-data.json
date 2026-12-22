@@ -1,8 +1,196 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-16",
+  "reviewed_on": "2026-12-22",
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
+    {
+      "id": "newbrain-preference-recall-review-2026-12-21",
+      "title": "NewBrain: remembering preferences across topic changes",
+      "date": "2026-12-21",
+      "date_basis": "December 21 research reports, committed December 22 UTC; reviewed December 22",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Learning, memory and dialogue",
+      "summary": "Offline General and Lisa experiments are becoming more consistent at carrying a person’s stated preferences through a detour and restart. Complete unfamiliar conversations are still a major open problem.",
+      "body": [
+        "Study 139 reported 96/158 appropriate replies per profile versus 78/158 in the previous study, and 1/16 complete unfamiliar chats. The work used a fact-selection reader and an existing experimental native writer; recurring sentence structures still limited original expression.",
+        "In Study 141, paired reports and actions by role and by pronoun each rose from 2/4 to 4/4 per profile; name references remained 4/4. On the final unfamiliar set, each profile recalled and applied 4/4 disclosed details after a record-only restart, but completed 0/8 chats including controls. Earlier turns and historical outputs were preserved, which is not the same as proving those outputs correct."
+      ],
+      "boundary": "These are reported offline experiments, not independent reruns, unrestricted conversation, autonomous learning or proof of consciousness. Study 141 made reader/context changes without new fitting; step 10,908 and the live build are unchanged.",
+      "image": {
+        "path": "assets/newbrain-cognitive-research-concept-2026-10-18.jpg",
+        "alt": "Concept illustration of a neural network",
+        "caption": "Existing illustration, not a model screenshot or test output.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Study 141 committed report (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/47ec274e69cecd5bf23f1328a2bd5ba8ad46fe10"
+        },
+        {
+          "label": "Study 139 committed report (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/2e197ec2b4a96c931ec381227d70d7afaef4495f"
+        }
+      ],
+      "project_page": "newbrain.html#newbrain-preference-recall-review-2026-12-21"
+    },
+    {
+      "id": "lisa-native-voice-acoustic-review-2026-12-21",
+      "title": "Lisa’s native voice: narrowing the acoustic problem",
+      "date": "2026-12-21",
+      "date_basis": "Study 139 and 141 acoustic analysis, committed December 22 UTC",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Virtual vocal cords and voice box",
+      "summary": "The native voice research is isolating source and vocal-tract effects rather than substituting recorded speech for Lisa’s own voice.",
+      "body": [
+        "A constrained source-power calculation found a shared 3 dB improvement in a weak higher-frequency band feasible across nine pitch settings only after a protected vowel was excluded from the adjustment.",
+        "Separate source adjustments met 0/4 complete recorded-vowel targets. This identifies a limitation of the modeled source/tract relationship, not a rendered speech improvement."
+      ],
+      "boundary": "No new audio, intelligibility result, physical mouth movement, or live renderer promotion is established by this analysis.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Concept illustration of a future humanoid robot",
+        "caption": "Existing artwork, not a photograph of a finished Lisa or a measured result.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Study 141 acoustic bounds (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/newbrain/commit/47ec274e69cecd5bf23f1328a2bd5ba8ad46fe10"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-native-voice-acoustic-review-2026-12-21"
+    },
+    {
+      "id": "lisa-camera-integration-review-2026-12-21",
+      "title": "Lisa’s binocular camera design advances toward a moving eye assembly",
+      "date": "2026-12-21",
+      "date_basis": "December 21 humanoids repository camera and retained-skull reviews",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Eyes, sensing and facial mechanics",
+      "summary": "The eye development now distinguishes the compact autofocus sensor, its moving carrier, the accepted eyelid geometry and the separate flex connection needed for repeated gaze movement.",
+      "body": [
+        "The R19C mechanical study uses a standalone autofocus camera sensor rather than the larger host board. Five moving CAD witnesses per eye across nine gaze poses cleared the archived skull base and crown in 180 scoped comparisons.",
+        "A subsequent local comparison identified six of nine nearby co-moving carrier placements per side that cleared the checked globe, camera, cradle and route reserves at nominal and sampled positional offsets. Supporting the short native camera tail on the eye and providing a separate motion-rated interconnect remains the preferred architecture."
+      ],
+      "boundary": "The supplier tail has no established continuous eye-motion fatigue rating in this study. Carrier electronics, actual connector reach, synchronized camera operation, skin-on motion and the registered complete head remain unfinished. Engineering HOLD; no purchase or fabrication approval.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Concept illustration of a future humanoid robot",
+        "caption": "Existing artwork, not a photograph of a finished Lisa or a measured result.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Retained skull and service review (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/blob/278bea9a5bdd82765093433de990e06b9c8dd72c/Lisa/04_Working_CAD_HOLD/R19C-Retained-Skull-and-Local-Service-HOLD.md"
+        },
+        {
+          "label": "Co-moving carrier review (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/blob/278bea9a5bdd82765093433de990e06b9c8dd72c/Lisa/04_Working_CAD_HOLD/R19C-CoMoving-Carrier-Reach-and-Fit-HOLD.md"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-camera-integration-review-2026-12-21"
+    },
+    {
+      "id": "lisa-body-interface-review-2026-12-21",
+      "title": "Lisa’s body engineering: retention, service access and load-path design",
+      "date": "2026-12-21",
+      "date_basis": "December 21 independent archived CAD and assembly-order review",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Mechanical integration and compliant body design",
+      "summary": "The focus has shifted from isolated packaging to shared body interfaces: retained electronics, a continuous plain-water circuit, joint supports and realistic compliant coverings.",
+      "body": [
+        "R18’s local computer carrier retained support through 60 mm and 90 mm sampled travel; independent CAD comparisons recorded 416/416 and 608/608 without positive rigid overlap. Later tray work identified restricted access and floor-thickness tradeoffs, so an installed serviceable assembly remains open.",
+        "Separate pelvis studies established a candidate retained reservoir and a cradle-first assembly sequence: the 16 sampled positions cleared when three water routes were staged separately. The actual attachment paths and seals are still required. In the lower limbs, revised calf and heel sensor reservations clear selected archived leg parts; the heel requires a structural load path and the compact drive is not torque-qualified."
+      ],
+      "boundary": "These are specific archived CAD results and design candidates, not a complete registered body, load certification, powered walking, finished skin, leak proof or release. The body remains on engineering HOLD; design completion and fabrication readiness are different.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Concept illustration of a future humanoid robot",
+        "caption": "Existing artwork, not a photograph of a finished Lisa or a measured result.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Independent R18 engineering review (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/blob/278bea9a5bdd82765093433de990e06b9c8dd72c/Lisa/04_Working_CAD_HOLD/R18-Independent-Parallel-Checks-HOLD/README.md"
+        },
+        {
+          "label": "P280 assembly-order review (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/blob/278bea9a5bdd82765093433de990e06b9c8dd72c/Lisa/04_Working_CAD_HOLD/P280-Cradle-and-Discharge-Sequence-HOLD/p280/README.md"
+        },
+        {
+          "label": "R20 foot sensor study (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/humanoids/blob/278bea9a5bdd82765093433de990e06b9c8dd72c/Lisa/04_Working_CAD_HOLD/R20-L01-Foot-Pad-Sweep-HOLD/README.md"
+        }
+      ],
+      "project_page": "companion-robotics.html#lisa-body-interface-review-2026-12-21"
+    },
+    {
+      "id": "kira-world-family-roadmap-2026-12-21",
+      "title": "Kira World: a future study of relationships and independent learning",
+      "date": "2026-12-21",
+      "date_basis": "Future roadmap entry recorded December 21, committed December 22 UTC",
+      "status": "future",
+      "project": "Kira World",
+      "track": "Persistent identity and social learning",
+      "summary": "A new roadmap explores how distinct synthetic individuals might voluntarily share selected stories, skills or interests while retaining independent identities and preferences.",
+      "body": [
+        "A future isolated virtual-family experiment would distinguish what is deliberately shared, what is learned through shared activities, and what a character discovers independently. Contributions would be opt-in, inspectable and limited rather than a copy of private memories or complete profiles.",
+        "Evaluation would examine behavior on fresh examples, retention and the ability to develop different preferences. The aim is to study learning and relationships in a virtual environment, not assert subjective experience."
+      ],
+      "boundary": "Future exploration only; not scheduled for implementation. No working family system, model-weight merger, consciousness, or change to Lisa’s live build is claimed.",
+      "image": {
+        "path": "assets/kira-hero-landscape.webp",
+        "alt": "Concept illustration of a shared virtual home",
+        "caption": "Existing Kira World concept artwork; not a screenshot of a family feature.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Kira World future roadmap (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/KiraWorld/blob/d39f619e5d32d5516ca20d85da1d58a114c26b9f/docs/ROADMAP.md"
+        }
+      ],
+      "project_page": "kira-world.html#kira-world-family-roadmap-2026-12-21"
+    },
+    {
+      "id": "ideaforge-print-layout-review-2026-12-20",
+      "title": "IdeaForge adds project-specific print-layout preflight",
+      "date": "2026-12-20",
+      "date_basis": "December 20 committed IdeaForge fabrication and print-layout source changes",
+      "status": "development",
+      "project": "IdeaForge",
+      "track": "Invention research and prototype planning",
+      "summary": "IdeaForge now separates a generated STL’s mesh dimensions from a conservative print-layout estimate based on the project’s actual slicer profile.",
+      "body": [
+        "The new project-level layout records declared printable X/Y/Z, outer brim width and optional brim-to-object gap. Each exported STL receives an explicit result, including which dimensions exceed the declared usable space; missing or invalid settings do not count as a pass.",
+        "The screen reserves the requested brim and gap on both sides of the XY bounds, without assuming a printer, rotating or nesting parts, or generating toolpaths. Regression cases were added to the source for boundaries, no brim, omitted gaps and invalid settings."
+      ],
+      "boundary": "Source review, not an independent test run, verified slicer preview, G-code generation, fabrication approval or public packaged-release claim.",
+      "image": {
+        "path": "assets/ideaforge-layout-preflight-20261220.svg",
+        "alt": "Illustrative print-layout diagram showing a part, outer brim and declared print area",
+        "caption": "Schematic of the bounding-box check only; not a slicer screenshot.",
+        "label": "Engineering diagram"
+      },
+      "sources": [
+        {
+          "label": "IdeaForge layout safeguards (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/IdeaForge/commit/006d4854334a411bb543723d0b5f2da205ffe36c"
+        },
+        {
+          "label": "Outer-brim gap correction (private repository; access required)",
+          "url": "https://github.com/rmcmurrer81/IdeaForge/commit/0de07c6a3cff63f42c54bf022afc06937420d750"
+        }
+      ],
+      "project_page": "knowledge.html#ideaforge-print-layout-review-2026-12-20"
+    },
     {
       "id": "newbrain-corrected-facts-review-2026-12-16",
       "title": "NewBrain improves corrected-fact retrieval after a detour",
