@@ -257,6 +257,11 @@
         retrieval:{content_version:data.content_version,subject_ids:['robert'],intent:'education',reviewed_on:e.reviewed_on}};
     }
     let projects=found.matches;
+    // Current Lisa hardware questions belong to robotics, even if only the
+    // generic Lisa alias matched. Keep explicit Kira World queries separate.
+    if(data.content_version>='2026-12-22.1'&&/\blisa\b/.test(q)&&!/\bkira world\b/.test(q)&&/\b(?:camera|cameras|binocular|gaze|eyelid|eyelids|flex cable|eye assembly|physical body|pelvis|torso|chest|heel|legs|feet|reservoir|robotos|native voice|voice box|vocal cords)\b/.test(q)&&projects.every(p=>['world','companion-robotics'].includes(p.id))){
+      const physical=data.projects.find(p=>p.id==='companion-robotics');if(physical)projects=[physical];
+    }
     // An explicit Lisa hardware phrase is more specific than the generic Lisa profile.
     if(projects.some(p=>p.id==='companion-robotics'&&p.aliases.some(a=>includes(q,a)))&&/\blisa\b/.test(q)&&!/\bkira world\b/.test(q))projects=projects.filter(p=>p.id!=='world');
     // A longer retained concept wins over a shorter embedded current alias.
