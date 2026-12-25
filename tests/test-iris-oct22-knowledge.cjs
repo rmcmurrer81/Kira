@@ -62,17 +62,19 @@ const dec16Filename='knowledge/iris-projects-2026-12-16-1.json';
 const dec16Raw=fs.readFileSync(path.join(docs,dec16Filename),'utf8');
 const dec22Filename='knowledge/iris-projects-2026-12-22-1.json';
 const dec22Raw=fs.readFileSync(path.join(docs,dec22Filename),'utf8');
+const dec25Filename='knowledge/iris-projects-2026-12-25-1.json';
+const dec25Raw=fs.readFileSync(path.join(docs,dec25Filename),'utf8');
 const data=JSON.parse(raw);
 const loader=fs.readFileSync(path.join(docs,'iris.js'),'utf8');
 const moduleCode=fs.readFileSync(path.join(docs,'iris-projects.js'),'utf8');
 const irisPage=fs.readFileSync(path.join(docs,'iris.html'),'utf8');
-assert.ok(loader.includes("PROJECT_NOTES='"       +dec22Filename+"'"));
+assert.ok(loader.includes("PROJECT_NOTES='"        +dec25Filename+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
-assert.equal(createHash('sha256').update(dec22Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(dec22Raw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
-assert.ok(irisPage.includes('iris.js?v=2026-12-22.1"'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-22.1"'));
+assert.equal(createHash('sha256').update(dec25Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
+assert.ok(dec25Raw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
+assert.ok(irisPage.includes('iris.js?v=2026-12-25.1"'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-25.1"'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
@@ -113,7 +115,7 @@ assert.equal(iris.validate(JSON.parse(fs.readFileSync(path.join(docs,'knowledge/
 for(const v of ['192','2,304','3/384','1/384','0/384','6/128','71/128','2/384','3/384','382/384','383/384','1/64','6/64','121/192','407/4,032','458/4,032','2/12'])assert.ok(data.projects.find(p=>p.id==='newbrain').status.includes(v),'Latest query transfer metric '+v);
 for(const [file,a] of [['newbrain.html','newbrain-joint-query-transfer-review-2026-11-22'],['updates.html','newbrain-joint-query-transfer-review-2026-11-22'],['reports/newbrain-query-transfer-review-2026-11-22.html','training'],['reports/newbrain-query-transfer-review-2026-11-22.html','transfer'],['reports/newbrain-query-transfer-review-2026-11-22.html','mechanism'],['reports/newbrain-query-transfer-review-2026-11-22.html','limits']])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('id="'+a+'"'),'Missing query-transfer anchor '+file+'#'+a);
 for(const f of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('"id": "newbrain-joint-query-transfer-review-2026-11-22"'));
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-22.1'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-25.1'));
 assert.ok(iris.answer({iris_projects:data,topics:[],sources:{}},'What is the latest NewBrain result?','',[],null)?.answer.includes('3/384'));
 const prior225=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-11-22-5.json'),'utf8'));
 assert.equal(iris.validate(prior225),prior225);
@@ -445,7 +447,7 @@ for(const [f,anchor] of [['newbrain.html','newbrain-v3-closed-2026-11-05'],['kir
  assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('id="'+anchor+'"'),'Missing Nov5 source '+f+'#'+anchor);
 }
 const datedProgress=JSON.parse(fs.readFileSync(path.join(docs,'progress-data.json'),'utf8'));
-assert.equal(datedProgress.reviewed_on,'2026-12-22');
+assert.equal(datedProgress.reviewed_on,'2026-12-25');
 for(const id of ['newbrain-pathway-v3-closed-2026-11-05','avatar-v12-v9-rejected-2026-11-05'])assert.ok(datedProgress.milestones.some(m=>m.id===id),'Missing Nov5 timeline '+id);
 const priorNov44=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-11-04-4.json'),'utf8'));
 assert.equal(iris.validate(priorNov44),priorNov44,'Preserve previous Nov4.4 reviewed knowledge and original source anchors');
@@ -548,7 +550,7 @@ for(const x of ['LATEST NOV01 RETRIEVAL ONLY','800 calls','34/37','23/37','0/37'
 assert.equal(priorNov111.projects.find(p=>p.id==='newbrain').source,'updates.html#kira-world-hardware-and-worldbuilding-2026-11-08');
 for(const [page,anchor] of [['newbrain.html','newbrain-opt-in-context-selection-2026-11-01'],['updates.html','newbrain-historical-context-selection-2026-11-01'],['reports/newbrain-opt-in-historical-context-2026-11-01.html','historical-context-qualification']])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="'+anchor+'"'),'Missing Nov1 anchor '+page);
 // The picture timeline uses a new Nov 6.3 cache key for the two new V68 research milestones.
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-22.1'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-25.1'));
 const priorOct314=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-10-31-4.json'),'utf8'));
 assert.equal(iris.validate(priorOct314),priorOct314,'Preserve prior Oct31.4 immutable public pack');
 for(const q of ['LATEST OCT31 EXECUTED MEMORY RETRIEVAL','25/30','0/30','24/30','Original12 accepted 2/12'])assert.ok(priorNov111.projects.find(p=>p.id==='newbrain').status.includes(q),'Missing latest retrieval result '+q);
@@ -732,10 +734,10 @@ for(const id of ['newbrain-six-group-rehearsal-2026-11-05','avatar-head-v7-clear
  assert.ok(timelineText.includes('"id": "'+id+'"'),'Current picture timeline missing '+id);
  assert.ok(datedProgress.milestones.some(m=>m.id===id),'Current progress timeline missing '+id);
 }
-assert.ok(timelineText.includes('"prepared_on": "2026-12-22"'),'Current picture timeline review date missing');
+assert.ok(timelineText.includes('"prepared_on": "2026-12-25"'),'Current picture timeline review date missing');
 for(const id of ['newbrain-content-readout-boundary-2026-11-02','avatar-workspace-identity-2026-11-02'])assert.ok(timelineText.includes('"id": "'+id+'"'),'Nov2 picture timeline milestone missing: '+id);
 const timelineData=JSON.parse(timelineText.replace(/^[\s\S]*?window\.KIRA_LABS_TIMELINE\s*=\s*/,'').replace(/;\s*$/,''));
-assert.equal(timelineData.prepared_on,'2026-12-22');
+assert.equal(timelineData.prepared_on,'2026-12-25');
 for(const id of ['newbrain-v3-closed-negative-2026-11-05','avatar-v12-head-v9-body-failed-2026-11-05'])assert.equal(timelineData.milestones.find(m=>m.id===id)?.date,'2026-11-05','Missing Nov5 picture milestone '+id);
 for(const id of ['newbrain-v9-fixed-study-failed-2026-11-04','avatar-v11-rejected-body-v7-2026-11-04'])assert.equal(timelineData.milestones.find(m=>m.id===id)?.date,'2026-11-04','Missing Nov4 picture milestone '+id);
 for(const id of ['newbrain-content-mean-qualification-failed-2026-11-02','newbrain-content-readout-boundary-2026-11-02','avatar-workspace-identity-2026-11-02']){
@@ -746,7 +748,7 @@ assert.match(timelineData.milestones.find(m=>m.id==='avatar-workspace-identity-2
 assert.match(timelineData.milestones.find(m=>m.id==='newbrain-content-mean-qualification-failed-2026-11-02').body,/216 genuine teaching updates/);
 
 const progress=JSON.parse(fs.readFileSync(path.join(docs,'progress-data.json'),'utf8'));
-assert.equal(progress.reviewed_on,'2026-12-22');
+assert.equal(progress.reviewed_on,'2026-12-25');
 for(const milestone of ['avatar-motion-software-2026-10-31','newbrain-native-api-agreement-2026-10-31','newbrain-a108-native-reply-diagnostic-2026-10-31','avatar-source109-connection-2026-10-31'])assert.ok(progress.milestones.some(m=>m.id===milestone),'Missing Oct31 milestone '+milestone);
 assert.ok(progress.milestones.some(m=>m.id==='newbrain-continuing-lesson-a98-persistence-2026-10-30'),'A98 timeline entry missing');
 assert.ok(progress.milestones.some(m=>m.id==='newbrain-word-study-a87-a92-2026-10-30'),'A87/A92 dated milestone missing');
@@ -1576,3 +1578,14 @@ assert.equal(dec22Ask('What is NewBrain privacy?').facet,'privacy');
 const dec22Progress=JSON.parse(fs.readFileSync(path.join(docs,'progress-data.json'),'utf8'));
 const dec22Timeline=JSON.parse(fs.readFileSync(path.join(docs,'labs-data.js'),'utf8').split('window.KIRA_LABS_TIMELINE = ')[1].trim().replace(/;$/,''));
 for(const [id,f] of [["newbrain-preference-recall-review-2026-12-21","newbrain.html"],["lisa-native-voice-acoustic-review-2026-12-21","companion-robotics.html"],["lisa-camera-integration-review-2026-12-21","companion-robotics.html"],["lisa-body-interface-review-2026-12-21","companion-robotics.html"],["kira-world-family-roadmap-2026-12-21","kira-world.html"],["ideaforge-print-layout-review-2026-12-20","knowledge.html"]]){assert.equal(dec22Progress.milestones.filter(m=>m.id===id).length,1);assert.deepEqual(dec22Progress.milestones.find(m=>m.id===id),dec22Timeline.milestones.find(m=>m.id===id));for(const file of [f,'updates.html'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('id="'+id+'"'),file+' missing '+id);}
+
+// Academy preview only: no release or learner data.
+const dec25Pack=iris.validate(JSON.parse(dec25Raw));
+assert.equal(dec25Pack.projects.length,15);
+assert.deepEqual(dec25Pack.projects.filter(p=>p.id!=='coding-academy'),dec22Pack.projects);
+const dec25Ask=q=>iris.answer({iris_projects:dec25Pack,topics:[],sources:{}},q,'',[],null);
+for(const q of ['What is Kira Labs Coding Academy?','Who is Ada?','Can I download Coding Academy?','Is Ada NewBrain in Coding Academy?'])assert.ok(dec25Ask(q)?.answer,'Missing Academy answer: '+q);
+assert.match(dec25Ask('Can I download Coding Academy?').answer,/not available|not released|no public|not yet/i);
+for(const file of ['index.html','projects.html','updates.html','sitemap.xml'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('coding-academy.html'),'Academy link missing '+file);
+for(const f of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('coding-academy-preview-2026-12-25'));
+for(const f of ['academy-classroom-r19-20261225.webp','academy-notepad-r19-20261225.webp'])assert.ok(fs.existsSync(path.join(docs,'assets',f)));

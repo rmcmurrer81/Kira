@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-22",
+  "prepared_on": "2026-12-25",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -16,7 +16,8 @@ window.KIRA_LABS_TIMELINE = {
     "Video Studio",
     "Sarah Travel",
     "Lab & website",
-    "IdeaForge"
+    "IdeaForge",
+    "Coding Academy"
   ],
   "statuses": {
     "released": "Released product",
@@ -26,6 +27,38 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "coding-academy-preview-2026-12-25",
+      "title": "Kira Labs Coding Academy: from beginner coding to model building",
+      "date": "2026-12-25",
+      "date_basis": "December 25 R19 classroom and R20 voice-plugin curriculum development snapshot",
+      "status": "development",
+      "project": "Coding Academy",
+      "track": "Education and hands-on AI development",
+      "summary": "The private Coding Academy prototype brings expanded lesson playback, Raise Hand, and local notepads together with a 36-milestone learning path.",
+      "body": [
+        "R19 verified classroom expansion, pause-on-question and saved per-class notes with actual browser checks. R20 adds a voice-plugin milestone and local WAV test evidence.",
+        "The curriculum progresses from programming basics to small model training, evaluation, checkpointing and customization. Ada currently uses local written lesson and glossary retrieval; NewBrain integration and more advanced visual teaching remain planned."
+      ],
+      "boundary": "Private development preview. No publicly downloadable installer, qualified NewBrain instructor, production-scale student LLM or proven educational outcomes yet.",
+      "image": {
+        "path": "assets/academy-classroom-r19-20261225.webp",
+        "alt": "Actual R19 Academy classroom development screenshot",
+        "caption": "Actual development snapshot, not a public release. R20 builds on this classroom.",
+        "label": "Prototype screenshot"
+      },
+      "sources": [
+        {
+          "label": "Coding Academy public preview",
+          "url": "coding-academy.html"
+        },
+        {
+          "label": "Readable development update",
+          "url": "updates.html#coding-academy-preview-2026-12-25"
+        }
+      ],
+      "project_page": "coding-academy.html"
+    },
     {
       "id": "newbrain-preference-recall-review-2026-12-21",
       "title": "NewBrain: remembering preferences across topic changes",

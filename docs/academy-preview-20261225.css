@@ -1,0 +1,30 @@
+/* Kira Labs Coding Academy public preview, not the downloadable course. */
+.ka-public{--ka-bg:#0b1424;--ka-panel:#16283d;--ka-teal:#50ddcb;--ka-gold:#ebc574;--ka-text:#f1f5f9;--ka-dim:#b7c9db;color:var(--ka-text);background:var(--ka-bg);font-size:1rem;line-height:1.65}
+.ka-wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.ka-hero{padding:clamp(3rem,7vw,6.25rem) 0 2.5rem;background:radial-gradient(ellipse at 85% 20%,#194258 0,transparent 65%),#0b1424}
+.ka-hero-grid,.ka-feature-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.ka-eyebrow{font-size:.76rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--ka-gold);margin:0 0 .8rem}
+.ka-public h1,.ka-public h2,.ka-teaser h2{line-height:1.13;letter-spacing:-.035em;margin:0 0 .8rem;color:var(--ka-text,#f1f5f9)}
+.ka-public h1{font-size:clamp(2.6rem,5vw,4.85rem)}
+.ka-public h2,.ka-teaser h2{font-size:clamp(1.65rem,3vw,2.5rem)}
+.ka-lead{font-size:clamp(1.08rem,1.65vw,1.3rem);color:var(--ka-dim)}
+.ka-teal{color:var(--ka-teal,#50ddcb);font-weight:700}
+.ka-status{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;color:#f9daa0;background:#382b1a;border:1px solid #8e6c3c;padding:.45rem .9rem;border-radius:999px;font-size:.81rem}
+.ka-status:before{content:"";height:.5rem;width:.5rem;border-radius:50%;background:#f7ca75}
+.ka-hero figure,.ka-preview{margin:0;border:1px solid #3c536b;background:#0d182a;border-radius:16px;overflow:hidden;box-shadow:0 16px 42px #0004}
+.ka-hero figure img,.ka-preview img,.ka-teaser img{width:100%;height:auto;display:block}
+.ka-hero figcaption,.ka-preview figcaption{font-size:.86rem;color:var(--ka-dim);padding:.75rem 1rem}
+.ka-section{padding:clamp(2.5rem,5vw,4.5rem) 0;border-top:1px solid #2b4156}
+.ka-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ka-card{background:var(--ka-panel);border:1px solid #2e4961;border-radius:14px;padding:clamp(1.15rem,2.5vw,1.65rem)}
+.ka-card h3{margin:0 0 .4rem;font-size:1.14rem;color:#f1f5f9}.ka-card p{margin:.4rem 0;color:var(--ka-dim)}
+.ka-step{font-weight:750;font-size:.82rem;letter-spacing:.1em;color:var(--ka-gold)}
+.ka-bullets{padding-left:1.22rem}.ka-bullets li{margin:.6rem 0;color:var(--ka-dim)}
+.ka-boundary{padding:1.2rem 1.4rem;background:#122339;border-left:4px solid var(--ka-gold);border-radius:0 12px 12px 0;margin-top:1rem}
+.ka-cta{display:inline-flex;align-items:center;background:#50ddcb;color:#061b21!important;padding:.8rem 1.2rem;border-radius:9px;font-weight:800;text-decoration:none;min-height:44px}
+.ka-cta:hover{background:#9af1e5}.ka-cta:focus-visible,.ka-teaser a:focus-visible,.ka-public a:focus-visible{outline:3px solid #ebc574;outline-offset:3px}
+.ka-teaser{--ka-teal:#50ddcb;--ka-gold:#ebc574;--ka-text:#f1f5f9;--ka-dim:#b7c9db;padding:clamp(1.8rem,4vw,3.2rem) 0;background:linear-gradient(110deg,#0c1b2e,#152c41)}
+.ka-teaser-inner{width:min(1160px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem;align-items:center}
+.ka-teaser p{color:#b7c9db;max-width:60ch}.ka-teaser .ka-eyebrow{color:#ebc574}.ka-teaser figure{margin:0;border-radius:12px;border:1px solid #405872;overflow:hidden;background:#101b2a}.ka-teaser figcaption{color:#b7c9db;font-size:.76rem;padding:.5rem .75rem}
+@media(max-width:800px){.ka-hero-grid,.ka-feature-grid,.ka-teaser-inner{grid-template-columns:1fr}.ka-wrap,.ka-teaser-inner{width:calc(100% - 32px)}.ka-deck{gap:.7rem}.ka-public h1{font-size:clamp(2.2rem,7vw,3.7rem)}}
+@media(max-width:480px){.ka-deck{grid-template-columns:1fr}.ka-card{padding:1.15rem}.ka-hero{padding:2.25rem 0 1.5rem}}
