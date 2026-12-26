@@ -62,6 +62,8 @@ const dec16Filename='knowledge/iris-projects-2026-12-16-1.json';
 const dec16Raw=fs.readFileSync(path.join(docs,dec16Filename),'utf8');
 const dec22Filename='knowledge/iris-projects-2026-12-22-1.json';
 const dec22Raw=fs.readFileSync(path.join(docs,dec22Filename),'utf8');
+const currentFile='knowledge/iris-projects-2026-12-26-2.json';
+const currentRaw=fs.readFileSync(path.join(docs,currentFile),'utf8');
 const dec26Filename='knowledge/iris-projects-2026-12-26-1.json';
 const dec26Raw=fs.readFileSync(path.join(docs,dec26Filename),'utf8');
 const dec25Filename='knowledge/iris-projects-2026-12-25-1.json';
@@ -70,13 +72,13 @@ const data=JSON.parse(raw);
 const loader=fs.readFileSync(path.join(docs,'iris.js'),'utf8');
 const moduleCode=fs.readFileSync(path.join(docs,'iris-projects.js'),'utf8');
 const irisPage=fs.readFileSync(path.join(docs,'iris.html'),'utf8');
-assert.ok(loader.includes("PROJECT_NOTES='"        +dec26Filename+"'"));
+assert.ok(loader.includes("PROJECT_NOTES='"        +currentFile+"'"));
 const expected=loader.match(/const PROJECT_SHA256='([a-f0-9]{64})'/)?.[1];
 assert.ok(expected,'Iris integrity hash must be pinned');
-assert.equal(createHash('sha256').update(dec26Raw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
-assert.ok(dec26Raw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
-assert.ok(irisPage.includes('iris.js?v=2026-12-26.1"'));
-assert.ok(irisPage.includes('iris-projects.js?v=2026-12-26.1"'));
+assert.equal(createHash('sha256').update(currentRaw).digest('hex'),expected,'Iris public pack SHA-256 mismatch');
+assert.ok(currentRaw.length<=Number(loader.match(/text\.length>(\d+)\)throw Error\('Project notes too large'/)[1]),'Active public pack must fit the production loader size limit');
+assert.ok(irisPage.includes('iris.js?v=2026-12-26.2"'));
+assert.ok(irisPage.includes('iris-projects.js?v=2026-12-26.2"'));
 const iris=require('../docs/iris-projects.js');
 // The Nov23 source audit and the fitted readers are different evaluations.
 // Iris must distinguish project-model training from read-only and fabricated tests.
@@ -117,7 +119,7 @@ assert.equal(iris.validate(JSON.parse(fs.readFileSync(path.join(docs,'knowledge/
 for(const v of ['192','2,304','3/384','1/384','0/384','6/128','71/128','2/384','3/384','382/384','383/384','1/64','6/64','121/192','407/4,032','458/4,032','2/12'])assert.ok(data.projects.find(p=>p.id==='newbrain').status.includes(v),'Latest query transfer metric '+v);
 for(const [file,a] of [['newbrain.html','newbrain-joint-query-transfer-review-2026-11-22'],['updates.html','newbrain-joint-query-transfer-review-2026-11-22'],['reports/newbrain-query-transfer-review-2026-11-22.html','training'],['reports/newbrain-query-transfer-review-2026-11-22.html','transfer'],['reports/newbrain-query-transfer-review-2026-11-22.html','mechanism'],['reports/newbrain-query-transfer-review-2026-11-22.html','limits']])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('id="'+a+'"'),'Missing query-transfer anchor '+file+'#'+a);
 for(const f of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('"id": "newbrain-joint-query-transfer-review-2026-11-22"'));
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-26.1'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-26.2'));
 assert.ok(iris.answer({iris_projects:data,topics:[],sources:{}},'What is the latest NewBrain result?','',[],null)?.answer.includes('3/384'));
 const prior225=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-11-22-5.json'),'utf8'));
 assert.equal(iris.validate(prior225),prior225);
@@ -552,7 +554,7 @@ for(const x of ['LATEST NOV01 RETRIEVAL ONLY','800 calls','34/37','23/37','0/37'
 assert.equal(priorNov111.projects.find(p=>p.id==='newbrain').source,'updates.html#kira-world-hardware-and-worldbuilding-2026-11-08');
 for(const [page,anchor] of [['newbrain.html','newbrain-opt-in-context-selection-2026-11-01'],['updates.html','newbrain-historical-context-selection-2026-11-01'],['reports/newbrain-opt-in-historical-context-2026-11-01.html','historical-context-qualification']])assert.ok(fs.readFileSync(path.join(docs,page),'utf8').includes('id="'+anchor+'"'),'Missing Nov1 anchor '+page);
 // The picture timeline uses a new Nov 6.3 cache key for the two new V68 research milestones.
-assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-26.1'));
+assert.ok(fs.readFileSync(path.join(docs,'progress.html'),'utf8').includes('labs-data.js?v=2026-12-26.2'));
 const priorOct314=JSON.parse(fs.readFileSync(path.join(docs,'knowledge/iris-projects-2026-10-31-4.json'),'utf8'));
 assert.equal(iris.validate(priorOct314),priorOct314,'Preserve prior Oct31.4 immutable public pack');
 for(const q of ['LATEST OCT31 EXECUTED MEMORY RETRIEVAL','25/30','0/30','24/30','Original12 accepted 2/12'])assert.ok(priorNov111.projects.find(p=>p.id==='newbrain').status.includes(q),'Missing latest retrieval result '+q);
@@ -1604,3 +1606,15 @@ for(const [q,pattern] of [
   ['Latest Lisa native voice update?',/four combinations/],
   ['Latest Aster progress?',/36 possible/]
 ])assert.match(dec26Ask(q)?.answer||'',pattern,q);
+
+const currentNotes=iris.validate(JSON.parse(currentRaw));
+const ask183=q=>iris.answer({iris_projects:currentNotes,topics:[],sources:{}},q,'',[],null)?.answer||'';
+for(const [q,pattern] of [
+ ['What did NewBrain Study 183 find?',/48\/48/],
+ ['What is Vision Lab?',/calibrated cameras/],
+ ['What are the Personhood Trials?',/six exhibits/],
+ ['What makes a person?',/Picard/],
+ ['Latest Lisa native voice update?',/four new sentences/],
+ ['Latest Aster progress?',/programming knowledge/],
+ ['Latest Bluebook progress?',/map pin/]
+])assert.match(ask183(q),pattern,q);

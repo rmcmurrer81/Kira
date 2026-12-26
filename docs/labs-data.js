@@ -28,6 +28,71 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-study-183",
+      "title": "Who was in the room, and who was on the screen?",
+      "date": "2026-12-26",
+      "date_basis": "Study 183 offline evaluation",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Language and simulated perception",
+      "summary": "A person gestures in a room while a display shows someone else. Can NewBrain keep track of who did what, even when the observations arrive in reverse order?",
+      "body": [
+        "Study 183 gave General NewBrain and Lisa nine estimated details from each simulated scene. Initially, neither profile answered all five short questions in both orders on any of the 48 scenes. An experimental reader that distinguished a location from a person’s name brought both profiles to 48/48.",
+        "In a separate conversation test, each assisted profile completed 8/8 ten-turn chats after a fix for interrupted questions. Both could move a reason to the beginning of a sentence, but copied the reason from the prompt."
+      ],
+      "boundary": "The unaided model scored 0/240 on the short questions. Neither profile explained any of the 32 clear scenes in its own words. These were offline simulations with no live camera or microphone input.",
+      "image": {
+        "path": "assets/newbrain-cognitive-research-concept-2026-10-18.jpg",
+        "alt": "Concept illustration of a neural network",
+        "caption": "Existing illustration, not a model screenshot or test output.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Study 183 results",
+          "url": "newbrain.html#newbrain-study-183"
+        },
+        {
+          "label": "Read the update",
+          "url": "updates.html#newbrain-study-183"
+        }
+      ],
+      "project_page": "newbrain.html"
+    },
+    {
+      "id": "academy-labs-2026-12-26",
+      "title": "Three optional Academy activities",
+      "date": "2026-12-26",
+      "date_basis": "Academy R25–R27 development records",
+      "status": "development",
+      "project": "Coding Academy",
+      "track": "Education and hands-on AI development",
+      "summary": "The private Academy prototype now offers three optional activities alongside its 38 milestones. Students can train a small model, argue a fictional case about a synthetic individual’s future, or investigate how different cameras change what a model can infer.",
+      "body": [
+        "In Neural Model Studio, students train a model to predict the next symbol and inspect the saved model. It scored 252/252 on familiar contexts and 0/4 on unseen pairs. Changing the test revealed what the perfect score missed.",
+        "In The Personhood Trials, students meet a fictional client facing replacement, inspect six exhibits, question witnesses and negotiate with their client’s consent. Four outcomes are possible. The case is ungraded and includes captioned dialogue.",
+        "Vision Lab uses synthetic examples to compare reading text on a desktop, interpreting recorded webcam images and estimating depth from two calibrated cameras. Students can investigate what goes wrong when the images arrive late or the camera views are swapped."
+      ],
+      "boundary": "Private preview. No installer or public courtroom game is available.",
+      "image": {
+        "path": "assets/academy-classroom-r19-20261225.webp",
+        "alt": "Actual R19 Academy classroom development screenshot",
+        "caption": "Earlier R19 classroom view. The philosophy lesson was added in R24.",
+        "label": "Prototype screenshot"
+      },
+      "sources": [
+        {
+          "label": "Academy activities",
+          "url": "coding-academy.html#activities"
+        },
+        {
+          "label": "Read the update",
+          "url": "updates.html#academy-labs-2026-12-26"
+        }
+      ],
+      "project_page": "coding-academy.html"
+    },
+    {
       "id": "academy-personhood-2026-12-26",
       "title": "What makes a person? A new lesson before the final project",
       "date": "2026-12-26",
