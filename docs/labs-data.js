@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-25",
+  "prepared_on": "2026-12-26",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -27,6 +27,38 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "academy-personhood-2026-12-26",
+      "title": "What makes a person? A new lesson before the final project",
+      "date": "2026-12-26",
+      "date_basis": "December 26 review of the R24 curriculum and lesson materials",
+      "status": "development",
+      "project": "Coding Academy",
+      "track": "Education and hands-on AI development",
+      "summary": "Two classifiers agree on an answer. Did they cooperate? A model says it feels afraid. Does it? The Academy’s latest lessons ask students to separate what they observe from what they infer.",
+      "body": [
+        "In lesson 36, students compare two models on the same unseen examples. In lesson 37, Data’s hearing in “The Measure of a Man” opens a discussion of intelligence, self-awareness and consciousness.",
+        "Students write their own argument and answer five questions about evidence. The final project now closes the 38-milestone course."
+      ],
+      "boundary": "The Academy remains a private prototype. The website offers a lesson preview. No public installer is available.",
+      "image": {
+        "path": "assets/academy-classroom-r19-20261225.webp",
+        "alt": "Actual R19 Academy classroom development screenshot",
+        "caption": "Earlier R19 classroom view. The philosophy lesson was added in R24.",
+        "label": "Prototype screenshot"
+      },
+      "sources": [
+        {
+          "label": "Try the thought experiment",
+          "url": "coding-academy.html#philosophy"
+        },
+        {
+          "label": "Read the update",
+          "url": "updates.html#academy-personhood-2026-12-26"
+        }
+      ],
+      "project_page": "coding-academy.html"
+    },
     {
       "id": "coding-academy-preview-2026-12-25",
       "title": "Kira Labs Coding Academy: from beginner coding to model building",
