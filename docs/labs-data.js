@@ -28,6 +28,70 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-study-186",
+      "title": "Can NewBrain pick up where it left off?",
+      "date": "2026-12-26",
+      "date_basis": "Study 186 offline comparisons",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Language and simulated perception",
+      "summary": "Two people act, someone corrects a detail, and a question about color interrupts the conversation. Can the model return to the right person and action?",
+      "body": [
+        "In Study 186, General and Lisa each completed 32/32 three-turn chats with experimental assistance, up from 0/32. Connecting two existing skills let each profile answer the interruption and return to the original topic.",
+        "Background motion helped a detector distinguish a guest from a screen in 48/48 simulations with misleading facial depth. When the background alone was misleading, it failed all 48. The audio detector also mistook unfamiliar synthetic voices for familiar ones in all 32 trials with similar pitches.",
+        "Both speech recognizers heard “beep” but confused “peep” with “beep.” Neither tongue setting produced a complete new sentence that passed both recognizers in both orders (0/4)."
+      ],
+      "boundary": "The 32 variations came from four situations. The unaided model completed 0/32. Neither assisted profile completed any of the 12 longer, 17-turn group chats.",
+      "image": {
+        "path": "assets/newbrain-cognitive-research-concept-2026-10-18.jpg",
+        "alt": "Concept illustration of a neural network",
+        "caption": "Existing illustration, not a model screenshot or test output.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Read the full update",
+          "url": "newbrain.html#newbrain-study-186"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#newbrain-study-186"
+        }
+      ],
+      "project_page": "newbrain.html"
+    },
+    {
+      "id": "lisa-service-235",
+      "title": "Lisa’s crown and rear screws under review",
+      "date": "2026-12-26",
+      "date_basis": "R230–235 CAD review",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Service access",
+      "summary": "Lisa’s revised crown cleared 17 sampled positions over the first 4 mm of simulated removal. A separate review found thin sections where the proposed cut removed all remaining material along some measurement lines.",
+      "body": [
+        "Of 40 possible rear screw positions, 24 had enough surrounding material. None cleared the removal test. Full extraction remains unverified and the design is on hold for printing."
+      ],
+      "boundary": "Virtual samples only. No fabrication or purchase approval.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Concept illustration of a future humanoid robot",
+        "caption": "Existing artwork, not a photograph of a finished Lisa or a measured result.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Read the full update",
+          "url": "companion-robotics.html#lisa-service-235"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#lisa-service-235"
+        }
+      ],
+      "project_page": "companion-robotics.html"
+    },
+    {
       "id": "newbrain-study-183",
       "title": "Who was in the room, and who was on the screen?",
       "date": "2026-12-26",

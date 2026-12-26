@@ -82,3 +82,15 @@ button:disabled{cursor:not-allowed;opacity:.45}.asked-question{padding:12px 16px
 .home-evidence{background:linear-gradient(135deg,#0d1421,#11182a)}.home-evidencegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.home-evidencegrid a{display:flex;flex-direction:column;gap:8px;padding:17px 16px;text-decoration:none;background:#131f30;border:1px solid var(--line);border-radius:8px;min-width:0}.home-evidencegrid a:hover{border-color:var(--cyan)}.home-evidencegrid span{color:var(--muted);font-size:12px}.home-evidencegrid strong{font:700 clamp(22px,2vw,31px)/1.2 Inter,system-ui,sans-serif;color:var(--cyan)}.home-evidencegrid small{color:var(--muted);font-size:11px}.home-evidence .button-row{margin-top:20px}.home-evidence .small{margin-top:18px}
 @media(max-width:1020px){.menubtn{display:block}.navrow{min-height:73px;flex-wrap:wrap}.nav{display:none;width:100%;flex-wrap:wrap;padding:10px 0 12px;gap:20px}.nav.open{display:flex}.home-evidencegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.home-evidencegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-evidencegrid a{padding:14px 12px}.home-evidencegrid strong{font-size:21px}}
+
+/* Shared reading and navigation refinements */
+html{scroll-padding-top:88px}
+:where(.site-header,main,footer) :is(a,button,summary,input,textarea,select):focus-visible{outline:3px solid #73e9ed;outline-offset:4px}
+.reading-update p,.report-body .report-main p{overflow-wrap:anywhere;line-height:1.75;max-width:78ch}
+.reading-update:target{border-left:3px solid #66ddd7;padding-left:clamp(12px,2vw,26px)}
+@media(min-width:1001px) and (max-width:1250px){
+  header.site-header.shop-navigation .nav{gap:clamp(7px,1vw,13px);flex-wrap:wrap;justify-content:flex-end}
+  header.site-header.shop-navigation .nav a{font-size:13px}
+  header.site-header.shop-navigation .navrow{padding-block:10px}
+}
+@media(max-width:600px){.site-header .nav.open{max-height:70vh;overflow-y:auto}.site-header .nav.open a{min-height:40px;display:inline-flex;align-items:center}}

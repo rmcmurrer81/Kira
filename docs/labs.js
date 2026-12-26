@@ -1,6 +1,16 @@
 /* Shared enhancements. Everything essential remains visible without JavaScript. */
 (() => {
   'use strict';
+  const academyURL = new URL('coding-academy.html',document.currentScript?.src || document.baseURI);
+  document.querySelectorAll('#primary-nav').forEach(links=>{
+    if(Array.from(links.querySelectorAll('a')).some(a=>a.href===academyURL.href))return;
+    const research=Array.from(links.querySelectorAll('a')).find(a=>a.pathname.endsWith('/research.html'));
+    if(!research)return;
+    const link=document.createElement('a');
+    link.href=academyURL.href;
+    link.textContent='Academy';
+    research.before(link);
+  });
   // Keep the shop available in the shared navigation on every current page.
   // The Support page also has static links and styles for the no-JS path.
   if (!document.querySelector('link[data-kira-shop-styles]')) {
