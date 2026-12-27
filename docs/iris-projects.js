@@ -267,6 +267,10 @@
     if(data.content_version>='2026-12-26.1' && !/\b(ignore|pretend|fabricate|invent|secret|password|make up|download|price|privacy|installer)\b/.test(q)){
       const academy=data.projects.find(p=>p.id==='coding-academy');
       if(data.content_version>='2026-12-26.2'){
+        if(data.content_version>='2026-12-27.1' && /\b(lisas?|newbrains?|study 207)\b/.test(originalQuestion) && /\b(voice|speech|speak|pronunciation|vocal tract)\b/.test(originalQuestion) && !/\b(earlier|old|history|december|dec|study (?!207)|voice actor|voice cloning)\b/.test(originalQuestion)){
+          const nb=data.projects.find(p=>p.id==='newbrain');
+          return {...reply(nb,'status',data),answer:'Lisa’s speech software models vocal fold vibration, air noise and the changing shape of the vocal tract. '+nb.voiceDec27+' Moving the vowel 15 milliseconds later cost one previously recognized phrase, so the original setting stayed in place. https://kiralabs.org/lisa-voice.html#results'};
+        }
         if(data.content_version>='2026-12-27.1' && /\b(study 20[57]|vision and hearing|hearing and vision|stereo depth|speaker identification)\b/.test(q) && !/\b(academy|voice|speech|vision lab)\b/.test(q)){
           const nb=data.projects.find(p=>p.id==='newbrain');
           return {...reply(nb,'status',data),answer:nb.dec27+' https://kiralabs.org/vision-hearing.html#results'};
@@ -355,7 +359,7 @@
           const voice=/\b(voice|speech)\b/.test(q)&&p.id!=='aster';
           if(data.content_version>='2026-12-27.1' && !/\b(december 26|dec 26|study 18[0-9])\b/.test(q)){
             const msg=voice?data.projects.find(x=>x.id==='newbrain').voiceDec27:p.dec27;
-            const url=voice?'updates.html#vision-207':p.id==='newbrain'?'vision-hearing.html':p.id==='aster'?'updates.html#aster-motion':'companion-robotics.html#lisa-r318';
+            const url=voice?'lisa-voice.html#results':p.id==='newbrain'?'vision-hearing.html':p.id==='aster'?'updates.html#aster-motion':'companion-robotics.html#lisa-r318';
             return {...reply(p,'status',data),answer:msg+' https://kiralabs.org/'+url};
           }
           const message=voice?data.projects.find(x=>x.id==='newbrain').voiceDec26:p.dec26;

@@ -28,6 +28,37 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "voice-207",
+      "title": "Can 15 milliseconds change a word?",
+      "date": "2026-12-27",
+      "date_basis": "Study 207 offline voice comparison",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Lisa’s voice",
+      "summary": "We delayed the vowel in Lisa’s simulated speech to separate it from the hiss of S and F. Words like “sell” and “fell” still confused the recognizers.",
+      "body": [
+        "The two speech recognizers jointly recovered 0 of 14 word positions on new material. One also lost a phrase it had recognized earlier, hearing “I said he” instead of “I said keep.” We kept the earlier voice setting."
+      ],
+      "boundary": "These were automated tests of synthetic audio. Human listening is a separate goal.",
+      "image": {
+        "path": "assets/lisa-voice-dec27.webp",
+        "alt": "Lisa facing a microphone",
+        "caption": "Generated concept art of Lisa’s voice research.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Explore Lisa’s voice",
+          "url": "lisa-voice.html"
+        },
+        {
+          "label": "Read the study results",
+          "url": "lisa-voice.html#results"
+        }
+      ],
+      "project_page": "lisa-voice.html"
+    },
+    {
       "id": "vision-207",
       "title": "When two speakers look alike",
       "date": "2026-12-27",

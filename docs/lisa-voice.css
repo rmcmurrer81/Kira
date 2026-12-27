@@ -1,0 +1,15 @@
+.vl-test{min-inline-size:0;margin:28px 0 0;padding:clamp(16px,3vw,36px);border:1px solid #38526a;border-radius:18px;background:#102035}
+.vl-test legend{font-weight:700;color:#ffda99;padding:0 10px}
+.vl-test label{display:inline-block;cursor:pointer;border-radius:9px;padding:10px 14px;color:#cce5ee;background:#091422;margin:3px}
+.vl-test input{position:absolute;opacity:0;width:1px;height:1px}
+.vl-test input:checked+label{background:#83edf5;color:#04182a;font-weight:bold}
+.vl-test input:focus-visible+label{outline:3px solid #fff;outline-offset:3px}
+.vl-timing{margin:28px 0;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;color:#ecf7ff}
+.vl-timing div{position:relative;background:#08131f;height:24px}
+.vl-timing div:after{content:'';position:absolute;left:50%;top:-6px;bottom:-6px;border-left:2px dashed white}
+.vl-timing i{display:block;background:#ffbf68;height:100%;width:55%}
+.vl-timing div:last-child i{margin-left:36.25%;width:auto;background:#54cddf}
+#later:checked~.vl-timing div:last-child i{margin-left:55%}
+#original:checked~.vl-new,#later:checked~.vl-old{display:none}
+.vl-test small{color:#b2c8da}.voice-lab .vl-note{padding-top:24px}
+@media(max-width:600px){.vl-timing{grid-template-columns:1fr}.vl-test label{font-size:14px;padding:10px}}
