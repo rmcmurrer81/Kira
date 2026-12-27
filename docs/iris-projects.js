@@ -267,6 +267,15 @@
     if(data.content_version>='2026-12-26.1' && !/\b(ignore|pretend|fabricate|invent|secret|password|make up|download|price|privacy|installer)\b/.test(q)){
       const academy=data.projects.find(p=>p.id==='coding-academy');
       if(data.content_version>='2026-12-26.2'){
+        if(data.content_version>='2026-12-27.3' && !/\b(earlier|old|history|december|dec|study (?!213)|voice actor|voice cloning|academy|vision lab|healthspan|medical|patient horizon)\b/.test(originalQuestion)){
+          const nb=data.projects.find(p=>p.id==='newbrain'),world=data.projects.find(p=>p.id==='world'),robot=data.projects.find(p=>p.id==='companion-robotics');
+          const current=(project,msg,url)=>({...reply(project,'status',data),answer:msg+' https://kiralabs.org/'+url});
+          if(/\b(one body|sunflower|virtual body|two environments)\b/.test(originalQuestion)||(/\bdigital twin\b/.test(originalQuestion)&&/\b(lisas?|kira world|robotos|humanoid)\b/.test(originalQuestion)))return current(world,world.twin,'one-body.html');
+          if(/\b(r33[4-9]|skull panels|crown panels|skull assembly)\b/.test(originalQuestion))return current(robot,robot.r339,'one-body.html#cad');
+          if(/\b(lisas?|newbrains?|study 213)\b/.test(originalQuestion)&&/\b(voice|speech|speak|pronunciation|vocal tract)\b/.test(originalQuestion))return current(nb,'Lisa’s speech software models vocal fold vibration, airflow and vocal tract shape. '+nb.speech213,'lisa-voice.html#results');
+          if(/\b(vision and hearing|hearing and vision|stereo depth|speaker identification)\b/.test(originalQuestion))return current(nb,nb.senses213,'vision-hearing.html#results');
+          if(/\bstudy 213\b/.test(originalQuestion)||(/\bnewbrains?\b/.test(originalQuestion)&&/\b(latest|progress|updates?)\b/.test(originalQuestion)))return current(nb,nb.study213,'newbrain-comparison.html#study-213');
+        }
         if(data.content_version>='2026-12-27.2' && !/\b(earlier|old|history|december|dec|study (?!209|210)|voice actor|voice cloning|academy|vision lab)\b/.test(originalQuestion)){
           const nb=data.projects.find(p=>p.id==='newbrain');
           const current=(project,msg,url)=>({...reply(project,'status',data),answer:msg+' https://kiralabs.org/'+url});
@@ -373,6 +382,7 @@
         if(data.content_version>='2026-12-26.3' && /\b(latest|newest|updates?|progress|current status|crown|rear screws|native voice|speech)\b/.test(q)&&['newbrain','companion-robotics','aster'].includes(p.id)){
           const voice=/\b(voice|speech)\b/.test(q)&&p.id!=='aster';
           if(data.content_version>='2026-12-27.1' && !/\b(december 26|dec 26|study 18[0-9])\b/.test(q)){
+            if(data.content_version>='2026-12-27.3' && p.id==='companion-robotics' && !voice && !/\b(r323|rear screws)\b/.test(q))return {...reply(p,'status',data),answer:p.r339+' https://kiralabs.org/one-body.html#cad'};
             if(data.content_version>='2026-12-27.2' && p.id==='companion-robotics' && !voice && !/\b(crown|rear screws)\b/.test(q))return {...reply(p,'status',data),answer:p.r323+' https://kiralabs.org/companion-robotics.html#lisa-r323'};
             const msg=voice?data.projects.find(x=>x.id==='newbrain').voiceDec27:p.dec27;
             const url=voice?'lisa-voice.html#results':p.id==='newbrain'?'vision-hearing.html':p.id==='aster'?'updates.html#aster-motion':'companion-robotics.html#lisa-r318';

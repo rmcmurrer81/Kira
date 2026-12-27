@@ -4,6 +4,161 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "one-body-plan",
+      "title": "One body, two environments",
+      "date": "2026-12-27",
+      "date_basis": "RobotOS and Kira World design contract",
+      "status": "development",
+      "project": "Kira World",
+      "track": "Digital twin",
+      "summary": "Could Lisa practice a sunflower painting in Kira World and then paint it on a physical canvas? The proposed 1:1 digital twin would use one versioned body design for both environments, with physical calibration checked separately.",
+      "body": [
+        "In a separate Study 213 simulation, checking the age of contact readings increased controller completions from 348 to 516 of 576. Virtual painting and physical skill transfer remain future tests."
+      ],
+      "boundary": "Design proposal only.",
+      "image": {
+        "path": "assets/lisa-sunflower-virtual.webp",
+        "alt": "Virtual painting exercise",
+        "caption": "Generated illustration. Test scope appears in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Compare the two studios",
+          "url": "one-body.html"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#one-body-plan"
+        }
+      ],
+      "project_page": "one-body.html"
+    },
+    {
+      "id": "lisa-r339",
+      "title": "Why the order of the skull panels matters",
+      "date": "2026-12-27",
+      "date_basis": "R337–339",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Assembly access",
+      "summary": "The R337 CAD view combines four shell pieces and two lower straps. In R338–339, both straps cleared the base in a virtual insertion check. With the rear shell already in place, the outside approach encountered interference.",
+      "body": [
+        "The front and middle crown panels have approval for a detached, unloaded fit check. The 24 R325 ribs have separate approval for unloaded first-stage printing. Neither approval covers a complete head or chest. Tool access and fastener retention still need work."
+      ],
+      "boundary": "Integrated assembly on hold.",
+      "image": {
+        "path": "assets/lisa-r337-views.jpg",
+        "alt": "Skull shell and posterior links",
+        "caption": "R337 CAD review. No integrated assembly approval.",
+        "label": "CAD render"
+      },
+      "sources": [
+        {
+          "label": "Inspect the four CAD views",
+          "url": "one-body.html#cad"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#lisa-r339"
+        }
+      ],
+      "project_page": "one-body.html"
+    },
+    {
+      "id": "newbrain-213",
+      "title": "Does the answer follow the wording or the event?",
+      "date": "2026-12-27",
+      "date_basis": "Studies 212–213",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Language and memory",
+      "summary": "In Study 212, an experimental memory aid helped both General and Lisa recover a corrected color after a detour in 4 of 4 cases, up from zero. In Study 213, each profile improved from 40 to 60 correct assisted replies out of 332 fresh questions. The unaided writer scored 0 of 332.",
+      "body": [
+        "Neither profile produced a correct original action explanation in 256 attempts. Changing the wording influenced scores more than swapping the events. These tests left the live model unchanged."
+      ],
+      "boundary": "Experimental assistance only.",
+      "image": {
+        "path": "assets/nb-roles-dec27.webp",
+        "alt": "Two people exchanging a book",
+        "caption": "Generated illustration. Test scope appears in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Read the language results",
+          "url": "newbrain-comparison.html#study-213"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#newbrain-213"
+        }
+      ],
+      "project_page": "newbrain-comparison.html"
+    },
+    {
+      "id": "vision-213",
+      "title": "When does an extra viewpoint help?",
+      "date": "2026-12-27",
+      "date_basis": "Study 213",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Vision and hearing",
+      "summary": "In Study 213, the system matched a simulated sound pattern to its direction in 18 of 18 cases, up from 17. It declined to name anyone in all 18 ambiguous, unfamiliar or silent controls.",
+      "body": [
+        "With noisy echoes, another viewpoint improved room-versus-screen decisions from 2 to 6 of 6. When every clue pointed the wrong way, all six decisions were wrong. These were simulated signals."
+      ],
+      "boundary": "Simulated inputs only.",
+      "image": {
+        "path": "assets/sense-dec27.webp",
+        "alt": "Camera eyes and sound wave",
+        "caption": "Generated illustration. Test scope appears in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Explore perception tests",
+          "url": "vision-hearing.html#results"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#vision-213"
+        }
+      ],
+      "project_page": "vision-hearing.html"
+    },
+    {
+      "id": "voice-213",
+      "title": "A clearer opening, a missing final word",
+      "date": "2026-12-27",
+      "date_basis": "Study 213",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Lisa’s voice",
+      "summary": "In Study 213, amplifying the release of the final K sound raised joint recognition from 2 to 4 of 10 word positions. The two new matches were “I said” in “I said hike.” Both recognizers returned “I said I.”",
+      "body": [
+        "The two recognizers still recovered 0 of 4 isolated words and 0 of 2 complete sentences. No human listener took part. We kept Lisa’s original voice setting."
+      ],
+      "boundary": "Automated recognition only.",
+      "image": {
+        "path": "assets/lisa-tract-dec27.webp",
+        "alt": "Illustration of a vocal tract",
+        "caption": "Generated illustration. Test scope appears in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Explore speech tests",
+          "url": "lisa-voice.html#results"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#voice-213"
+        }
+      ],
+      "project_page": "lisa-voice.html"
+    },
+    {
       "id": "newbrain-210",
       "title": "The right name, but no sentence",
       "date": "2026-12-27",

@@ -1,0 +1,18 @@
+.twin .twin-head{padding-top:38px}.twin .twin-head h1{font-size:clamp(38px,4.8vw,70px);margin:12px 0 16px;text-wrap:balance}
+.twin-view{max-width:1020px}.twin-stage{position:relative;overflow:hidden;border-radius:16px;isolation:isolate}
+.twin-stage img{border:none;border-radius:0}.enhanced .twin-stage img:nth-child(2){position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--split))}
+.enhanced .twin-divider{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;box-shadow:0 0 10px #0009}
+.twin-divider:after{content:'↔';display:grid;place-items:center;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);width:41px;height:41px;border:2px solid white;background:#102033dd;border-radius:100%;font:bold 23px system-ui;color:white}
+.twin-stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.twin-stage:focus-within{outline:3px solid #69edff;outline-offset:4px}
+.twin-actions:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.twin-actions button{border:1px solid #426581;border-radius:10px;background:#102335;color:white;font:600 clamp(13px,2vw,16px) system-ui;padding:12px;cursor:pointer}
+.twin-actions button[aria-pressed=true]{color:#041422;background:#88eef8}
+.twin .kl-jumps{margin-top:22px}.twin a:not(.button){color:#89edf9}
+.twin .twin-map{max-width:860px;margin:32px auto;text-align:center;color:#d2e2f1;line-height:1.6}
+.twin-map>div:not(.twin-branches),.twin-branches>div{padding:17px;background:#102338;border:1px solid #326180;border-radius:14px;position:relative}
+.twin-map>div:not(.twin-branches){max-width:530px;margin:0 auto 32px}
+.twin-map>div:not(.twin-branches):after{position:absolute;content:'↕';top:100%;left:50%;line-height:32px;color:#86e8f9}
+.twin-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #5e94ad;padding-top:12px}
+.twin .twin-branches strong{color:#7ee8fc}.twin .twin-branches div+div strong{color:#ffd18c}
+@media(max-width:540px){.twin-actions button{padding:12px 7px}.twin-branches{font-size:14px}.twin-branches>div{padding:10px}.twin .ps-pair{grid-template-columns:minmax(0,1fr)}}
