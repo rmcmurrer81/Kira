@@ -1,0 +1,22 @@
+.sense section,.ps-feature{scroll-margin-top:90px;padding-block:clamp(36px,5vw,78px)}
+.ps-pair,.ps-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ps-feature{width:min(92%,1160px);margin:auto}
+.sense figure,.ps-feature figure,.ps-update{margin:0}
+.sense img,.ps-feature img,.ps-update img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #46617b}
+.sense figcaption,.ps-feature figcaption,.ps-update figcaption{font:14px/1.5 system-ui;color:#b2c8da;margin:9px 0}
+.sense h1{font-size:clamp(42px,4.5vw,74px);letter-spacing:-.045em;line-height:1.04;margin:.2em 0 .45em}
+.sense h2,.ps-feature h2{font-size:clamp(28px,2.65vw,43px);line-height:1.13;margin:0 0 16px;color:#edf8ff;letter-spacing:-.03em}
+.sense h3{font-size:clamp(21px,2.2vw,30px);line-height:1.2;color:#7eecf7;margin:6px 0 16px}
+.sense :is(p:not(.eyebrow),li),.ps-feature p:not(.eyebrow){font:17px/1.65 system-ui;max-width:78ch;color:#c3d6e6;margin:0 0 18px}
+.sense .button,.ps-feature .button{margin:5px 5px 5px 0}
+.sense details{border-top:1px solid #354760}
+.sense summary{cursor:pointer;padding:15px 0;color:#8ce8ed;font-weight:bold}
+.ps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.ps-grid article,.ps-plot{background:#102034;padding:clamp(18px,3vw,38px);border-radius:16px;border:1px solid #29465e}
+.ps-plot{margin:28px 0;background:linear-gradient(110deg,#102235,#081628)}
+.ps-bar{display:grid;grid-template-columns:260px 1fr 56px;align-items:center;gap:12px;margin:20px 0;font-size:16px}
+.ps-bar span:nth-child(2){background:#273c52;border-radius:12px;overflow:hidden}
+.ps-bar i{display:block;height:14px;background:#66dae7}
+.ps-bar:first-of-type i{background:#94a8c3}.ps-bar:last-of-type i{background:#ffce79}
+.sense strong{color:white}.ps-update{margin:16px 0;max-width:820px}
+@media(max-width:820px){.ps-pair,.ps-feature,.ps-grid{grid-template-columns:100%}.ps-bar{grid-template-columns:1fr auto}.ps-bar span:nth-child(2){grid-row:2;grid-column:1/-1}.sense h1{overflow-wrap:anywhere}.sense ol{padding-left:22px}}

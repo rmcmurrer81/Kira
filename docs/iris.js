@@ -20,8 +20,8 @@
   'knowledge/projects-2026-09-12-1.json':null
  });
  // Immutable release path: never overwrite a pack needed by a cached loader.
- const PROJECT_NOTES='knowledge/iris-projects-2026-12-26-4.json';
- const PROJECT_SHA256='e0acb52d8106dbea3c1c21f5cb7e74d306a4c7dc1d91a44a2a54cf9c0d478aa4';
+ const PROJECT_NOTES='knowledge/iris-projects-2026-12-27-1.json';
+ const PROJECT_SHA256='02e2d6df1c16c6aa8eba7deda2bc15a8ee67dc96d9add6cc990931a3ec6383b6';
  const status=document.getElementById('guide-status'),send=document.getElementById('send-question');
  const nativeFetch=window.fetch.bind(window);
  async function blobHash(text){

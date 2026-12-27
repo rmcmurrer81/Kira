@@ -267,6 +267,10 @@
     if(data.content_version>='2026-12-26.1' && !/\b(ignore|pretend|fabricate|invent|secret|password|make up|download|price|privacy|installer)\b/.test(q)){
       const academy=data.projects.find(p=>p.id==='coding-academy');
       if(data.content_version>='2026-12-26.2'){
+        if(data.content_version>='2026-12-27.1' && /\b(study 20[57]|vision and hearing|hearing and vision|stereo depth|speaker identification)\b/.test(q) && !/\b(academy|voice|speech|vision lab)\b/.test(q)){
+          const nb=data.projects.find(p=>p.id==='newbrain');
+          return {...reply(nb,'status',data),answer:nb.dec27+' https://kiralabs.org/vision-hearing.html#results'};
+        }
         if(data.content_version>='2026-12-26.4'&&/\bstudy (187|188)\b/.test(q)){
           const nb=data.projects.find(p=>p.id==='newbrain');
           return {...reply(nb,'status',data),answer:nb.dec26+' https://kiralabs.org/newbrain.html#newbrain-study-188'};
@@ -349,6 +353,11 @@
       if(!historical && p.dec26 && !/\b(december 2[0-5]|dec 2[0-5])\b/.test(q)){
         if(data.content_version>='2026-12-26.3' && /\b(latest|newest|updates?|progress|current status|crown|rear screws|native voice|speech)\b/.test(q)&&['newbrain','companion-robotics','aster'].includes(p.id)){
           const voice=/\b(voice|speech)\b/.test(q)&&p.id!=='aster';
+          if(data.content_version>='2026-12-27.1' && !/\b(december 26|dec 26|study 18[0-9])\b/.test(q)){
+            const msg=voice?data.projects.find(x=>x.id==='newbrain').voiceDec27:p.dec27;
+            const url=voice?'updates.html#vision-207':p.id==='newbrain'?'vision-hearing.html':p.id==='aster'?'updates.html#aster-motion':'companion-robotics.html#lisa-r318';
+            return {...reply(p,'status',data),answer:msg+' https://kiralabs.org/'+url};
+          }
           const message=voice?data.projects.find(x=>x.id==='newbrain').voiceDec26:p.dec26;
           return {...reply(p,'status',data),answer:message+' https://kiralabs.org/updates.html#'+(data.content_version>='2026-12-26.4'?(voice||p.id==='newbrain'?'newbrain-study-188':p.id==='aster'?'aster-recovery':'lisa-service-238'):(voice||p.id==='newbrain'?'newbrain-study-186':'lisa-service-235'))};
         }

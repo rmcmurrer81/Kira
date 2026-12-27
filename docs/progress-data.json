@@ -1,8 +1,128 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-26",
+  "reviewed_on": "2026-12-27",
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
+    {
+      "id": "vision-207",
+      "title": "When two speakers look alike",
+      "date": "2026-12-27",
+      "date_basis": "Offline perception tests through Study 207",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Simulated vision and hearing",
+      "summary": "The system matched 14 of 18 speaker pairs with one camera partly covered and a changing delay, up from 3 of 18. A stricter method matched 8 of 18 and avoided a mistaken identification in a separate imitation test.",
+      "body": [
+        "Study 207 also tested corrections in conversation. With an experimental memory aid, General and Lisa each answered eight of eight corrected-color questions. Unaided, both scored zero. Neither completed a conversation with every key fact correct."
+      ],
+      "boundary": "Synthetic scenes only. Physical sensors remain untested together.",
+      "image": {
+        "path": "assets/sense-dec27.webp",
+        "alt": "Humanoid with camera eyes",
+        "caption": "Concept illustration. The measurements and activities are described in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Compare the sensory tests",
+          "url": "vision-hearing.html#results"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#vision-207"
+        }
+      ],
+      "project_page": "vision-hearing.html"
+    },
+    {
+      "id": "aster-motion",
+      "title": "Aster’s motion lab · Trace a moving arm before building it",
+      "date": "2026-12-27",
+      "date_basis": "Aster R02 preview",
+      "status": "prototype",
+      "project": "Lab & website",
+      "track": "Aster Workstation",
+      "summary": "In the R02 Engineering preview, change the length of one or two arm segments, choose joint angles and play the motion. A dotted path shows where the tip travels.",
+      "body": [
+        "The preview checks the arm’s centerline against a circular obstacle at 121 points in time. A collision between samples could go unnoticed. This offline tool runs separately from Aster’s live NewBrain and does not control hardware."
+      ],
+      "boundary": "A two-dimensional preview cannot validate hardware.",
+      "image": {
+        "path": "assets/asterlab-dec27.webp",
+        "alt": "Aster’s engineering workspace",
+        "caption": "Concept illustration. The measurements and activities are described in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Development notes",
+          "url": "updates.html#aster-motion"
+        }
+      ],
+      "project_page": "updates.html"
+    },
+    {
+      "id": "lisa-r318",
+      "title": "Will the shaft fit through the assembled frame?",
+      "date": "2026-12-27",
+      "date_basis": "R318 CAD review",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Assembly access",
+      "summary": "In Lisa’s R318 digital assembly check, the lower shaft cleared its path. Two parts of the frame blocked the upper shaft.",
+      "body": [
+        "Installing the shaft earlier in the assembly sequence is one possibility to test. The physical fit and load capacity remain unverified. The design is still on hold for printing."
+      ],
+      "boundary": "No print release.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Humanoid design concept",
+        "caption": "Concept illustration. The measurements and activities are described in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Read the engineering update",
+          "url": "companion-robotics.html#lisa-r318"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#lisa-r318"
+        }
+      ],
+      "project_page": "companion-robotics.html"
+    },
+    {
+      "id": "creator-dec27",
+      "title": "Where does a character’s history come from?",
+      "date": "2026-12-27",
+      "date_basis": "Person Creator roadmap",
+      "status": "development",
+      "project": "Kira World",
+      "track": "Person Creator",
+      "summary": "The Person Creator roadmap proposes tracking sources for each detail in a historical or fictional profile. If two accounts disagree, the profile should flag the conflict and leave unsupported details unknown.",
+      "body": [
+        "An invented expert could have hobbies and a personal history beyond her specialty. The plan calls for labeling that backstory as invented and keeping it separate from researched facts. This feature is still in planning."
+      ],
+      "boundary": "Roadmap only.",
+      "image": {
+        "path": "assets/world.webp",
+        "alt": "Companions observing the night sky",
+        "caption": "Concept illustration. The measurements and activities are described in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Explore the plan",
+          "url": "kira-world.html#creator-dec27"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#creator-dec27"
+        }
+      ],
+      "project_page": "kira-world.html"
+    },
     {
       "id": "newbrain-study-188",
       "title": "Who’s in the room, and who’s on screen?",
