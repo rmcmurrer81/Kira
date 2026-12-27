@@ -267,9 +267,13 @@
     if(data.content_version>='2026-12-26.1' && !/\b(ignore|pretend|fabricate|invent|secret|password|make up|download|price|privacy|installer)\b/.test(q)){
       const academy=data.projects.find(p=>p.id==='coding-academy');
       if(data.content_version>='2026-12-26.2'){
-        if(data.content_version==='2026-12-26.3'&&/\bstudy 186\b/.test(q)){
+        if(data.content_version>='2026-12-26.4'&&/\bstudy (187|188)\b/.test(q)){
           const nb=data.projects.find(p=>p.id==='newbrain');
-          return {...reply(nb,'status',data),answer:nb.dec26+' https://kiralabs.org/newbrain.html#newbrain-study-186'};
+          return {...reply(nb,'status',data),answer:nb.dec26+' https://kiralabs.org/newbrain.html#newbrain-study-188'};
+        }
+        if(data.content_version>='2026-12-26.3'&&/\bstudy 186\b/.test(q)){
+          const nb=data.projects.find(p=>p.id==='newbrain');
+          return {...reply(nb,'status',data),answer:(nb.study186||nb.dec26)+' https://kiralabs.org/newbrain.html#newbrain-study-186'};
         }
         if(/\bstudy 183\b/.test(q)&&(!projects.length||projects.some(p=>p.id==='newbrain'))){
           const nb=data.projects.find(p=>p.id==='newbrain');
@@ -343,10 +347,10 @@
       const reviewed=(prefix)=>{const ans=reply(p,'status',data);const paragraph=p.status.split('\n\n').find(s=>s.startsWith(prefix));if(paragraph)ans.answer=paragraph;return ans;};
       const historical=/\b(?:november|nov|october|oct|december (?:[1-9]|1[0-9])\b|dec (?:[1-9]|1[0-9])\b|2026 12 (?:0[1-9]|1[0-9])|final block|dual record|known family|permission scope|source record fit|output head substitution|correction replay)\b/.test(q);
       if(!historical && p.dec26 && !/\b(december 2[0-5]|dec 2[0-5])\b/.test(q)){
-        if(data.content_version==='2026-12-26.3' && /\b(latest|newest|updates?|progress|current status|crown|rear screws|native voice|speech)\b/.test(q)&&['newbrain','companion-robotics','aster'].includes(p.id)){
+        if(data.content_version>='2026-12-26.3' && /\b(latest|newest|updates?|progress|current status|crown|rear screws|native voice|speech)\b/.test(q)&&['newbrain','companion-robotics','aster'].includes(p.id)){
           const voice=/\b(voice|speech)\b/.test(q)&&p.id!=='aster';
           const message=voice?data.projects.find(x=>x.id==='newbrain').voiceDec26:p.dec26;
-          return {...reply(p,'status',data),answer:message+' https://kiralabs.org/updates.html#'+(voice||p.id==='newbrain'?'newbrain-study-186':'lisa-service-235')};
+          return {...reply(p,'status',data),answer:message+' https://kiralabs.org/updates.html#'+(data.content_version>='2026-12-26.4'?(voice||p.id==='newbrain'?'newbrain-study-188':p.id==='aster'?'aster-recovery':'lisa-service-238'):(voice||p.id==='newbrain'?'newbrain-study-186':'lisa-service-235'))};
         }
         const latest=(msg)=>({...reply(p,'status',data),answer:msg+' More at https://kiralabs.org/updates.html#'+(data.content_version>='2026-12-26.2'?(p.id==='newbrain'||msg===data.projects.find(x=>x.id==='newbrain').voiceDec26?'newbrain-study-183':['aster','bluebook','companion-robotics'].includes(p.id)?'lab-notes-dec26':'research-2026-12-26'):'research-2026-12-26')});
         if(['newbrain','companion-robotics'].includes(p.id)&&/\b(native voice|voice|speech|speak)\b/.test(q))return latest(data.projects.find(x=>x.id==='newbrain').voiceDec26);

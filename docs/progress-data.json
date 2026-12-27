@@ -4,6 +4,70 @@
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
     {
+      "id": "newbrain-study-188",
+      "title": "Who’s in the room, and who’s on screen?",
+      "date": "2026-12-26",
+      "date_basis": "Offline studies 187 and 188",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Language and simulated perception",
+      "summary": "“Evan raised a hand on the screen. Nora spoke.” In one simulated exchange, NewBrain kept the gesture and the voice separate. A small change in the question exposed a gap.",
+      "body": [
+        "In Study 188, General and Lisa each completed 30 of 32 four-turn conversations with experimental assistance. The unaided model completed none. Ask “Who could I meet in person?” and both assisted profiles missed all 16 examples.",
+        "Study 187 found another gap. Both assisted profiles kept track of the facts through an emotional interruption in 32/32 tests. When reviewers counted the personal response too, the score fell to 0/32."
+      ],
+      "boundary": "These were offline simulations. Lisa’s separate speech test passed 0/4 new sentences. The live build stayed unchanged.",
+      "image": {
+        "path": "assets/newbrain-cognitive-research-concept-2026-10-18.jpg",
+        "alt": "Concept illustration of a neural network",
+        "caption": "Existing illustration, not a model screenshot or test output.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Read the full update",
+          "url": "newbrain.html#newbrain-study-188"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#newbrain-study-188"
+        }
+      ],
+      "project_page": "newbrain.html"
+    },
+    {
+      "id": "lisa-service-238",
+      "title": "Can a rib come out with the screw still inside?",
+      "date": "2026-12-26",
+      "date_basis": "Engineering reviews R236–238",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Service access",
+      "summary": "A trapped screw can block a repair. Instead of trying to remove it first, the team tested moving the rib and screw together in CAD.",
+      "body": [
+        "With three other screws assumed removed, only 17 of 54 sampled positions were clear. Both proposed paths hit other parts before the rib could come free.",
+        "In a separate crown test, all 15 forward positions from 4 to 120 mm cleared the surrounding parts with two front screws omitted. The spaces between those positions still need checking."
+      ],
+      "boundary": "These are virtual fit checks. Physical disassembly, tool access and strength remain unverified. Printing is on hold.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Concept illustration of a future humanoid robot",
+        "caption": "Existing artwork, not a photograph of a finished Lisa or a measured result.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Read the full update",
+          "url": "companion-robotics.html#lisa-service-238"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#lisa-service-238"
+        }
+      ],
+      "project_page": "companion-robotics.html"
+    },
+    {
       "id": "newbrain-study-186",
       "title": "Can NewBrain pick up where it left off?",
       "date": "2026-12-26",
