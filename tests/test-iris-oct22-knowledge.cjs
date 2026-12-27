@@ -1591,7 +1591,11 @@ const dec25Ask=q=>iris.answer({iris_projects:dec25Pack,topics:[],sources:{}},q,'
 for(const q of ['What is Kira Labs Coding Academy?','Who is Ada?','Can I download Coding Academy?','Is Ada NewBrain in Coding Academy?'])assert.ok(dec25Ask(q)?.answer,'Missing Academy answer: '+q);
 assert.match(dec25Ask('Can I download Coding Academy?').answer,/not available|not released|no public|not yet/i);
 for(const file of ['index.html','projects.html','updates.html','sitemap.xml'])assert.ok(fs.readFileSync(path.join(docs,file),'utf8').includes('coding-academy.html'),'Academy link missing '+file);
-for(const f of ['labs-data.js','progress-data.json'])assert.ok(fs.readFileSync(path.join(docs,f),'utf8').includes('coding-academy-preview-2026-12-26'));
+for(const f of ['labs-data.js','progress-data.json']){
+  const timeline=fs.readFileSync(path.join(docs,f),'utf8');
+  for(const id of ['coding-academy-preview-2026-12-25','academy-personhood-2026-12-26','academy-labs-2026-12-26','newbrain-study-188','lisa-service-238'])
+    assert.ok(timeline.includes('"id": "'+id+'"'),f+' missing milestone '+id);
+}
 for(const f of ['academy-classroom-r19-20261225.webp','academy-notepad-r19-20261225.webp'])assert.ok(fs.existsSync(path.join(docs,'assets',f)));
 
 const dec26Pack=iris.validate(JSON.parse(dec26Raw));
