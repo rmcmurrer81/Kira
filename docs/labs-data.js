@@ -28,6 +28,130 @@ window.KIRA_LABS_TIMELINE = {
   },
   "milestones": [
     {
+      "id": "newbrain-210",
+      "title": "The right name, but no sentence",
+      "date": "2026-12-27",
+      "date_basis": "Study 209 and Study 210",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Language and memory",
+      "summary": "In Study 209, General NewBrain and Lisa each identified who did what in 110 of 128 cases with memory assistance and 0 of 128 unaided. In Study 210, a revised helper got 64 of 64 short answers right but produced 0 of 64 requested full sentences.",
+      "body": [
+        "Both profiles recovered all seven tracked facts in each of four longer conversations with assistance. Neither completed a whole conversation successfully. The native model remains unchanged."
+      ],
+      "boundary": "No cross-model benchmark.",
+      "image": {
+        "path": "assets/nb-compare-dec27.webp",
+        "alt": "Speech bubble and humanoid profile",
+        "caption": "Concept illustration. Test results appear in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Compare NewBrain with established AI systems",
+          "url": "newbrain-comparison.html"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#newbrain-210"
+        }
+      ],
+      "project_page": "newbrain-comparison.html"
+    },
+    {
+      "id": "vision-210",
+      "title": "When should a distance estimate return?",
+      "date": "2026-12-27",
+      "date_basis": "Studies 209–210",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Vision and hearing",
+      "summary": "In Study 209, a revised stereo method recovered 272 of 272 valid distances after a gap, up from 106. In Study 210, another change improved results for uneven motion from 256 to 383 of 384.",
+      "body": [
+        "The new method also lost 54 correct estimates when objects returned slowly, so we kept the earlier method. Sound direction and actor identification each passed 18 of 18 simulated scenes. Matching the sound itself brought the complete score down to 16 of 18."
+      ],
+      "boundary": "Simulated inputs only.",
+      "image": {
+        "path": "assets/sense-dec27.webp",
+        "alt": "Camera eyes and sound wave",
+        "caption": "Concept illustration. Test results appear in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Explore the sensory tests",
+          "url": "vision-hearing.html#results"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#vision-210"
+        }
+      ],
+      "project_page": "vision-hearing.html"
+    },
+    {
+      "id": "voice-210",
+      "title": "Did a tighter lip closure make P clearer?",
+      "date": "2026-12-27",
+      "date_basis": "Study 210",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Lisa’s voice",
+      "summary": "In Study 210, we narrowed the simulated lip opening for P. Both speech recognizers transcribed “I said pull” and “I said bull” as “I said but.”",
+      "body": [
+        "In both settings, the two recognizers agreed on 4 of 12 sentence words in the right position. They got 0 of 4 new isolated words and 0 of 4 new sentences exactly right. All three familiar clips still passed. We kept the original voice and plan to test when the lips release relative to the first pulse of air."
+      ],
+      "boundary": "Automated recognition only.",
+      "image": {
+        "path": "assets/lisa-voice-dec27.webp",
+        "alt": "Lisa facing a microphone",
+        "caption": "Concept illustration. Test results appear in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Explore the voice tests",
+          "url": "lisa-voice.html#results"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#voice-210"
+        }
+      ],
+      "project_page": "lisa-voice.html"
+    },
+    {
+      "id": "lisa-r323",
+      "title": "Will extra material on the ribs block a tool?",
+      "date": "2026-12-27",
+      "date_basis": "R323",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Assembly access",
+      "summary": "For R323, we tested 20 candidate rib shapes with extra material for later finishing. We rechecked 106 fastening locations against the added material and found no new interference in those checks.",
+      "body": [
+        "The design still needs physical fit and strength checks. This is a separate CAD experiment. Printing and purchases remain on hold."
+      ],
+      "boundary": "No print approval.",
+      "image": {
+        "path": "assets/companion-robot-highres-20261020.webp",
+        "alt": "Humanoid design concept",
+        "caption": "Concept illustration. Test results appear in the notes.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "See Lisa’s assembly notes",
+          "url": "companion-robotics.html#lisa-r323"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#lisa-r323"
+        }
+      ],
+      "project_page": "companion-robotics.html"
+    },
+    {
       "id": "voice-207",
       "title": "Can 15 milliseconds change a word?",
       "date": "2026-12-27",

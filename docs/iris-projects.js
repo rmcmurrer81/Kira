@@ -267,6 +267,21 @@
     if(data.content_version>='2026-12-26.1' && !/\b(ignore|pretend|fabricate|invent|secret|password|make up|download|price|privacy|installer)\b/.test(q)){
       const academy=data.projects.find(p=>p.id==='coding-academy');
       if(data.content_version>='2026-12-26.2'){
+        if(data.content_version>='2026-12-27.2' && !/\b(earlier|old|history|december|dec|study (?!209|210)|voice actor|voice cloning|academy|vision lab)\b/.test(originalQuestion)){
+          const nb=data.projects.find(p=>p.id==='newbrain');
+          const current=(project,msg,url)=>({...reply(project,'status',data),answer:msg+' https://kiralabs.org/'+url});
+          if(/\b(lisas?|newbrains?|study 210)\b/.test(originalQuestion)&&/\b(voice|speech|speak|pronunciation|vocal tract)\b/.test(originalQuestion))return current(nb,nb.speech210,'lisa-voice.html#results');
+          if(/\b(vision and hearing|hearing and vision|stereo depth|speaker identification)\b/.test(originalQuestion))return current(nb,nb.senses210,'vision-hearing.html#results');
+          if(/\bstudy (209|210)\b/.test(originalQuestion)||(/\bnewbrains?\b/.test(originalQuestion)&&/\b(compare|compares|comparison|llms?|language models?|other models|chatgpt|latest|progress|updates?)\b/.test(originalQuestion)))return current(nb,nb.compare210,'newbrain-comparison.html');
+          if(/\b(r323|rib assembly|rib fasteners)\b/.test(originalQuestion)){
+            const robot=data.projects.find(p=>p.id==='companion-robotics');
+            return current(robot,robot.r323,'companion-robotics.html#lisa-r323');
+          }
+          if(/\b(paper status|humanoidresearcher|humanoid researcher)\b/.test(originalQuestion)&&/\b(latest|audit|paper status|progress)\b/.test(originalQuestion)){
+            const researcher=data.projects.find(p=>p.id==='humanoid-researcher');
+            return current(researcher,researcher.paperAudit,'updates.html#paper-review');
+          }
+        }
         if(data.content_version>='2026-12-27.1' && /\b(lisas?|newbrains?|study 207)\b/.test(originalQuestion) && /\b(voice|speech|speak|pronunciation|vocal tract)\b/.test(originalQuestion) && !/\b(earlier|old|history|december|dec|study (?!207)|voice actor|voice cloning)\b/.test(originalQuestion)){
           const nb=data.projects.find(p=>p.id==='newbrain');
           return {...reply(nb,'status',data),answer:'Lisa’s speech software models vocal fold vibration, air noise and the changing shape of the vocal tract. '+nb.voiceDec27+' Moving the vowel 15 milliseconds later cost one previously recognized phrase, so the original setting stayed in place. https://kiralabs.org/lisa-voice.html#results'};
@@ -358,6 +373,7 @@
         if(data.content_version>='2026-12-26.3' && /\b(latest|newest|updates?|progress|current status|crown|rear screws|native voice|speech)\b/.test(q)&&['newbrain','companion-robotics','aster'].includes(p.id)){
           const voice=/\b(voice|speech)\b/.test(q)&&p.id!=='aster';
           if(data.content_version>='2026-12-27.1' && !/\b(december 26|dec 26|study 18[0-9])\b/.test(q)){
+            if(data.content_version>='2026-12-27.2' && p.id==='companion-robotics' && !voice && !/\b(crown|rear screws)\b/.test(q))return {...reply(p,'status',data),answer:p.r323+' https://kiralabs.org/companion-robotics.html#lisa-r323'};
             const msg=voice?data.projects.find(x=>x.id==='newbrain').voiceDec27:p.dec27;
             const url=voice?'lisa-voice.html#results':p.id==='newbrain'?'vision-hearing.html':p.id==='aster'?'updates.html#aster-motion':'companion-robotics.html#lisa-r318';
             return {...reply(p,'status',data),answer:msg+' https://kiralabs.org/'+url};
