@@ -391,3 +391,19 @@
     main.after(end)
   }
 })();
+// Keep older dispatches available without a long uninterrupted column on phones.
+(()=>{
+  if(window.self!==window.top)return;
+  function gather(selector,title,keep){
+    const notes=[...document.querySelectorAll(selector)].slice(keep);
+    if(notes.length<4)return;
+    const box=document.createElement('details'),heading=document.createElement('summary');
+    box.className='kl28-row';heading.textContent=title;
+    box.style.paddingInline='0.75rem';
+    notes[0].before(box);box.append(heading,...notes);
+    function reveal(){const t=document.getElementById(location.hash.slice(1));if(t&&box.contains(t)){box.open=true;t.scrollIntoView()}}
+    reveal();addEventListener('hashchange',reveal)
+  }
+  gather('#evidence>.hl-shell>p.hl-evidence-caveat','Browse October and November research notes',1);
+  gather('.nb-viz-archive-link>div>p:not(.nb-eyebrow)','Read earlier NewBrain experiments',1);
+})();
