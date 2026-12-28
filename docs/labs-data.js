@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-27",
+  "prepared_on": "2026-12-28",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -27,6 +27,192 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "meaning-247",
+      "title": "Can NewBrain say what it understood?",
+      "date": "2026-12-28",
+      "date_basis": "Published project research record",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Study 247",
+      "summary": "A reader and planner identified the intended message in 448 of 448 controlled cases per profile. The native writer produced 0 of 448 correct replies, even when given the correct message.",
+      "body": [
+        "A separate writer handled 256 of 256 supported events in three familiar sentence forms. Combining those forms in a new way scored 0 of 256. Negation and corrections also exposed gaps in the reader."
+      ],
+      "boundary": "Synthetic scenes only. No personal memories were used and no model was promoted.",
+      "image": {
+        "path": "assets/field-neural.webp",
+        "alt": "Study 247 concept illustration",
+        "caption": "Illustration for the research topic. See the notes for measured results.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "newbrain.html#meaning-247"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#meaning-247"
+        }
+      ],
+      "project_page": "newbrain.html"
+    },
+    {
+      "id": "timing-247",
+      "title": "Which voice belongs to which face?",
+      "date": "2026-12-28",
+      "date_basis": "Published project research record",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Vision and hearing",
+      "summary": "A third timing signal helped the simulator match voices and faces in 672 of 768 cases after clock drift had reduced the score to zero.",
+      "body": [
+        "When that signal went stale, the system lost all 672 earlier successes and gained only 48 others. The next question is how to detect an unreliable timing source."
+      ],
+      "boundary": "Simulated signals only. Real cameras and microphones remain unverified.",
+      "image": {
+        "path": "assets/field-eyes.webp",
+        "alt": "Vision and hearing concept illustration",
+        "caption": "Illustration for the research topic. See the notes for measured results.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "vision-hearing.html#timing-247"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#timing-247"
+        }
+      ],
+      "project_page": "vision-hearing.html"
+    },
+    {
+      "id": "voice-247",
+      "title": "Where two speech sounds become alike",
+      "date": "2026-12-28",
+      "date_basis": "Published project research record",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Voice",
+      "summary": "Lisa’s synthetic speech test compared “They” and “Ray.” Just 16 milliseconds into the vowel, the two signals had become very similar in the audio sent to the recognizer.",
+      "body": [
+        "Study 247 rechecked 555 earlier recognizer inputs. The previous test still scored 0 of 20 aligned words and 0 of 8 complete sentences across both recognizers."
+      ],
+      "boundary": "An analysis of previous recordings. Lisa’s voice has not changed.",
+      "image": {
+        "path": "assets/field-sound.webp",
+        "alt": "Voice concept illustration",
+        "caption": "Illustration for the research topic. See the notes for measured results.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "lisa-voice.html#voice-247"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#voice-247"
+        }
+      ],
+      "project_page": "lisa-voice.html"
+    },
+    {
+      "id": "lisa-fit",
+      "title": "How do the ribs meet the spine?",
+      "date": "2026-12-28",
+      "date_basis": "Published project research record",
+      "status": "development",
+      "project": "Robotics",
+      "track": "Lisa · R407",
+      "summary": "The team reopened a digital assembly of 140 solid parts where Lisa’s upper and middle ribs meet the back of the frame.",
+      "body": [
+        "The R407 review covers the rear connection. It combines eight upper ribs and four middle ribs with the hinge and mounting hardware in the model."
+      ],
+      "boundary": "The connected rib cage remains on hold. This review authorizes no fabrication, hardware orders or load testing.",
+      "image": {
+        "path": "assets/field-hand.webp",
+        "alt": "Lisa · R407 concept illustration",
+        "caption": "Illustration for the research topic. See the notes for measured results.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "companion-robotics.html#lisa-fit"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#lisa-fit"
+        }
+      ],
+      "project_page": "companion-robotics.html"
+    },
+    {
+      "id": "aster-session",
+      "title": "Can Aster keep a draft across eight workspaces?",
+      "date": "2026-12-27",
+      "date_basis": "Published project research record",
+      "status": "development",
+      "project": "Lab & website",
+      "track": "Aster",
+      "summary": "In an offline test, Aster’s session kept the conversation and unfinished draft when switching between eight workspaces. All 24 test checks passed.",
+      "body": [
+        "A simulated playback clock kept its place. The test also covered taking a break, returning to the previous workspace and restoring a saved session."
+      ],
+      "boundary": "Separate software test. Live speech, browser integration and a NewBrain connection remain untested.",
+      "image": {
+        "path": "assets/field-aster.webp",
+        "alt": "Aster concept illustration",
+        "caption": "Illustration for the research topic. See the notes for measured results.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "projects.html#aster-session"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#aster-session"
+        }
+      ],
+      "project_page": "projects.html"
+    },
+    {
+      "id": "starter-cards",
+      "title": "What can two individuals learn from the same map?",
+      "date": "2026-12-27",
+      "date_basis": "Published project research record",
+      "status": "development",
+      "project": "Kira World",
+      "track": "Person Creator",
+      "summary": "The shared catalog now contains 95 reference cards in 24 packs. A navigation lesson separates scheduled departures from recent predictions and stale information.",
+      "body": [
+        "Aster’s proposed starter set uses 65 cards from 16 packs. Individual histories and experiences stay separate."
+      ],
+      "boundary": "Reference material only. Location access, nearby searches and live transit are off.",
+      "image": {
+        "path": "assets/field-world.webp",
+        "alt": "Person Creator concept illustration",
+        "caption": "Illustration for the research topic. See the notes for measured results.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "kira-world-person-creator.html#starter-cards"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#starter-cards"
+        }
+      ],
+      "project_page": "kira-world-person-creator.html"
+    },
     {
       "id": "one-body-plan",
       "title": "One body, two environments",

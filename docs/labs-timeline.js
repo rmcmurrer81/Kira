@@ -214,6 +214,34 @@
       paintJourneyProgress();
     }
   });
+  function installHighlights(){
+    const picks=['meaning-247','aster-session','lisa-fit','starter-cards','voice-247','one-body-plan','timing-247'].map(id=>data.milestones.find(m=>m.id===id)).filter(Boolean);
+    const host=document.querySelector('.journey-hero-media'),shuffle=document.querySelector('.kl28-shuffle');
+    if(!host||!shuffle||!picks.length)return;
+    function visit(m){
+      stopTour('Paused for your selection');project='all';filter='all';$('timeline-search').value='';
+      selected=m.id;render();centerSelected(false);
+      $('milestone-detail').focus({preventScroll:true});
+      $('milestone-detail').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
+    }
+    let slot=0,last='';
+    shuffle.hidden=false;shuffle.onclick=()=>{
+      const options=data.milestones.filter(m=>m.id!==last&&m.id!==selected&&m.date);
+      const choice=options[Math.floor(Math.random()*options.length)];
+      if(choice){last=choice.id;visit(choice)}
+    };
+    const panel=make('div',undefined,'kl28-tour'),action=make('button',undefined,'kl28-action'),pic=make('img'),name=make('h2'),caption=make('span','','kl28-label'),line=make('div',undefined,'kl28-line'),note=make('span'),back=make('button','←'),next=make('button','→');
+    panel.setAttribute('aria-label','Featured milestones');note.setAttribute('aria-live','polite');
+    pic.alt='';pic.width=826;pic.height=390;
+    back.setAttribute('aria-label','Previous highlight');next.setAttribute('aria-label','Next highlight');
+    action.append(caption,name,make('span','Read this milestone ↗'));
+    line.append(back,note,next);panel.append(pic,action,line);
+    function paint(){const m=picks[slot];pic.src=m.image.path;caption.textContent=label(m)+' · '+m.track;name.textContent=m.title;note.textContent='Highlight '+(slot+1)+' of '+picks.length+' · Concept art'}
+    back.onclick=()=>{slot=(slot+picks.length-1)%picks.length;paint()};
+    next.onclick=()=>{slot=(slot+1)%picks.length;paint()};
+    action.onclick=pic.onclick=()=>visit(picks[slot]);pic.style.cursor='pointer';paint();host.replaceWith(panel)
+  }
+  installHighlights();
   const accessibilityMotion=matchMedia('(prefers-reduced-motion: reduce)');
   accessibilityMotion.addEventListener?.('change',()=>{
     if(accessibilityMotion.matches)stopTour('Motion disabled by your accessibility setting');

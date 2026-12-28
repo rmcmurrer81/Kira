@@ -266,6 +266,17 @@
     let projects=found.matches;
     if(data.content_version>='2026-12-26.1' && !/\b(ignore|pretend|fabricate|invent|secret|password|make up|download|price|privacy|installer)\b/.test(q)){
       const academy=data.projects.find(p=>p.id==='coding-academy');
+      if(data.highlights && !/\b(earlier|old|history|december|dec|study (?!247)|academy|comparison|medical|patient horizon)\b/.test(originalQuestion)){
+        const ask=originalQuestion, latest=/\b(latest|progress|update|updates|recent)\b/.test(ask);
+        let i=-1;
+        if(/\b(vision and hearing|timing cue|timing drift)\b/.test(ask))i=1;
+        else if(/\b(lisas?|newbrains?|study 247)\b/.test(ask)&&/\b(voice|speech|pronunciation)\b/.test(ask)&& (latest||ask.includes('247')))i=2;
+        else if(ask.includes('study 247')||(/\bnewbrains?\b/.test(ask)&&latest))i=0;
+        else if(/\basters?\b/.test(ask)&&(latest||/session|draft/.test(ask)))i=3;
+        else if(/\b(r407|rib cage|ribs)\b/.test(ask))i=4;
+        else if(/starter packs?|reference cards?/.test(ask))i=5;
+        if(i>=0){const item=data.highlights[i],p=data.projects.find(p=>p.id===['newbrain','newbrain','newbrain','aster','companion-robotics','world'][i]);return {...reply(p,'status',data),answer:item.text+' https://kiralabs.org/'+item.url}}
+      }
       if(data.content_version>='2026-12-26.2'){
         if(data.content_version>='2026-12-27.3' && !/\b(earlier|old|history|december|dec|study (?!213)|voice actor|voice cloning|academy|vision lab|healthspan|medical|patient horizon)\b/.test(originalQuestion)){
           const nb=data.projects.find(p=>p.id==='newbrain'),world=data.projects.find(p=>p.id==='world'),robot=data.projects.find(p=>p.id==='companion-robotics');

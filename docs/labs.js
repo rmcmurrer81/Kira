@@ -202,3 +202,192 @@
     }
   }
 })();
+
+/* Kira Labs · project finder and reading paths. No network search or tracking. */
+(()=>{
+  const main=document.querySelector('main'), src=document.currentScript?.src;
+  if(!main||!src||window.self!==window.top)return;
+  const base=new URL('.',src),url=p=>new URL(p,base).href;
+  const file=location.pathname.split('/').pop()||'index.html', page=file.replace('.html','');
+  if(!document.querySelector('link[href*="labs.css"]')){
+    const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=url('field-guide.css');document.head.append(sheet)
+  }
+  const isArcade=location.pathname.includes('/arcade/'), report=location.pathname.includes('/reports/');
+  if(isArcade&&!document.querySelector('.ar-hero')&&!/learn|first-game/.test(page))return;
+  if(report)document.body.classList.add('kl28-report');
+  const home=page==='index'&&!isArcade&&!!main.querySelector('.hl-hero');
+  const path=isArcade?'arcade':page;
+  const el=(tag,cls='',text='')=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x};
+  const btn=(cls,t)=>{let x=el('button',cls,t);x.type='button';return x};
+  const catalog={
+   brain:['NewBrain','How can a model learn from experience?','neural','newbrain.html','intelligence memory ai language'],
+   writer:['Inside Study 247','Why understanding a question can still lead to a wrong answer','neural','newbrain.html#meaning-247','dictionary language intention'],
+   compare:['NewBrain and LLMs','Compare language, memory and embodiment','optics','newbrain-comparison.html','models benchmark results'],
+   lisa:['Lisa’s body','From the first printed parts to a connected frame','hand','companion-robotics.html','robotics robot humanoid ribs skull hardware cad'],
+   paint:['One body, two environments','Slide between Lisa’s two painting studios','@lisa-sunflower-physical','one-body.html','digital twin Lisa sunflower RobotOS'],
+   sound:['Lisa’s voice','Follow a sound from airflow to speech','sound','lisa-voice.html','audio listen talking'],
+   eyes:['Vision and hearing','How can Lisa match a voice to a face?','eyes','vision-hearing.html','stereo camera depth microphones'],
+   world:['Kira World','Explore a home, a city and the people inside','world','kira-world.html','virtual companions'],
+   louvre:['Inside the Louvre','Visit the virtual gallery in Kira World','@kira-world-louvre-gallery-20261108.jpg','kira-world.html#development-screenshots-2026-11-08','museum paris tour art'],
+   aster:['Aster’s workstation','Follow an unfinished draft across eight modes','aster','projects.html#aster-session','programming session'],
+   academy:['Coding Academy','Build a model from your first line of code','school','coding-academy.html','learn course ada'],
+   trial:['The Personhood Trials','Explore the proposed courtroom activity','@personhood-court','coding-academy.html#activities','philosophy rights classroom'],
+   arcade:['Play in the Arcade','Games, puzzles and coding challenges','arcade','arcade/','learn games byte bolt'],
+   lab:['Lab timeline','Find a milestone or let the timeline surprise you','journal','progress.html','history progress'],
+   updates:['Lab notes','Browse the latest experiments and setbacks','journal','updates.html','news update archive'],
+   research:['Research','Investigate the questions behind the prototypes','optics','research.html','science'],
+   watch:['Watch the demos','Meet Lisa and Evelyn through the lab films','cinema','demos.html','film videos demonstrations'],
+   films:['Video Studio','From storyboard to edited scene','cinema','video-studio.html','movie production'],
+   evelyn:['Evelyn Hart','Explore the research library and avatar','library','evelyn-hart.html','history voice'],
+   patients:['Patient Horizon','Explore a clinical simulation prototype','@patient-horizon-lung-concept-2026-10','patient-horizon.html','health medicine medical'],
+   creator:['Person Creator','See how shared knowledge and personal history differ','@room-dec27','kira-world-person-creator.html','starter packs'],
+   avatar:['Avatar Builder','See how a virtual body moves','hand','kira-world-avatar-builder.html','movement geometry'],
+   apps:['Tools and apps','Discover the software collection','school','tools-apps.html','ShiftBrief Sarah travel bluebook'],
+   evidence:['Evidence library','Read the test records and their limits','journal','evidence.html','benchmarks results'],
+   projects:['All projects','See the full project collection','world','projects.html','list'],
+   support:['Support the lab','See what your support makes possible','journal','support.html','donate'],
+   about:['Meet Robert','The story behind Kira Labs','@robert-mcmurrer-portrait','about.html','founder'],
+   iris:['Ask Iris','Find a topic with the website guide','optics','iris.html','assistant help'],
+   contact:['Contact the lab','Get in touch with Robert','library','contact.html','email partnership'],
+   invent:['IdeaForge','Follow an invention from idea to review','journal','tools-apps.html#ideaforge','invent designs'],
+   builder:['HumanoidResearcher','Explore robotics research tools','hand','tools-apps.html#humanoidresearcher','robots'],
+   book:['BlueBook','Look inside the BlueBook project','library','tools-apps.html#bluebook','maps'],
+   health:['Healthspan Lab','Review the research scope','optics','tools-apps.html#healthspan','medical'],
+   voice:['Voice Designer','Explore the voice design guide','sound','voice-designer-guide.html','audio'],
+   robolab:['Watch Lisa’s story','See the companion robotics film','@lisa-sunflower-virtual','companion-robotics.html#lisa-progress-film','video movie'],
+   motion:['Avatar movement','Watch a recorded sitting test','@room-dec27','kira-world-avatar-builder.html#ab-motion-demo','video demo'],
+   reel:['Research films','Explore the video collection','cinema','research.html#watch-videos','video demonstrations'],
+   shift:['ShiftBrief','Follow a shift handover','journal','shiftbrief.html','work'],
+   sarah:['Sarah Travel','Explore the travel project','world','sarah-travel.html','tourism'],
+   florence:['Florence Nightingale','Read the historical project plan','library','florence-nightingale.html','health history'],
+   partners:['Partners','Explore collaboration with the lab','journal','partners.html','collaboration']
+  };
+  const asset=k=>{let p=catalog[k][2];return url('assets/'+(p.startsWith('@')?p.slice(1):'field-'+p)+(/\.(jpg|webp)$/.test(p)?'':'.webp'))};
+  function card(k,small=false){
+   let [title,desc]=catalog[k],a=el('a','kl28-card'),img=el('img'),body=el('span');
+   a.href=url(catalog[k][3]);img.alt='';img.src=asset(k);img.loading='lazy';img.decoding='async';
+   body.append(el('strong','',title),el('small','',desc));a.append(img,body,el('i','','↗'));a.lastChild.setAttribute('aria-hidden','true');return a
+  }
+  const dialog=el('dialog','kl28-finder'),search=el('input'),results=el('div','kl28-results'),close=btn('kl28-button','Close ×'),heading=el('div','kl28-line'),count=el('span','kl28-label');
+  dialog.setAttribute('aria-label','Find a Kira Labs project');search.type='search';search.placeholder='Try “Lisa”, “games” or “voice”';search.setAttribute('aria-label','Search projects and topics');
+  count.setAttribute('role','status');heading.append(count,close);dialog.append(heading,search,results);document.body.append(dialog);
+  function filter(){const words=search.value.trim().toLowerCase().split(/\s+/);let keys=Object.keys(catalog).filter(k=>words.every(w=>catalog[k].join(' ').toLowerCase().includes(w)));count.textContent=keys.length+' destinations';results.replaceChildren(...keys.map(k=>card(k)));if(!keys.length)results.append(el('p','','No matches. Try “research” or “Kira World”.'));results.scrollTop=0}
+  function open(){search.value='';filter();dialog.showModal();search.focus()}
+  close.onclick=()=>dialog.close();search.oninput=filter;results.onclick=e=>{if(e.target.closest('a'))dialog.close()};
+  dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
+  search.onkeydown=e=>{if(e.key==='Enter')results.querySelector('a')?.click()};
+  const finder=btn('kl28-find','Find a project');finder.setAttribute('aria-haspopup','dialog');finder.onclick=open;
+  const row=document.querySelector('.site-header .navrow')||document.querySelector('.navrow');
+  if(row){const f=btn('kl28-lens','');f.title='Find a project';f.setAttribute('aria-label',f.title);f.setAttribute('aria-haspopup','dialog');f.onclick=open;row.append(f)}
+  function deck(title,keys,find=false){
+    const d=el('aside','kl28-deck'),line=el('div','kl28-line'),g=el('div','kl28-grid');
+    d.setAttribute('aria-label',title);line.append(el('h2','',title));if(find)line.append(finder);
+    for(let k of keys)g.append(card(k));d.append(line,g);return d
+  }
+  if(home||page==='projects'){
+   main.firstElementChild.after(deck(home?'Explore the lab':'Find your way around',['brain','lisa','world','arcade'],true))
+  }
+  const group=/evelyn|florence/.test(path)?'history':/newbrain|evidence|results|research|knowledge/.test(path)?'mind':/kira-world|avatar/.test(path)?'world':/voice|one-body|robot|vision/.test(path)?'robot':/academy|arcade|learn/.test(path)?'play':'general';
+  const picks={
+    history:['louvre','creator','watch','films','lab','brain'],mind:['compare','eyes','sound','writer','lisa','lab'],world:['paint','creator','avatar','louvre','brain','aster'],robot:['eyes','sound','paint','lisa','writer','world'],play:['academy','trial','arcade','brain','watch','apps'],general:['world','brain','lisa','watch','lab','academy']
+  };
+  const custom={index:['writer','aster','lab','watch','academy','louvre'],progress:['updates','watch','research'],projects:['evelyn','patients','apps','lab'],updates:['lab','evidence','watch'],about:['watch','projects','support','contact'],support:['projects','about','contact'],partners:['projects','contact','research'],contact:['about','support','partners'],privacy:['iris','knowledge','contact'].map(k=>k==='knowledge'?'evidence':k),'coding-academy':['brain','arcade','trial','aster'],arcade:['trial','academy','brain','films'],'patient-horizon':['evelyn','eyes','research','evidence'],'video-studio':['louvre','watch','world'],'lisa-voice':['eyes','brain','paint','lisa'],'newbrain':['sound','aster','compare','eyes','lab','watch'],'companion-robotics':['sound','eyes','paint','brain','lab'],'kira-world':['aster','paint','creator','louvre','avatar'],research:['writer','sound','eyes','evidence','lab'],'one-body':['lisa','eyes','world','brain'],iris:['projects','lab','updates']};
+  let keys=(custom[path]||picks[group]).filter(k=>!url(catalog[k][3]).split('#')[0].endsWith('/'+file)||report);
+  if(isArcade)keys=custom.arcade.slice();
+  if(page==='demos')keys=['reel','motion','robolab','films'];
+  if(page==='coding-academy')keys=['arcade','brain','watch','aster'];
+  if(page==='tools-apps')keys=['aster','voice','academy','arcade'];
+  if(page==='updates')keys=['lab','evidence','watch','research'];
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  function story(k){
+    let a=card(k);a.className='kl28-story';
+    const img=a.firstChild,still=img.src,visual=catalog[k][2];
+    a.children[1].prepend(el('b','kl28-label','Connected project'));a.children[1].append(el('em','','Explore →'));
+    if(['sound','neural'].includes(visual)){
+      let played=false;
+      const io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!motion.matches&&!played){played=true;img.src=still.replace('.webp','.gif');setTimeout(()=>img.src=still,4300);io.disconnect()}});
+      io.observe(img)
+    }
+    return a
+  }
+  const settings={
+    newbrain:'main>section.section.rule',updates:'main .reading-update',
+    'kira-world-avatar-builder':'main>section[id^="avatar-"]',
+    research:'main>section[id*="2026"],main>section[id$="oct28"]',
+    evidence:'main>section[id*="2026"],main>section[id$="oct28"]',
+    'companion-robotics':'main>section[id*="2026"],main>section[id^="lisa-r"],main>section[id^="lisa-service"]'
+  };
+  const selector=settings[page], items=selector?[...main.querySelectorAll(selector)].filter(x=>!x.querySelector('video,iframe,[data-video],.video-player')):[];
+  if(items.length>5){
+    const bar=el('aside','kl28-archive'),input=el('input'),status=el('span','kl28-label'),clear=btn('kl28-button','Clear'),line=el('div','kl28-line');
+    input.type='search';input.placeholder='Search the archive';input.setAttribute('aria-label','Search this archive');status.setAttribute('role','status');
+    line.append(input,clear);bar.append(status,el('h2','',page==='updates'?'Development notes':'Research archive'),line);
+    items[0].before(bar);
+    const rows=items.map((node,i)=>{
+      const title=node.querySelector('h2,h3')?.textContent.trim()||node.id.replaceAll('-',' ')||'Research note '+(i+1),d=el('details','kl28-row'),s=el('summary'),label=node.querySelector('.eyebrow,.ev-kicker,.kw-eyebrow')?.textContent.trim()||'';
+      if(page==='updates'){
+        const text=title+' '+label,photo=el('img');
+        photo.src=asset(/voice|speech/i.test(text)?'sound':/eye|hearing|depth|vision/i.test(text)?'eyes':/skull|ribs?|robot|spine|jaw|cad/i.test(text)?'lisa':/aster/i.test(text)?'aster':/academy|learn to code/i.test(text)?'academy':/world|avatar/i.test(text)?'world':/brain|model|language/i.test(text)?'brain':'lab');
+        photo.loading='lazy';photo.alt='';s.append(photo);s.classList.add('kl28-illustrated')
+      }
+      s.append(el('span','',label.length<95?label:''),el('strong','',title.replace(/([.!?])([A-Z])/g,'$1 $2')));node.before(d);d.append(s,node);
+      if(i===0&&page==='updates')d.open=true;
+      return {node,d,terms:(node.textContent+' '+node.id).toLowerCase()}
+    });
+    let limit=10;
+    const more=btn('kl28-button kl28-more','More entries ↓');rows.at(-1).d.after(more);
+    function show(){
+      let matches=0,words=input.value.toLowerCase().trim().split(/\s+/);
+      rows.forEach(r=>{r.d.hidden=!words.every(w=>r.terms.includes(w))||++matches>limit});
+      status.textContent=matches?Math.min(matches,limit)+' of '+matches+' entries':'No results. Try a shorter search.';
+      more.hidden=matches<=limit
+    }
+    input.oninput=()=>{limit=10;show()};more.onclick=()=>{limit+=15;show()};clear.onclick=()=>{input.value='';input.oninput();input.focus()};
+    function reveal(){
+      const target=document.getElementById(location.hash.slice(1)),i=target?rows.findIndex(r=>r.node.contains(target)):-1;
+      if(i<0)return;
+      input.value='';limit=Math.max(limit,i+1);show();rows[i].d.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
+    }
+    show();reveal();addEventListener('hashchange',reveal);
+    if(keys.length>3&&page!=='updates')bar.before(story(keys.shift()));
+  }
+  if(report){
+    const parts=[...main.querySelectorAll('section.transcript-page, section.report-page')];
+    if(parts.length>6){
+      parts.forEach((node,i)=>{
+        const d=el('details','kl28-row'),title=node.querySelector('.report-eyebrow,h2')?.textContent||'Source page '+(i+1);
+        const summary=el('summary');summary.append(el('strong','',title));d.append(summary);node.before(d);d.append(node);d.open=i===0
+      });
+      const revealPage=()=>{let n=document.getElementById(location.hash.slice(1));if(n?.closest('.kl28-row')){n.closest('.kl28-row').open=true;n.scrollIntoView()}};
+      revealPage();addEventListener('hashchange',revealPage)
+    }
+    if(parts.length>=2)(parts[0].closest('details')||parts[0]).insertAdjacentElement('afterend',story(/evelyn/i.test(document.title)?'evelyn':'brain'));
+    else if(main.children.length>3)main.children[Math.floor(main.children.length/2)].before(story(/evelyn/i.test(document.title)?'evelyn':'research'));
+  }
+  const sections=[...main.children].filter(s=>s.matches('section:not(.kl28-feature),.nb-viz,.ab-visual')&&!s.closest('.kl28-row'));
+  if(!report&&page!=='progress'&&page!=='iris'&&sections.length>=4&&keys.length>=4){
+    sections[Math.floor(sections.length*.55)].before(story(keys.shift()));
+    if(sections.length>=8&&keys.length>=4)sections[Math.floor(sections.length*.83)].before(story(keys.shift()))
+  }
+  const breaks={
+   about:['.kb-process-section','world'], 'coding-academy':['#ada','academy'],
+   'companion-robotics':['#architecture','builder'], 'kira-world-avatar-builder':['#current-status','world'],
+   newbrain:['.nb-viz-evidence','paint'],research:['#human-ai-wellbeing','patients'],
+   'kira-world-person-creator':['#temporary-ai-creator','world'],
+   'kira-world-tools':['#evidence','creator'], 'evelyn-conversation':['#evidence','sound'],
+   'evelyn-library':['#evidence','louvre'], 'patient-horizon':['#evidence','health']
+  };
+  if(breaks[page]){
+    const [at,k]=breaks[page],target=main.querySelector(at);
+    if(target&&!target.closest('.kl28-row')&&!target.previousElementSibling?.matches('.kl28-story')){
+       const f=el('figure','kl28-panorama'),img=el('img'),caption=el('figcaption'),a=el('a','',catalog[k][0]+' ↗');
+       img.loading='lazy';img.src=asset(k);img.alt='';a.href=url(catalog[k][3]);caption.append('Concept art   /   ',a);f.append(img,caption);target.before(f)
+    }
+  }
+  if(page!=='iris'&&!main.matches('.game')){
+    const end=deck(report?'Explore the research':'Keep exploring',keys.slice(0,3),!home&&page!=='projects');
+    end.querySelector('.kl28-grid').classList.add('kl28-three');
+    main.after(end)
+  }
+})();
