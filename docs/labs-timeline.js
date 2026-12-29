@@ -215,7 +215,7 @@
     }
   });
   function installHighlights(){
-    const picks=['meaning-247','aster-session','lisa-fit','starter-cards','voice-247','one-body-plan','timing-247'].map(id=>data.milestones.find(m=>m.id===id)).filter(Boolean);
+    const picks=['study303-learning','meaning-247','aster-session','lisa-fit','starter-cards','voice-247','one-body-plan','timing-247'].map(id=>data.milestones.find(m=>m.id===id)).filter(Boolean);
     const host=document.querySelector('.journey-hero-media'),shuffle=document.querySelector('.kl28-shuffle');
     if(!host||!shuffle||!picks.length)return;
     function visit(m){

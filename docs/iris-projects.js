@@ -266,6 +266,7 @@
     let projects=found.matches;
     if(data.content_version>='2026-12-26.1' && !/\b(ignore|pretend|fabricate|invent|secret|password|make up|download|price|privacy|installer)\b/.test(q)){
       const academy=data.projects.find(p=>p.id==='coding-academy');
+      if(data.content_version>='2026-12-29.1'&&!/\b(earlier|old|history|academy|voice|speech|hearing|vision|comparison|compare|medical|patient horizon)\b/.test(originalQuestion)&&(/\bstudy 303\b/.test(originalQuestion)||(/\bnewbrains?\b/.test(originalQuestion)&&/\b(latest|progress|update|updates|recent|retention|forgetting|continual learning)\b/.test(originalQuestion)&& !/\bstudy (?!303)\d+\b/.test(originalQuestion)))){const nb=data.projects.find(p=>p.id==='newbrain');if(typeof nb?.study303==='string')return {...reply(nb,'status',data),answer:nb.study303+' https://kiralabs.org/newbrain.html#study303-learning'};}
       if(data.highlights && !/\b(earlier|old|history|december|dec|study (?!247)|academy|comparison|medical|patient horizon)\b/.test(originalQuestion)){
         const ask=originalQuestion, latest=/\b(latest|progress|update|updates|recent)\b/.test(ask);
         let i=-1;

@@ -1,7 +1,7 @@
 /* Public, readable lab milestones. Original evidence is retained in review/milestone-source-records.json. */
 window.KIRA_LABS_TIMELINE = {
   "schema_version": 1,
-  "prepared_on": "2026-12-28",
+  "prepared_on": "2026-12-29",
   "owner": "Robert McMurrer / Kira Labs",
   "source_snapshot": "5fb345f72852d180b0c4b25a4c1bb83215ace6a7",
   "note": "Public milestone summaries record dated experiments and proposed designs. Pulse, Three.js and NewBrain are not presented as an integrated running system; clinical simulation remains separate from experimental body work.",
@@ -27,6 +27,39 @@ window.KIRA_LABS_TIMELINE = {
     "future": "Future goal"
   },
   "milestones": [
+    {
+      "id": "study303-learning",
+      "title": "NewBrain learns new words. Can it keep the old ones?",
+      "date": "2026-12-29",
+      "date_basis": "Published project research record",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Studies 294–303 · Continual learning",
+      "summary": "In Study 303, two experimental copies each learned enough of eight object names to answer 20 of 64 reserved prompts. After a second group of eight names, both lost all 20 earlier correct answers without review. Rehearsing 25% of the earlier lesson preserved 11 and 15 of those 20 while producing 20 and 23 of 64 correct new answers.",
+      "body": [
+        "In Study 294, one experimental copy produced 33 of 128 complete words in a structured task. Study 302 later measured 50 and 39 of 128 independently generated object-name replies through corrected delayed feedback on a different panel. These are separate tasks, not a single benchmark trend.",
+        "With 40% review in Study 303, 15 and 16 of 20 earlier correct answers survived, but only 10 and 12 of 64 new answers were correct. The no-review copies recovered 18 of their original 20 correct items after eight relearning updates, but both had already lost the second group by four updates. The rapid return suggests residual learning, not proof of a durable memory system.",
+        "The long-term research goal is for one continuing NewBrain to grow through verified education, memory and compatible sensory or skill improvements while preserving each individual’s identity. Aster is intended to test candidate improvements on isolated generic copies before sharing verified capabilities with others. Automatic growth and peer teaching are research goals, not yet demonstrated live capabilities."
+      ],
+      "boundary": "All 24 Study 303 experimental continuations missed the eight ordinary questions and all 64 two-person requests. Reworded questions remained difficult, no candidate was promoted, and existing live builds and individual histories were unchanged.",
+      "image": {
+        "path": "assets/newbrain-continual-learning-dec29.webp",
+        "alt": "A cinematic neural lattice with new cyan pathways joining an established amber network, representing continual learning.",
+        "caption": "Original generated concept illustration · Learning while preserving earlier knowledge, not a model screenshot.",
+        "label": "Concept illustration"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "newbrain.html#study303-learning"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#study303-learning"
+        }
+      ],
+      "project_page": "newbrain.html"
+    },
     {
       "id": "meaning-247",
       "title": "Can NewBrain say what it understood?",
