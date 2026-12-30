@@ -34,3 +34,43 @@
 .neuro .button.primary{color:#091523;background:var(--nt-teal);border-color:var(--nt-teal);font-weight:750}.neuro .button{min-height:44px}
 @media(max-width:780px){.neuro-grid,.neuro-cards,.neuro-route{grid-template-columns:1fr}.neuro-wrap{width:calc(100% - 32px)}.neuro-hero{padding-top:2.5rem}.neuro-graph{padding:.65rem .4rem 0}.neuro-table{font-size:.82rem}}
 @media(max-width:390px){.neuro-wrap{width:calc(100% - 24px)}.neuro-card,.neuro-note{padding:.9rem}.neuro-jump a{font-size:.8rem}}
+
+/* Six-path invention roadmap: neutral evidence gates and readable mobile cards. */
+.nt-roadmap{background:radial-gradient(ellipse at 20% 0,#183b49 0,transparent 50%),#0c1a29}
+.nt-roadmap-map{max-width:100%;margin-top:1.5rem!important}
+.nt-roadmap-map svg{display:block;width:100%;height:auto;padding:1rem;max-height:350px}
+.nt-roadmap-map svg text{fill:#edf8fc;font-family:system-ui,sans-serif}
+.nt-roadmap-legend{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;font-size:.84rem;color:var(--nt-dim)}
+.nt-roadmap-legend>span{display:inline-flex;align-items:center;gap:.45rem}
+.nt-dot,.nt-open{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--nt-teal)}
+.nt-open{background:transparent;border:2px solid var(--nt-gold)}
+.nt-dashed{display:inline-block;width:1.3rem;border-top:2px dashed var(--nt-gold)}
+.nt-roadmap-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0}
+.nt-roadmap-nav a{font-size:.85rem;border:1px solid #42697c;background:#122b3b;padding:.45rem .7rem;border-radius:6px;text-decoration:none}
+.nt-roadmap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.nt-roadmap-card{background:#13283a;border:1px solid #406476;border-radius:14px;padding:clamp(1rem,2.6vw,1.6rem);min-width:0;scroll-margin-top:6rem}
+.nt-roadmap-card header{display:flex;align-items:flex-start;gap:.85rem;min-width:0}
+.nt-path{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;font-size:1.25rem;font-weight:800;border:1px solid #69c9be;border-radius:9px;background:#123c45;color:var(--nt-teal)}
+.nt-roadmap-card h3{margin:.25rem 0 .5rem;font-size:1.35rem;overflow-wrap:anywhere}
+.nt-goal{color:var(--nt-dim);margin:.8rem 0!important}
+.nt-roadmap-card dl{margin:1rem 0 0}
+.nt-roadmap-card dt{color:var(--nt-gold);font-size:.83rem;font-weight:800;text-transform:uppercase;letter-spacing:.055em;margin:.85rem 0 .2rem;padding-top:.72rem;border-top:1px solid #36586a}
+.nt-roadmap-card dd{margin:0;color:var(--nt-ink);line-height:1.58;font-size:.95rem;overflow-wrap:anywhere}
+.nt-participation{margin:1.5rem 0;scroll-margin-top:6rem}
+.nt-participation h3{font-size:clamp(1.45rem,2.4vw,2rem)}
+.nt-research-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.nt-research-roles>div{border:1px solid #416375;border-radius:10px;padding:1rem;background:#0f2333;min-width:0}
+.nt-research-roles strong{color:var(--nt-teal)}.nt-research-roles p{font-size:.92rem;margin:.4rem 0 0}
+@media(max-width:780px){.nt-roadmap-grid{grid-template-columns:1fr}.nt-research-roles{grid-template-columns:repeat(2,minmax(0,1fr))}.nt-roadmap-map svg{padding:.4rem}.nt-roadmap-card header{gap:.65rem}}
+@media(max-width:420px){.nt-roadmap-map figcaption{font-size:.87rem}.nt-research-roles{grid-template-columns:1fr}.nt-roadmap-card{padding:1rem}.nt-roadmap-nav a{font-size:.8rem}}
+
+.nt-map-mobile{display:none}
+@media(max-width:600px){.nt-roadmap-map svg{display:none}.nt-map-mobile{display:grid;gap:.6rem;padding:1rem}.nt-map-mobile>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(75px,.5fr);align-items:center;gap:.5rem;font-size:.85rem}.nt-map-mobile i{position:relative;margin:.3rem .4rem;border-top:2px dashed var(--nt-gold)}.nt-map-mobile i:before,.nt-map-mobile i:after{content:"";position:absolute;top:-.38rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--nt-teal);left:-.3rem}.nt-map-mobile i:after{left:auto;right:-.3rem;background:#13283a;border:2px solid var(--nt-gold)}}
+.nt-kira-current{margin:1.5rem 0 2rem;background:linear-gradient(120deg,#143544,#13283a);border:1px solid #538987;border-radius:16px;padding:clamp(1rem,3vw,2rem);scroll-margin-top:6rem}
+.nt-kira-current h3{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.2;letter-spacing:-.035em}
+.nt-kira-current .neuro-grid{gap:clamp(1.1rem,3vw,2rem)}
+.nt-kira-work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.1rem 0}
+.nt-kira-work>div{min-width:0;padding:1rem;border:1px solid #3f6576;background:#0f2636;border-radius:10px}
+.nt-kira-work h4{color:var(--nt-teal);margin:0 0 .4rem;font-size:1.02rem}.nt-kira-work p{font-size:.92rem;color:var(--nt-dim);margin:.4rem 0}
+.nt-kira-current .neuro-note{margin-bottom:0}
+@media(max-width:780px){.nt-kira-work{grid-template-columns:1fr}.nt-kira-current{padding:1rem}}

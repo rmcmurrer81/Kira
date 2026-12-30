@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 out=Path("qa/visual-review")
 out.mkdir(exist_ok=True,parents=True)
-pages=["index.html","kira-world.html","kira-world-avatar-builder.html","kira-world-home.html","kira-world-notebook.html","about.html","contact.html","companion-robotics.html","newbrain.html","evelyn-release.html","evelyn-help-preview.html"]
+pages=["index.html","kira-world.html","kira-world-avatar-builder.html","kira-world-home.html","kira-world-notebook.html","about.html","contact.html","companion-robotics.html","newbrain.html","evelyn-release.html","evelyn-help-preview.html","neurotechnology.html"]
 report=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
@@ -33,6 +33,13 @@ with sync_playwright() as p:
               const heroImg=document.querySelector('.kw-avatar-page .ab-character-portrait img, .kw-detail .kw-hero-art img');
               result.kiraTopicHero=heroImg ? {naturalWidth:heroImg.naturalWidth,naturalHeight:heroImg.naturalHeight,src:heroImg.getAttribute('src'),fit:getComputedStyle(heroImg).objectFit,position:getComputedStyle(heroImg).objectPosition} : null;
               result.kiraPortraitRoutes=[...document.querySelectorAll('.kw-detail .kw-route img[src*="evelyn-hart-holographic"]')].map(img=>({src:img.getAttribute('src'),fit:getComputedStyle(img).objectFit}));
+              if(document.querySelector('.neuro')){
+                const roadmap=document.querySelector('.nt-roadmap-grid'), mobile=document.querySelector('.nt-map-mobile'), visual=document.querySelector('.nt-roadmap-map svg'),hero=document.querySelector('.neuro-hero img');
+                result.neuroRoadmap={cards:roadmap?.children.length||0,columns:getComputedStyle(roadmap).gridTemplateColumns,
+                mobileDiagram:getComputedStyle(mobile).display!== 'none',desktopDiagram:getComputedStyle(visual).display!== 'none',
+                heroLoaded:hero?.naturalWidth>0,anchors:[...document.querySelectorAll('.nt-roadmap-nav a')].every(a=>document.querySelector(a.hash)),
+                cardWidths:[...roadmap.children].map(c=>Math.round(c.getBoundingClientRect().width)),hasKira:!!document.querySelector('#kira-labs-embodiment'),hasIris:!!document.querySelector('#kira-iris-open')};
+              }
               return result;
             }""")
             report.append({"page":name,"device":device,"geometry":geometry,"errors":errors,"screenshot":str(path)})
@@ -60,6 +67,25 @@ with sync_playwright() as p:
                     raise RuntimeError(f"Related Avatar Builder route crops portrait: {geometry['kiraPortraitRoutes']}")
                 if geometry["scrollWidth"]>geometry["viewportWidth"]+1:
                     raise RuntimeError(f"{name} {device}: horizontal overflow {geometry}")
+            if name=="neurotechnology.html":
+                g=geometry.get("neuroRoadmap")
+                if not g or g["cards"]!=6 or not g["heroLoaded"] or not g["anchors"] or not g["hasKira"] or not g["hasIris"]:
+                    raise RuntimeError(f"Neurotechnology roadmap missing expected content: {g}")
+                if geometry["scrollWidth"]>geometry["viewportWidth"]+1 or errors:
+                    raise RuntimeError(f"Neurotechnology page overflow or JS error: {device} {geometry} {errors}")
+                if device=="mobile" and (not g["mobileDiagram"] or g["desktopDiagram"] or len(g["columns"].split())!=1):
+                    raise RuntimeError(f"Mobile roadmap is not single column: {g}")
+                if device!="mobile" and (g["mobileDiagram"] or not g["desktopDiagram"]):
+                    raise RuntimeError(f"Desktop roadmap diagram visibility: {g}")
+                kira=page.locator('#kira-labs-embodiment img')
+                kira.scroll_into_view_if_needed()
+                page.wait_for_timeout(350)
+                if not kira.evaluate('(img)=>img.complete && img.naturalWidth > 0'):
+                    raise RuntimeError(f"Previously published Kira research art failed to load: {device}")
+                page.screenshot(path=str(out/("neurotechnology-"+device+MODE_SUFFIX+"-kira-research.jpg")),quality=87,type="jpeg",full_page=False)
+                page.locator('#roadmap-remote').scroll_into_view_if_needed()
+                page.wait_for_timeout(180)
+                page.screenshot(path=str(out/("neurotechnology-"+device+MODE_SUFFIX+"-roadmap.jpg")),quality=87,type="jpeg",full_page=False)
             print(f"{name} {device}: {path}, hero {geometry.get('.xf-hero')}, media {geometry.get('.xf-hero-visual')}, overflow={geometry['scrollWidth']-geometry['viewportWidth']}")
             if name in ("index.html","kira-world.html","about.html"):
                 page.evaluate("window.scrollTo(0, Math.min(520, document.body.scrollHeight - innerHeight))")
