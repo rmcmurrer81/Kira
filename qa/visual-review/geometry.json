@@ -386,6 +386,39 @@
     "screenshot": "qa/visual-review/evelyn-help-preview-desktop.jpg"
   },
   {
+    "page": "neurotechnology.html",
+    "device": "desktop",
+    "geometry": {
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "researchPillCircles": [],
+      "heroImgNaturalWidth": null,
+      "heroImgNaturalHeight": null,
+      "kiraTopicHero": null,
+      "kiraPortraitRoutes": [],
+      "neuroRoadmap": {
+        "cards": 6,
+        "columns": "567px 567px",
+        "mobileDiagram": false,
+        "desktopDiagram": true,
+        "heroLoaded": true,
+        "anchors": true,
+        "cardWidths": [
+          567,
+          567,
+          567,
+          567,
+          567,
+          567
+        ],
+        "hasKira": true,
+        "hasIris": true
+      }
+    },
+    "errors": [],
+    "screenshot": "qa/visual-review/neurotechnology-desktop.jpg"
+  },
+  {
     "page": "index.html",
     "device": "wide",
     "geometry": {
@@ -770,6 +803,39 @@
     },
     "errors": [],
     "screenshot": "qa/visual-review/evelyn-help-preview-wide.jpg"
+  },
+  {
+    "page": "neurotechnology.html",
+    "device": "wide",
+    "geometry": {
+      "scrollWidth": 1980,
+      "viewportWidth": 1980,
+      "researchPillCircles": [],
+      "heroImgNaturalWidth": null,
+      "heroImgNaturalHeight": null,
+      "kiraTopicHero": null,
+      "kiraPortraitRoutes": [],
+      "neuroRoadmap": {
+        "cards": 6,
+        "columns": "567px 567px",
+        "mobileDiagram": false,
+        "desktopDiagram": true,
+        "heroLoaded": true,
+        "anchors": true,
+        "cardWidths": [
+          567,
+          567,
+          567,
+          567,
+          567,
+          567
+        ],
+        "hasKira": true,
+        "hasIris": true
+      }
+    },
+    "errors": [],
+    "screenshot": "qa/visual-review/neurotechnology-wide.jpg"
   },
   {
     "page": "index.html",
@@ -1158,6 +1224,39 @@
     "screenshot": "qa/visual-review/evelyn-help-preview-tablet.jpg"
   },
   {
+    "page": "neurotechnology.html",
+    "device": "tablet",
+    "geometry": {
+      "scrollWidth": 980,
+      "viewportWidth": 980,
+      "researchPillCircles": [],
+      "heroImgNaturalWidth": null,
+      "heroImgNaturalHeight": null,
+      "kiraTopicHero": null,
+      "kiraPortraitRoutes": [],
+      "neuroRoadmap": {
+        "cards": 6,
+        "columns": "458px 458px",
+        "mobileDiagram": false,
+        "desktopDiagram": true,
+        "heroLoaded": true,
+        "anchors": true,
+        "cardWidths": [
+          458,
+          458,
+          458,
+          458,
+          458,
+          458
+        ],
+        "hasKira": true,
+        "hasIris": true
+      }
+    },
+    "errors": [],
+    "screenshot": "qa/visual-review/neurotechnology-tablet.jpg"
+  },
+  {
     "page": "index.html",
     "device": "mobile",
     "geometry": {
@@ -1542,5 +1641,38 @@
     },
     "errors": [],
     "screenshot": "qa/visual-review/evelyn-help-preview-mobile.jpg"
+  },
+  {
+    "page": "neurotechnology.html",
+    "device": "mobile",
+    "geometry": {
+      "scrollWidth": 390,
+      "viewportWidth": 390,
+      "researchPillCircles": [],
+      "heroImgNaturalWidth": null,
+      "heroImgNaturalHeight": null,
+      "kiraTopicHero": null,
+      "kiraPortraitRoutes": [],
+      "neuroRoadmap": {
+        "cards": 6,
+        "columns": "366px",
+        "mobileDiagram": true,
+        "desktopDiagram": false,
+        "heroLoaded": true,
+        "anchors": true,
+        "cardWidths": [
+          366,
+          366,
+          366,
+          366,
+          366,
+          366
+        ],
+        "hasKira": true,
+        "hasIris": true
+      }
+    },
+    "errors": [],
+    "screenshot": "qa/visual-review/neurotechnology-mobile.jpg"
   }
 ]
