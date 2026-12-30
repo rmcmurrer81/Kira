@@ -35,7 +35,13 @@ with sync_playwright() as p:
               result.kiraPortraitRoutes=[...document.querySelectorAll('.kw-detail .kw-route img[src*="evelyn-hart-holographic"]')].map(img=>({src:img.getAttribute('src'),fit:getComputedStyle(img).objectFit}));
               if(document.querySelector('.neuro')){
                 const roadmap=document.querySelector('.nt-roadmap-grid'), mobile=document.querySelector('.nt-map-mobile'), visual=document.querySelector('.nt-roadmap-map svg'),hero=document.querySelector('.neuro-hero img');
-                result.neuroRoadmap={cards:roadmap?.children.length||0,columns:getComputedStyle(roadmap).gridTemplateColumns,
+                // Measure actual rendered SVG text extents in screen CSS pixels; hidden mobile diagram is tested separately.
+                const screenBox=el=>{const b=el.getBBox(),m=el.getScreenCTM();const pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));return {left:Math.min(...pts.map(q=>q.x)),right:Math.max(...pts.map(q=>q.x)),top:Math.min(...pts.map(q=>q.y)),bottom:Math.max(...pts.map(q=>q.y))}};
+                const visible=getComputedStyle(visual).display!=='none';
+                const headingRects=visible?[...document.querySelectorAll('#roadmap-column-headings>text')].map(el=>({text:el.textContent,...screenBox(el)})).sort((a,b)=>a.left-b.left):[];
+                const headingMinGap=headingRects.length===4?Math.min(...headingRects.slice(1).map((b,i)=>b.left-headingRects[i].right)):null;
+                const headingRowGap=headingRects.length===4?screenBox(visual.querySelector('circle')).top-Math.max(...headingRects.map(x=>x.bottom)):null;
+                result.neuroRoadmap={headingRects,headingMinGap,headingRowGap,cards:roadmap?.children.length||0,columns:getComputedStyle(roadmap).gridTemplateColumns,
                 mobileDiagram:getComputedStyle(mobile).display!== 'none',desktopDiagram:getComputedStyle(visual).display!== 'none',
                 heroLoaded:hero?.naturalWidth>0,anchors:[...document.querySelectorAll('.nt-roadmap-nav a')].every(a=>document.querySelector(a.hash)),
                 cardWidths:[...roadmap.children].map(c=>Math.round(c.getBoundingClientRect().width)),hasKira:!!document.querySelector('#kira-labs-embodiment'),hasIris:!!document.querySelector('#kira-iris-open')};
@@ -77,6 +83,15 @@ with sync_playwright() as p:
                     raise RuntimeError(f"Mobile roadmap is not single column: {g}")
                 if device!="mobile" and (g["mobileDiagram"] or not g["desktopDiagram"]):
                     raise RuntimeError(f"Desktop roadmap diagram visibility: {g}")
+                if device!="mobile":
+                    if len(g["headingRects"])!=4 or g["headingMinGap"]<8 or g["headingRowGap"]<4:
+                        raise RuntimeError(f"Overlapping roadmap column headings or inadequate spacing ({device}): {g}")
+                    page.locator('.nt-roadmap-map svg').scroll_into_view_if_needed()
+                    page.wait_for_timeout(180)
+                    page.screenshot(path=str(out/("neurotechnology-"+device+MODE_SUFFIX+"-roadmap-diagram.jpg")),quality=90,type="jpeg",full_page=False)
+                elif g["headingRects"]:
+                    raise RuntimeError(f"Desktop roadmap headings unexpectedly visible on mobile: {g}")
+
                 kira=page.locator('#kira-labs-embodiment img')
                 kira.scroll_into_view_if_needed()
                 page.wait_for_timeout(350)
