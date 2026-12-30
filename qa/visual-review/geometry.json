@@ -397,6 +397,38 @@
       "kiraTopicHero": null,
       "kiraPortraitRoutes": [],
       "neuroRoadmap": {
+        "headingRects": [
+          {
+            "text": "Research path",
+            "left": 250.33846037204452,
+            "right": 399.2290771557735,
+            "top": 3316.0456729815555,
+            "bottom": 3337.045672893524
+          },
+          {
+            "text": "Presentevidence",
+            "left": 581.987967153696,
+            "right": 674.5504570594202,
+            "top": 3306.261058763357,
+            "bottom": 3346.830284778888
+          },
+          {
+            "text": "Missing tests& inventions",
+            "left": 828.869560124324,
+            "right": 965.9023625300482,
+            "top": 3306.261058763357,
+            "bottom": 3346.830284778888
+          },
+          {
+            "text": "Unprovenfuture",
+            "left": 1096.799139404297,
+            "right": 1196.9084782527043,
+            "top": 3306.261058763357,
+            "bottom": 3346.830284778888
+          }
+        ],
+        "headingMinGap": 130.89677687424876,
+        "headingRowGap": 19.23846522111171,
         "cards": 6,
         "columns": "567px 567px",
         "mobileDiagram": false,
@@ -816,6 +848,38 @@
       "kiraTopicHero": null,
       "kiraPortraitRoutes": [],
       "neuroRoadmap": {
+        "headingRects": [
+          {
+            "text": "Research path",
+            "left": 520.3384603720446,
+            "right": 669.2290771557736,
+            "top": 3316.0456729815555,
+            "bottom": 3337.045672893524
+          },
+          {
+            "text": "Presentevidence",
+            "left": 851.987967153696,
+            "right": 944.5504570594202,
+            "top": 3306.261058763357,
+            "bottom": 3346.830284778888
+          },
+          {
+            "text": "Missing tests& inventions",
+            "left": 1098.869560124324,
+            "right": 1235.9023625300483,
+            "top": 3306.261058763357,
+            "bottom": 3346.830284778888
+          },
+          {
+            "text": "Unprovenfuture",
+            "left": 1366.799139404297,
+            "right": 1466.9084782527043,
+            "top": 3306.261058763357,
+            "bottom": 3346.830284778888
+          }
+        ],
+        "headingMinGap": 130.89677687424864,
+        "headingRowGap": 19.23846522111171,
         "cards": 6,
         "columns": "567px 567px",
         "mobileDiagram": false,
@@ -1235,6 +1299,38 @@
       "kiraTopicHero": null,
       "kiraPortraitRoutes": [],
       "neuroRoadmap": {
+        "headingRects": [
+          {
+            "text": "Research path",
+            "left": 58.96923076923079,
+            "right": 195.67235915935962,
+            "top": 3529.0931489966238,
+            "bottom": 3549.0931461051105
+          },
+          {
+            "text": "Presentevidence",
+            "left": 363.3221066474915,
+            "right": 448.30649912173936,
+            "top": 3520.1133423747924,
+            "bottom": 3558.072961290754
+          },
+          {
+            "text": "Missing tests& inventions",
+            "left": 589.8840208236988,
+            "right": 715.634042277703,
+            "top": 3520.1133423747924,
+            "bottom": 3558.072961290754
+          },
+          {
+            "text": "Unprovenfuture",
+            "left": 835.7831594320444,
+            "right": 927.7050617218018,
+            "top": 3520.1133423747924,
+            "bottom": 3558.072961290754
+          }
+        ],
+        "headingMinGap": 120.14911715434141,
+        "headingRowGap": 17.327038709246153,
         "cards": 6,
         "columns": "458px 458px",
         "mobileDiagram": false,
@@ -1654,6 +1750,9 @@
       "kiraTopicHero": null,
       "kiraPortraitRoutes": [],
       "neuroRoadmap": {
+        "headingRects": [],
+        "headingMinGap": null,
+        "headingRowGap": null,
         "cards": 6,
         "columns": "366px",
         "mobileDiagram": true,
