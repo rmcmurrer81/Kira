@@ -1,0 +1,36 @@
+/* Dedicated research overview; all layout rules scoped to neurotechnology page. */
+.neuro{--nt-bg:#091523;--nt-panel:#13283a;--nt-edge:#36566a;--nt-teal:#77ebdb;--nt-gold:#f4ce87;--nt-ink:#edf8fc;--nt-dim:#b6cedb;background:var(--nt-bg);color:var(--nt-ink);font-size:1rem;line-height:1.67}
+.neuro-wrap{max-width:1150px;width:calc(100% - 48px);margin:auto}
+.neuro-hero{padding:clamp(3rem,7vw,6rem) 0 2rem;background:radial-gradient(ellipse at 82% 18%,#1d4c59 0,transparent 61%),#091523}
+.neuro-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.25rem,4vw,3rem);align-items:center}
+.neuro h1,.neuro h2,.neuro h3{color:var(--nt-ink);line-height:1.18;margin:.4em 0 .6em;letter-spacing:-.035em}
+.neuro h1{font-size:clamp(2.4rem,5.3vw,4.6rem);font-weight:800;margin:.4rem 0 1.2rem}
+.neuro h2{font-size:clamp(1.9rem,3.6vw,3rem)}.neuro h3{font-size:1.27rem}
+.neuro h1 span{color:var(--nt-teal)}.neuro p{margin:.65em 0 1em}
+.neuro-kicker{font-size:.8rem;color:var(--nt-gold);font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.neuro-lead{font-size:clamp(1.1rem,1.9vw,1.3rem);color:var(--nt-dim);max-width:74ch}
+.neuro-tag{display:inline-block;margin:.2rem .25rem .2rem 0;padding:.25rem .65rem;font-size:.74rem;font-weight:800;border-radius:99px;border:1px solid #4d8c88;color:var(--nt-teal);background:#113943}
+.neuro-tag.hypothesis{color:#ffdf9c;background:#372b22;border-color:#87663f}
+.neuro-jump{padding:1.1rem 0;border-top:1px solid var(--nt-edge);border-bottom:1px solid var(--nt-edge);background:#0d2131}
+.neuro-jump nav{display:flex;flex-wrap:wrap;gap:.6rem}.neuro-jump a{display:inline-block;padding:.55rem .85rem;border:1px solid #43687b;border-radius:7px;text-decoration:none;font-size:.88rem}
+.neuro a{color:var(--nt-teal)}.neuro a:focus-visible{outline:3px solid var(--nt-gold);outline-offset:4px}
+.neuro-section{padding:clamp(2.75rem,6vw,5rem) 0;border-top:1px solid #294659;scroll-margin-top:6rem}
+.neuro figure{margin:0;border:1px solid #426273;border-radius:15px;overflow:hidden;background:#102437;min-width:0}
+.neuro figure img{width:100%;height:auto;display:block;object-fit:cover}
+.neuro figcaption{padding:.85rem 1rem;color:var(--nt-dim);font-size:.83rem}
+.neuro-grid img{max-width:100%}
+.neuro-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+.neuro-card{background:var(--nt-panel);border:1px solid var(--nt-edge);border-radius:13px;padding:clamp(1rem,2.6vw,1.55rem);min-width:0}
+.neuro-card p{color:var(--nt-dim)}.neuro-card h3{margin-top:.2em}.neuro-card .metric{display:block;color:var(--nt-teal);font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;line-height:1.25}
+.neuro-note{background:#162a38;border-left:4px solid var(--nt-gold);padding:1.2rem 1.4rem;border-radius:0 10px 10px 0;margin:1.3rem 0;color:var(--nt-ink)}
+.neuro-graph{padding:1rem 1rem .25rem;display:block;width:100%;height:auto;color:var(--nt-ink)}
+.neuro-graph text{font-family:system-ui,sans-serif;fill:#edf8fc}.neuro-graph .muted{fill:#b6cedb}.neuro-graph .grid{stroke:#426273;stroke-width:1}.neuro-graph .bar{fill:#4dc6b5}.neuro-graph .bar2{fill:#f4ce87}
+.neuro-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0;table-layout:fixed}.neuro-table caption{text-align:left;font-weight:700;color:var(--nt-ink);margin-bottom:.4rem}.neuro-table th,.neuro-table td{padding:.7rem .5rem;border-bottom:1px solid #3c5b6b;text-align:left;vertical-align:top;overflow-wrap:anywhere}.neuro-table th{color:var(--nt-teal)}
+.neuro-mini{font-size:.88rem;color:var(--nt-dim)}
+.neuro-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}.neuro-route .neuro-card{padding:1rem}
+.neuro-route svg{display:block;width:100%;height:auto;margin:.5rem 0}.neuro-route svg text{font:13px system-ui,sans-serif;fill:#edf8fc;text-anchor:middle}.neuro-route svg .node{fill:#15394b;stroke:#77ebdb;stroke-width:2}.neuro-route svg .arrow{stroke:#f4ce87;stroke-width:2;fill:none;stroke-linecap:round}.neuro-route svg .dash{stroke-dasharray:5 4}
+.neuro-list{padding-left:1.3rem}.neuro-list li{margin:.6rem 0}
+.neuro-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.1rem 0}
+.neuro .button.primary{color:#091523;background:var(--nt-teal);border-color:var(--nt-teal);font-weight:750}.neuro .button{min-height:44px}
+@media(max-width:780px){.neuro-grid,.neuro-cards,.neuro-route{grid-template-columns:1fr}.neuro-wrap{width:calc(100% - 32px)}.neuro-hero{padding-top:2.5rem}.neuro-graph{padding:.65rem .4rem 0}.neuro-table{font-size:.82rem}}
+@media(max-width:390px){.neuro-wrap{width:calc(100% - 24px)}.neuro-card,.neuro-note{padding:.9rem}.neuro-jump a{font-size:.8rem}}
