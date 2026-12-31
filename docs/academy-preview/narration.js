@@ -7,10 +7,7 @@
 ];
 const intro='Welcome to the Kira Labs Coding Academy preview. The full Academy is coming soon, with a planned adaptive teacher named Ada, more courses, and guided projects. For now, these self-guided lessons let you build, train, and test a tiny model from fresh weights. Let’s get started.';
 const outro='You have explored how a small model learns, tests unfamiliar examples, and saves its progress. The full Kira Labs Coding Academy is coming soon, with Ada, more guided projects, and lessons that go far beyond this preview. Keep your code and your checkpoint, experiment with what you learned, and come back to Kira Labs for updates.';
-const get=id=>document.getElementById(id);
-const groups=['intro','lesson','outro'].map(name=>({audio:get(name+'-audio'),status:get(name==='lesson'?'narration-status':name+'-status'),transcript:get(name==='lesson'?'narration-transcript':name+'-transcript')}));
-for(const g of groups){g.audio.addEventListener('error',()=>{if(g.audio.getAttribute('src')){g.audio.hidden=true;g.status.textContent='Audio unavailable. The full transcript is below.'}});g.audio.addEventListener('play',()=>{for(const other of groups)if(other!==g)other.audio.pause()})}
-function configure(g,script,source,expected){g.audio.pause();g.audio.hidden=true;g.transcript.textContent=script;if(source===expected){g.audio.src=source;g.audio.load();g.audio.hidden=false;g.status.textContent='Optional recorded guide. Play or pause whenever you like. This is prerecorded narration, not Ada.'}else{g.audio.removeAttribute('src');g.audio.load();g.status.textContent='Recording not yet available; read the full transcript below.'}}
-configure(groups[0],intro,window.PREVIEW_NARRATION?.intro,'audio/intro.mp3');configure(groups[2],outro,window.PREVIEW_NARRATION?.outro,'audio/outro.mp3');
-let current=-1;window.PublicNarration={show(i){if(current===i)return;current=i;configure(groups[1],scripts[i],window.PREVIEW_NARRATION?.lessons?.[i],'audio/lesson-'+(i+1)+'.mp3')},scripts,intro,outro};
+const guide=window.AcademyNarration.create(['intro','lesson','outro']);
+guide.set('intro',intro);guide.set('outro',outro);
+let current=-1;window.PublicNarration={show(i){if(current===i)return;guide.stopActive();current=i;guide.set('lesson',scripts[i])},scripts,intro,outro};
 })();
