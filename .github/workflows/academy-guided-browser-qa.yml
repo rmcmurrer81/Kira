@@ -1,0 +1,28 @@
+name: Guided Academy classroom QA (candidate only)
+on:
+  push:
+    branches: ["qa/academy-guided-course-browser-2026-12-31"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Find preinstalled Chrome
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Test teaching progression and viewport layout
+        run: node tests/test-guided-course-browser.cjs
+      - name: Preserve screenshots and actual browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guided-course-browser-evidence
+          path: guided-course-qa-output
+          retention-days: 3
