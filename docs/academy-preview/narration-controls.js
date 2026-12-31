@@ -1,7 +1,7 @@
 /* One click-driven narrator per preview page, using the unchanged Kira Arcade helper. */
 (function(){'use strict';
 const get=id=>document.getElementById(id);
-const description='Optional browser narration uses the same gentle voice preference as the Arcade. Natural voices are preferred when installed; otherwise the browser selects an available English voice. Voice and availability depend on the browser or operating system. No microphone, account or live Ada.';
+const description='Same Arcade voice preference; natural English voices when available. Your device selects the voice. No microphone, account or live Ada.';
 window.AcademyNarration={
  create(names){
   const groups=Object.fromEntries(names.map(name=>[name,{name,play:get(name+'-play'),stop:get(name+'-stop'),status:get(name==='lesson'?'narration-status':name+'-status'),transcript:get(name==='lesson'?'narration-transcript':name+'-transcript'),text:''}]));

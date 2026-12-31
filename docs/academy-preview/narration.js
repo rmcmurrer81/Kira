@@ -9,5 +9,5 @@ const intro='Welcome to the Kira Labs Coding Academy preview. The full Academy i
 const outro='You have explored how a small model learns, tests unfamiliar examples, and saves its progress. The full Kira Labs Coding Academy is coming soon, with Ada, more guided projects, and lessons that go far beyond this preview. Keep your code and your checkpoint, experiment with what you learned, and come back to Kira Labs for updates.';
 const guide=window.AcademyNarration.create(['intro','lesson','outro']);
 guide.set('intro',intro);guide.set('outro',outro);
-let current=-1;window.PublicNarration={show(i){if(current===i)return;guide.stopActive();current=i;guide.set('lesson',scripts[i])},scripts,intro,outro};
+let current=-1;window.PublicNarration={show(i){if(current===i)return;guide.stopActive();current=i;guide.set('lesson',scripts[i])},stop(){guide.stopActive()},scripts,intro,outro};
 })();
