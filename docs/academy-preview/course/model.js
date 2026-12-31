@@ -63,13 +63,22 @@ function compare(rate=.12,rounds=8,method='mixed'){
   return {config:{rate,rounds,method},initial:freshWeights(),before:base.weights,weights:run.weights,trainingIds:base.trace.concat(run.trace).map(row=>row.id),baseTrace:base.trace,trace:run.trace,oldBefore:evaluate(base.weights,tests.filter(r=>r.mode===0)),oldAfter:evaluate(run.weights,tests.filter(r=>r.mode===0)),newAfter:evaluate(run.weights,tests.filter(r=>r.mode===1)),all:evaluate(run.weights,tests)};
 }
 function checkpoint(run){
-  return {schema:'kira-course-1',config:run.config,weights:run.weights.slice(),trainingIds:run.trainingIds.slice(),metrics:{old:run.oldAfter.correct,new:run.newAfter.correct,total:run.all.total}};
+  return {schema:'kira-course-1',config:run.config,continuations:[],weights:run.weights.slice(),trainingIds:run.trainingIds.slice(),metrics:{old:run.oldAfter.correct,new:run.newAfter.correct,total:run.all.total}};
 }
 function restore(saved){
   if(saved.schema!=='kira-course-1'||!Array.isArray(saved.weights)||saved.weights.length!==3||!saved.weights.every(Number.isFinite))throw Error('Invalid checkpoint');
   return saved.weights.slice();
 }
-return {trainValues,testValues,old,recent,tests,makeRows,freshWeights,features,predict,loss,learn,train,evaluate,repeat,schedule,compare,checkpoint,restore};
+
+function continueCheckpoint(saved,rate=.12,rounds=8,method='mixed'){
+  settings(rate,rounds,method);
+  const prior=restore(saved),history=saved.continuations||[];
+  if(!Array.isArray(history)||history.length>=16||!Array.isArray(saved.trainingIds))throw Error('Invalid or full continuation history');
+  const sequence=schedule(method,rounds),next=train(prior,sequence,method==='no-update'?0:rate);
+  const old=evaluate(next.weights,tests.filter(r=>r.mode===0)),recent=evaluate(next.weights,tests.filter(r=>r.mode===1));
+  return {schema:'kira-course-1',config:{...saved.config},continuations:[...history,{rate,rounds,method}],weights:next.weights,trainingIds:[...saved.trainingIds,...next.trace.map(x=>x.id)],metrics:{old:old.correct,new:recent.correct,total:8}};
+}
+return {trainValues,testValues,old,recent,tests,continueCheckpoint,makeRows,freshWeights,features,predict,loss,learn,train,evaluate,repeat,schedule,compare,checkpoint,restore};
 });
 if(typeof module==='object'&&module.exports&&require.main===module){
   const fs=require('node:fs'),M=module.exports;
