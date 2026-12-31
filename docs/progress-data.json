@@ -1,8 +1,39 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-28",
+  "reviewed_on": "2026-12-30",
   "default_id": "newbrain-native-short-typed-v2-review-2026-11-29",
   "milestones": [
+    {
+      "id": "newbrain-learning-rate-2026-12-30",
+      "title": "Learning slower. Forgetting less.",
+      "date": "2026-12-30",
+      "date_basis": "Verified controlled research studies 346–348",
+      "status": "development",
+      "project": "NewBrain",
+      "track": "Learning & retention",
+      "summary": "Slower learning kept 33/77 older answers versus 2/77, but unfamiliar-question accuracy fell. At the same reduced rate, varying the opening lesson's action improved older counting retention from 6/20 to 15/20.",
+      "body": [
+        "Study 347 (matched updates): both rates learned 60/60 practiced answers; unfamiliar wording was 52/60 ordinary and 28/60 slower. Study 348 older B2 comparison: changing the opening verb preserved 49/77 earlier correct answers versus 38/77 and answered 41/60 versus 37/60 unfamiliar questions. Different studies use different conditions."
+      ],
+      "boundary": "Controlled synthetic examples, no general learning or durable memory qualification, 0/16 complete conversations and no promotion. The graphic is a data visualization, not a model screenshot.",
+      "image": {
+        "path": "assets/newbrain-learning-rate-study348-20261230.svg",
+        "alt": "Comparison graphic of exact measured retention and unfamiliar-wording counts in Studies 347 and 348",
+        "caption": "Original data graphic; matched comparisons on controlled examples.",
+        "label": "Measured research results"
+      },
+      "sources": [
+        {
+          "label": "Project notes",
+          "url": "newbrain.html#newbrain-learning-rate-2026-12-30"
+        },
+        {
+          "label": "Development notes",
+          "url": "updates.html#newbrain-learning-rate-2026-12-30"
+        }
+      ],
+      "project_page": "newbrain.html"
+    },
     {
       "id": "meaning-247",
       "title": "Can NewBrain say what it understood?",
