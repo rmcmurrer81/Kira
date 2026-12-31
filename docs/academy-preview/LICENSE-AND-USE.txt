@@ -1,0 +1,3 @@
+Kira Labs Coding Academy — free educational preview
+
+This package contains original Kira Labs instructional code and invented numeric examples made available without charge for learning, running locally and modifying your own practice project. It contains no private model, student records, external provider credentials, or third-party media. Preserve Kira Labs attribution when sharing the starter. No warranty or promise of an AI service, teacher or qualification; the Academy and its full installer remain in development.
