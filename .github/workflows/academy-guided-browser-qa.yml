@@ -1,0 +1,39 @@
+name: Guided Academy classroom QA (candidate only)
+on:
+  push:
+    branches: ["qa/academy-guided-course-browser-r3-2026-12-31"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Find preinstalled Chrome
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Cold independent CLI continuation test
+        run: |
+          tmp=$(mktemp -d)
+          cd docs/academy-preview/course
+          node model.js mixed .12 8 "$tmp/first.json"
+          node verify.js "$tmp/first.json"
+          sha256sum "$tmp/first.json" > "$tmp/original-sha.txt"
+          node continue.js "$tmp/first.json" "$tmp/second.json" mixed .06 4
+          node verify.js "$tmp/second.json"
+          sha256sum -c "$tmp/original-sha.txt"
+          if node continue.js "$tmp/first.json" "$tmp/second.json" mixed .06 4; then exit 1; fi
+      - name: Test teaching progression and viewport layout
+        run: node tests/test-guided-course-browser.cjs
+      - name: Preserve screenshots and actual browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guided-course-browser-evidence-r3
+          path: guided-course-qa-output
+          retention-days: 3
